@@ -72,6 +72,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 .hero__dim{position:absolute;inset:0;pointer-events:none;background:var(--deep);opacity:0}
 .hero__copy{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(32px,7vh,84px);display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:44rem}
 .hero__kicker{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--accent)}
+.hero__label{margin-top:10px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.28em;color:var(--accent)}
 .hero__title{font-weight:900;font-size:clamp(2.1rem,10.4vw,5.25rem);line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
 .hero__body{max-width:30em;font-size:clamp(15px,1.6vw,19px);line-height:1.6}
 .hero__tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
@@ -92,6 +93,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
     <div class="hero__copy">
       <p class="hero__kicker">옴니버스 숏드라마</p>
       <h1 class="hero__title">어메이징 스튜디오</h1>
+      <p class="hero__label">A DALGONA HOUSE LABEL</p>
       <p class="hero__body">오늘도 평범한 하루였다. 딱 한 가지만 빼고.<br>3분짜리 이야기 여덟 편.</p>
       <ul class="hero__tags"><li>8편</li><li>각 3분</li><li>세로 9:16</li></ul>
       <a class="ticket" href="#now-showing"><span class="ticket__main">상영작 보기</span><span class="ticket__stub" aria-hidden="true">8</span></a>
@@ -146,7 +148,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
     <p class="lede">지하철 분실물 센터 야간 직원 앞에, 엄마 목소리를 잃어버렸다는 아이가 찾아온다.</p>
     <dl class="facts">
       <div><dt>경이</dt><dd>물건이 된 잃어버린 것</dd></div>
-      <div><dt>길이</dt><dd>3분 1초</dd></div>
+      <div><dt>길이</dt><dd>3분 0초</dd></div>
       <div><dt>착지</dt><dd>온기</dd></div>
     </dl>
     <a class="play-bar" href="#ep-01" data-ep="0"><span class="play-bar__glyph" aria-hidden="true"></span>1화 재생</a>
@@ -194,70 +196,70 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
           <img src="assets/ep01.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">01 <span>3분 1초</span></p>
+        <p class="card__no">01 <span>3분 0초</span></p>
         <h3 class="card__title">분실물 센터</h3>
         <p class="card__logline">지하철 분실물 센터 야간 직원 앞에, 엄마 목소리를 잃어버렸다는 아이가 찾아온다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-02" data-ep="1" aria-label="2화 3초 전 재생">
-          <img src="assets/ep02.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">02 <span>3분 1초</span></p>
-        <h3 class="card__title">3초 전</h3>
-        <p class="card__logline">새벽 편의점. CCTV 모니터가 3초 뒤를 보여주는 밤에 강도가 들어온다.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-03" data-ep="2" aria-label="3화 할머니의 리모컨 재생">
-          <img src="assets/ep03.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">03 <span>2분 43초</span></p>
-        <h3 class="card__title">할머니의 리모컨</h3>
-        <p class="card__logline">기억을 잃어가는 할머니의 낡은 리모컨은 현실을 10초 되감는다. 하루에 세 번만.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-05" data-ep="3" aria-label="5화 대리 기사 재생">
-          <img src="assets/ep05.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">05 <span>3분 3초</span></p>
-        <h3 class="card__title">대리 기사</h3>
-        <p class="card__logline">졸음을 참고 여덟 번째 콜을 뛰려는 대리 기사의 뒷좌석에, 그의 미래를 아는 손님이 탄다.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-06" data-ep="4" aria-label="6화 소리 수집가 재생">
-          <img src="assets/ep06.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">06 <span>2분 46초</span></p>
-        <h3 class="card__title">소리 수집가</h3>
-        <p class="card__logline">효과음을 만드는 폴리 아티스트의 헤드폰에 아직 일어나지 않은 소리가 들어온다.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-07" data-ep="5" aria-label="7화 마지막 손님 재생">
+        <a class="card__poster" href="#ep-02" data-ep="1" aria-label="2화 마지막 손님 재생">
           <img src="assets/ep07.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">07 <span>2분 59초</span></p>
+        <p class="card__no">02 <span>3분 6초</span></p>
         <h3 class="card__title">마지막 손님</h3>
         <p class="card__logline">폐업하는 날, 사진관의 낡은 카메라는 앞에 앉은 사람의 가장 행복했던 날을 찍는다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-08" data-ep="6" aria-label="8화 야간 자율학습 재생">
+        <a class="card__poster" href="#ep-03" data-ep="2" aria-label="3화 야간 자율학습 재생">
           <img src="assets/ep08.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">08 <span>2분 55초</span></p>
+        <p class="card__no">03 <span>2분 54초</span></p>
         <h3 class="card__title">야간 자율학습</h3>
         <p class="card__logline">빈 교실 칠판에서 분필이 혼자 수학 문제를 푼다. 30년째 같은 문제를 틀리는 중이다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-10" data-ep="7" aria-label="10화 보조출연자 47번 재생">
+        <a class="card__poster" href="#ep-04" data-ep="3" aria-label="4화 3초 전 재생">
+          <img src="assets/ep02.jpg" alt="" width="480" height="854" loading="lazy">
+          <span class="lens" aria-hidden="true"></span>
+        </a>
+        <p class="card__no">04 <span>2분 57초</span></p>
+        <h3 class="card__title">3초 전</h3>
+        <p class="card__logline">새벽 편의점. CCTV 모니터가 3초 뒤를 보여주는 밤에 강도가 들어온다.</p>
+      </article>
+      <article class="card">
+        <a class="card__poster" href="#ep-05" data-ep="4" aria-label="5화 할머니의 리모컨 재생">
+          <img src="assets/ep03.jpg" alt="" width="480" height="854" loading="lazy">
+          <span class="lens" aria-hidden="true"></span>
+        </a>
+        <p class="card__no">05 <span>2분 42초</span></p>
+        <h3 class="card__title">할머니의 리모컨</h3>
+        <p class="card__logline">기억을 잃어가는 할머니의 낡은 리모컨은 현실을 10초 되감는다. 하루에 세 번만.</p>
+      </article>
+      <article class="card">
+        <a class="card__poster" href="#ep-06" data-ep="5" aria-label="6화 대리 기사 재생">
+          <img src="assets/ep05.jpg" alt="" width="480" height="854" loading="lazy">
+          <span class="lens" aria-hidden="true"></span>
+        </a>
+        <p class="card__no">06 <span>2분 54초</span></p>
+        <h3 class="card__title">대리 기사</h3>
+        <p class="card__logline">졸음을 참고 여덟 번째 콜을 뛰려는 대리 기사의 뒷좌석에, 그의 미래를 아는 손님이 탄다.</p>
+      </article>
+      <article class="card">
+        <a class="card__poster" href="#ep-07" data-ep="6" aria-label="7화 소리 수집가 재생">
+          <img src="assets/ep06.jpg" alt="" width="480" height="854" loading="lazy">
+          <span class="lens" aria-hidden="true"></span>
+        </a>
+        <p class="card__no">07 <span>2분 46초</span></p>
+        <h3 class="card__title">소리 수집가</h3>
+        <p class="card__logline">효과음을 만드는 폴리 아티스트의 헤드폰에 아직 일어나지 않은 소리가 들어온다.</p>
+      </article>
+      <article class="card">
+        <a class="card__poster" href="#ep-08" data-ep="7" aria-label="8화 보조출연자 47번 재생">
           <img src="assets/ep10.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">10 <span>2분 55초</span></p>
+        <p class="card__no">08 <span>2분 54초</span></p>
         <h3 class="card__title">보조출연자 47번</h3>
         <p class="card__logline">사십 년째 죽는 역만 해온 보조출연자 옆에, 대기 줄에 섞인 진짜 저승사자가 선다.</p>
       </article>
@@ -298,65 +300,65 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
       <li class="guide__item">
         <span class="guide__no">02</span>
         <div class="guide__body">
-          <h3>3초 전</h3>
-          <p>새벽 편의점. CCTV 모니터가 3초 뒤를 보여주는 밤에 강도가 들어온다.</p>
-        </div>
-        <p class="guide__meta"><span>경이: 3초 앞선 모니터</span><span>착지: 한 방과 온기</span></p>
-        <a class="guide__play" href="#ep-02" data-ep="1" aria-label="2화 3초 전 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">03</span>
-        <div class="guide__body">
-          <h3>할머니의 리모컨</h3>
-          <p>기억을 잃어가는 할머니의 낡은 리모컨은 현실을 10초 되감는다. 하루에 세 번만.</p>
-        </div>
-        <p class="guide__meta"><span>경이: 하루 세 번의 되감기</span><span>착지: 온기</span></p>
-        <a class="guide__play" href="#ep-03" data-ep="2" aria-label="3화 할머니의 리모컨 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">05</span>
-        <div class="guide__body">
-          <h3>대리 기사</h3>
-          <p>졸음을 참고 여덟 번째 콜을 뛰려는 대리 기사의 뒷좌석에, 그의 미래를 아는 손님이 탄다.</p>
-        </div>
-        <p class="guide__meta"><span>경이: 미래에서 온 손님</span><span>착지: 온기</span></p>
-        <a class="guide__play" href="#ep-05" data-ep="3" aria-label="5화 대리 기사 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">06</span>
-        <div class="guide__body">
-          <h3>소리 수집가</h3>
-          <p>효과음을 만드는 폴리 아티스트의 헤드폰에 아직 일어나지 않은 소리가 들어온다.</p>
-        </div>
-        <p class="guide__meta"><span>경이: 먼저 도착하는 소리</span><span>착지: 온기</span></p>
-        <a class="guide__play" href="#ep-06" data-ep="4" aria-label="6화 소리 수집가 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">07</span>
-        <div class="guide__body">
           <h3>마지막 손님</h3>
           <p>폐업하는 날, 사진관의 낡은 카메라는 앞에 앉은 사람의 가장 행복했던 날을 찍는다.</p>
         </div>
         <p class="guide__meta"><span>경이: 행복한 날을 찍는 카메라</span><span>착지: 온기</span></p>
-        <a class="guide__play" href="#ep-07" data-ep="5" aria-label="7화 마지막 손님 재생">재생</a>
+        <a class="guide__play" href="#ep-02" data-ep="1" aria-label="2화 마지막 손님 재생">재생</a>
       </li>
       <li class="guide__item">
-        <span class="guide__no">08</span>
+        <span class="guide__no">03</span>
         <div class="guide__body">
           <h3>야간 자율학습</h3>
           <p>빈 교실 칠판에서 분필이 혼자 수학 문제를 푼다. 30년째 같은 문제를 틀리는 중이다.</p>
         </div>
         <p class="guide__meta"><span>경이: 30년째 자습 중인 학생</span><span>착지: 웃음과 온기</span></p>
-        <a class="guide__play" href="#ep-08" data-ep="6" aria-label="8화 야간 자율학습 재생">재생</a>
+        <a class="guide__play" href="#ep-03" data-ep="2" aria-label="3화 야간 자율학습 재생">재생</a>
       </li>
       <li class="guide__item">
-        <span class="guide__no">10</span>
+        <span class="guide__no">04</span>
+        <div class="guide__body">
+          <h3>3초 전</h3>
+          <p>새벽 편의점. CCTV 모니터가 3초 뒤를 보여주는 밤에 강도가 들어온다.</p>
+        </div>
+        <p class="guide__meta"><span>경이: 3초 앞선 모니터</span><span>착지: 한 방과 온기</span></p>
+        <a class="guide__play" href="#ep-04" data-ep="3" aria-label="4화 3초 전 재생">재생</a>
+      </li>
+      <li class="guide__item">
+        <span class="guide__no">05</span>
+        <div class="guide__body">
+          <h3>할머니의 리모컨</h3>
+          <p>기억을 잃어가는 할머니의 낡은 리모컨은 현실을 10초 되감는다. 하루에 세 번만.</p>
+        </div>
+        <p class="guide__meta"><span>경이: 하루 세 번의 되감기</span><span>착지: 온기</span></p>
+        <a class="guide__play" href="#ep-05" data-ep="4" aria-label="5화 할머니의 리모컨 재생">재생</a>
+      </li>
+      <li class="guide__item">
+        <span class="guide__no">06</span>
+        <div class="guide__body">
+          <h3>대리 기사</h3>
+          <p>졸음을 참고 여덟 번째 콜을 뛰려는 대리 기사의 뒷좌석에, 그의 미래를 아는 손님이 탄다.</p>
+        </div>
+        <p class="guide__meta"><span>경이: 미래에서 온 손님</span><span>착지: 온기</span></p>
+        <a class="guide__play" href="#ep-06" data-ep="5" aria-label="6화 대리 기사 재생">재생</a>
+      </li>
+      <li class="guide__item">
+        <span class="guide__no">07</span>
+        <div class="guide__body">
+          <h3>소리 수집가</h3>
+          <p>효과음을 만드는 폴리 아티스트의 헤드폰에 아직 일어나지 않은 소리가 들어온다.</p>
+        </div>
+        <p class="guide__meta"><span>경이: 먼저 도착하는 소리</span><span>착지: 온기</span></p>
+        <a class="guide__play" href="#ep-07" data-ep="6" aria-label="7화 소리 수집가 재생">재생</a>
+      </li>
+      <li class="guide__item">
+        <span class="guide__no">08</span>
         <div class="guide__body">
           <h3>보조출연자 47번</h3>
           <p>사십 년째 죽는 역만 해온 보조출연자 옆에, 대기 줄에 섞인 진짜 저승사자가 선다.</p>
         </div>
         <p class="guide__meta"><span>경이: 대기 줄의 저승사자</span><span>착지: 온기</span></p>
-        <a class="guide__play" href="#ep-10" data-ep="7" aria-label="10화 보조출연자 47번 재생">재생</a>
+        <a class="guide__play" href="#ep-08" data-ep="7" aria-label="8화 보조출연자 47번 재생">재생</a>
       </li>
   </ol>
 </section>
@@ -365,10 +367,12 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 
 <style>
 .footer{padding:40px var(--gutter) 56px;border-top:1px solid var(--line);background:var(--deep);color:var(--muted);font-size:14px}
+.footer__label{margin:-2px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
 .footer__brand{margin-bottom:6px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink)}
 </style>
 <footer class="footer">
   <p class="footer__brand">Amazing Studio</p>
+  <p class="footer__label">A Dalgona House Label</p>
   <p>3분짜리 숏드라마 여덟 편. 영상은 전부 AI로 만들었습니다.</p>
 </footer>
 
@@ -454,7 +458,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
   </button>
 </div>
 
-<script type="application/json" id="episode-data">[{"no": 1, "title": "분실물 센터", "logline": "지하철 분실물 센터 야간 직원 앞에, 엄마 목소리를 잃어버렸다는 아이가 찾아온다.", "wonder": "물건이 된 잃어버린 것", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/656c1bd9-e8dc-424c-9e6a-8ded15bb9e0f.mp4", "poster": "assets/ep01.jpg"}, {"no": 2, "title": "3초 전", "logline": "새벽 편의점. CCTV 모니터가 3초 뒤를 보여주는 밤에 강도가 들어온다.", "wonder": "3초 앞선 모니터", "tone": "한 방과 온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/93e06f9d-35c1-471a-82c6-68ea39df5607.mp4", "poster": "assets/ep02.jpg"}, {"no": 3, "title": "할머니의 리모컨", "logline": "기억을 잃어가는 할머니의 낡은 리모컨은 현실을 10초 되감는다. 하루에 세 번만.", "wonder": "하루 세 번의 되감기", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/0a3411e3-a868-4cc5-a773-b29b2d4e78b4.mp4", "poster": "assets/ep03.jpg"}, {"no": 5, "title": "대리 기사", "logline": "졸음을 참고 여덟 번째 콜을 뛰려는 대리 기사의 뒷좌석에, 그의 미래를 아는 손님이 탄다.", "wonder": "미래에서 온 손님", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/728c256d-aeb1-4198-bd3c-9e450af8e8cf.mp4", "poster": "assets/ep05.jpg"}, {"no": 6, "title": "소리 수집가", "logline": "효과음을 만드는 폴리 아티스트의 헤드폰에 아직 일어나지 않은 소리가 들어온다.", "wonder": "먼저 도착하는 소리", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/126b3ae4-4bac-470d-9d76-b76c60ed4508.mp4", "poster": "assets/ep06.jpg"}, {"no": 7, "title": "마지막 손님", "logline": "폐업하는 날, 사진관의 낡은 카메라는 앞에 앉은 사람의 가장 행복했던 날을 찍는다.", "wonder": "행복한 날을 찍는 카메라", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/1a7695ad-26c7-446b-8b72-b97d31688bc1.mp4", "poster": "assets/ep07.jpg"}, {"no": 8, "title": "야간 자율학습", "logline": "빈 교실 칠판에서 분필이 혼자 수학 문제를 푼다. 30년째 같은 문제를 틀리는 중이다.", "wonder": "30년째 자습 중인 학생", "tone": "웃음과 온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a0648d9c-31bc-486b-ad90-f9ff1ae6e23b.mp4", "poster": "assets/ep08.jpg"}, {"no": 10, "title": "보조출연자 47번", "logline": "사십 년째 죽는 역만 해온 보조출연자 옆에, 대기 줄에 섞인 진짜 저승사자가 선다.", "wonder": "대기 줄의 저승사자", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/b1f98e49-6942-42d9-9948-b3fc8c362103.mp4", "poster": "assets/ep10.jpg"}]</script>
+<script type="application/json" id="episode-data">[{"no": 1, "title": "분실물 센터", "logline": "지하철 분실물 센터 야간 직원 앞에, 엄마 목소리를 잃어버렸다는 아이가 찾아온다.", "wonder": "물건이 된 잃어버린 것", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/2afc2f95-4995-4149-a7b1-958669b5eb65.mp4", "poster": "assets/ep01.jpg"}, {"no": 2, "title": "마지막 손님", "logline": "폐업하는 날, 사진관의 낡은 카메라는 앞에 앉은 사람의 가장 행복했던 날을 찍는다.", "wonder": "행복한 날을 찍는 카메라", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/3300f12e-94e5-4b1c-886c-a18e7705e701.mp4", "poster": "assets/ep07.jpg"}, {"no": 3, "title": "야간 자율학습", "logline": "빈 교실 칠판에서 분필이 혼자 수학 문제를 푼다. 30년째 같은 문제를 틀리는 중이다.", "wonder": "30년째 자습 중인 학생", "tone": "웃음과 온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/b35524c1-ad67-4bf7-843c-e7f0a894316d.mp4", "poster": "assets/ep08.jpg"}, {"no": 4, "title": "3초 전", "logline": "새벽 편의점. CCTV 모니터가 3초 뒤를 보여주는 밤에 강도가 들어온다.", "wonder": "3초 앞선 모니터", "tone": "한 방과 온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/b943e76b-ad34-46d7-b1b3-4a9d03ffd7c5.mp4", "poster": "assets/ep02.jpg"}, {"no": 5, "title": "할머니의 리모컨", "logline": "기억을 잃어가는 할머니의 낡은 리모컨은 현실을 10초 되감는다. 하루에 세 번만.", "wonder": "하루 세 번의 되감기", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/62d99498-aa79-48d0-b0ca-9977c0c3e73f.mp4", "poster": "assets/ep03.jpg"}, {"no": 6, "title": "대리 기사", "logline": "졸음을 참고 여덟 번째 콜을 뛰려는 대리 기사의 뒷좌석에, 그의 미래를 아는 손님이 탄다.", "wonder": "미래에서 온 손님", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d97114b3-ddff-4b6e-9822-0cc658710128.mp4", "poster": "assets/ep05.jpg"}, {"no": 7, "title": "소리 수집가", "logline": "효과음을 만드는 폴리 아티스트의 헤드폰에 아직 일어나지 않은 소리가 들어온다.", "wonder": "먼저 도착하는 소리", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/294fac95-8eaa-40a6-abfa-8a8338a837d1.mp4", "poster": "assets/ep06.jpg"}, {"no": 8, "title": "보조출연자 47번", "logline": "사십 년째 죽는 역만 해온 보조출연자 옆에, 대기 줄에 섞인 진짜 저승사자가 선다.", "wonder": "대기 줄의 저승사자", "tone": "온기", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3bcc365-d1c2-41ac-b155-c09a3d136cea.mp4", "poster": "assets/ep10.jpg"}]</script>
 <script>
 (function () {
   var doc = document;
