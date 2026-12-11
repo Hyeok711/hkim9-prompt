@@ -431,9 +431,44 @@ html.is-locked,html.is-locked body{overflow:hidden}
 .next-card__bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(244,239,226,.12)}
 .next-card__bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
 @media (max-width:420px){.player__steps{display:none}}
+.player__tap{position:absolute;inset:0}
+.player__top,.player__center,.player__bottom{transition:opacity .3s}
+.player:not(.is-ui) .player__top,.player:not(.is-ui) .player__center,.player:not(.is-ui) .player__bottom{opacity:0}
+.player:not(.is-ui) .player__top>*,.player:not(.is-ui) .player__center,.player:not(.is-ui) .player__bottom{pointer-events:none}
+.player:not(.is-ui){cursor:none}
+.player__center{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:clamp(28px,9vw,72px);transform:translate(-50%,-50%)}
+.player__center button{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.35)}
+.player__center svg{width:30px;height:30px}
+.player__center .player__play{width:80px;height:80px;border:1px solid var(--line);background:rgba(13,18,48,.65)}
+.player__play svg{width:34px;height:34px}
+.player__skip-n{position:absolute;inset:0;display:grid;place-items:center;padding-top:2px;font-family:var(--mono);font-size:10px;font-weight:500}
+.player__play .i-pause,.player.is-playing .player__play .i-play{display:none}
+.player.is-playing .player__play .i-pause{display:block}
+.player__bottom{position:absolute;inset:auto 0 0 0;display:flex;align-items:center;gap:12px;padding:48px max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0));font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.player__seek{--p:0%;flex:1 1 auto;min-width:0;height:32px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.player__seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--p),rgba(244,239,226,.3) var(--p))}
+.player__seek::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;border-radius:50%;background:var(--ink);-webkit-appearance:none;appearance:none}
+.player__seek::-moz-range-track{height:4px;border-radius:2px;background:rgba(244,239,226,.3)}
+.player__seek::-moz-range-progress{height:4px;border-radius:2px;background:var(--accent)}
+.player__seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
+.player__spin{position:absolute;left:50%;top:50%;display:none;width:48px;height:48px;margin:-24px 0 0 -24px;border:3px solid rgba(244,239,226,.25);border-top-color:var(--ink);border-radius:50%;animation:spin 1s linear infinite;pointer-events:none}
+.player.is-wait:not(.is-ui) .player__spin{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
-<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="player-title" tabindex="-1" hidden>
-  <video class="player__video" controls playsinline preload="auto"></video>
+<div class="player is-ui" id="player" role="dialog" aria-modal="true" aria-labelledby="player-title" tabindex="-1" hidden>
+  <video class="player__video" playsinline preload="auto"></video>
+  <div class="player__tap" aria-hidden="true"></div>
+  <div class="player__spin" aria-hidden="true"></div>
+  <div class="player__center">
+    <button type="button" data-skip="-10" aria-label="10초 뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v3.5H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="player__skip-n" aria-hidden="true">10</span></button>
+    <button type="button" class="player__play" data-play aria-label="재생"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+    <button type="button" data-skip="10" aria-label="10초 앞으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v3.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="player__skip-n" aria-hidden="true">10</span></button>
+  </div>
+  <div class="player__bottom">
+    <span class="player__time">0:00</span>
+    <input class="player__seek" type="range" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+    <span class="player__dur">0:00</span>
+  </div>
   <div class="player__top">
     <button type="button" class="player__exit" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>나가기</button>
     <p class="player__label"><span class="player__num">01</span><span class="player__title" id="player-title"></span></p>
@@ -624,6 +659,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
     nextTitle.textContent = pad(nx.no) + ' ' + nx.title;
     nextImg.setAttribute('src', nx.poster);
     hideNext();
+    setUI(true);
     video.pause();
     video.setAttribute('poster', ep.poster);
     video.setAttribute('src', ep.src);
@@ -693,8 +729,65 @@ html.is-locked,html.is-locked body{overflow:hidden}
   // An episode opened from a shared address goes full screen when its play button is pressed.
   video.addEventListener('play', function () { if (!fullElement()) enterFull(); });
 
+  // OTT-style screen: while playing only the film shows; a tap brings back exit, title and controls for 3 seconds.
+  var playButton = player.querySelector('[data-play]');
+  var seek = player.querySelector('.player__seek');
+  var timeText = player.querySelector('.player__time');
+  var durText = player.querySelector('.player__dur');
+  var ui = true, hideTimer = 0, scrubbing = false;
+  function clock(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    return Math.floor(t / 60) + ':' + pad(t % 60);
+  }
+  function setUI(on) {
+    ui = on;
+    player.classList.toggle('is-ui', on);
+    clearTimeout(hideTimer);
+    if (on && !video.paused) hideTimer = setTimeout(function () { if (!video.paused && !scrubbing) setUI(false); }, 3000);
+  }
+  function paint() {
+    var d = video.duration;
+    var f = d && isFinite(d) ? video.currentTime / d : 0;
+    timeText.textContent = clock(video.currentTime);
+    durText.textContent = d && isFinite(d) ? clock(d) : '0:00';
+    if (!scrubbing) seek.value = String(Math.round(f * 1000));
+    seek.style.setProperty('--p', (Number(seek.value) / 10).toFixed(1) + '%');
+  }
+  function togglePlay() {
+    if (video.paused) {
+      enterFull();
+      var r = video.play();
+      if (r && r.catch) r.catch(function () {});
+    } else video.pause();
+  }
+  function skip(seconds) {
+    if (!video.duration) return;
+    video.currentTime = Math.max(0, Math.min(video.duration - 0.1, video.currentTime + seconds));
+    paint();
+  }
+  video.addEventListener('play', function () { player.classList.add('is-playing'); playButton.setAttribute('aria-label', '일시정지'); setUI(ui); });
+  video.addEventListener('pause', function () { player.classList.remove('is-playing'); playButton.setAttribute('aria-label', '재생'); setUI(true); });
+  video.addEventListener('waiting', function () { player.classList.add('is-wait'); });
+  video.addEventListener('playing', function () { player.classList.remove('is-wait'); });
+  video.addEventListener('timeupdate', paint);
+  video.addEventListener('durationchange', paint);
+  video.addEventListener('emptied', function () { player.classList.remove('is-playing', 'is-wait'); paint(); });
+  player.querySelector('.player__tap').addEventListener('pointerup', function (event) {
+    var mouse = event.pointerType === 'mouse' && !(window.matchMedia && window.matchMedia('(hover: none)').matches);
+    if (mouse) { togglePlay(); setUI(true); }
+    else setUI(!ui);
+  });
+  player.addEventListener('pointermove', function (event) { if (event.pointerType === 'mouse') setUI(true); });
+  seek.addEventListener('input', function () {
+    scrubbing = true;
+    if (video.duration) video.currentTime = Number(seek.value) / 1000 * video.duration;
+    paint();
+    setUI(true);
+  });
+  seek.addEventListener('change', function () { scrubbing = false; setUI(true); });
+
   function trapFocus(event) {
-    var items = Array.prototype.filter.call(player.querySelectorAll('button, video'), function (el) {
+    var items = Array.prototype.filter.call(player.querySelectorAll('button, input'), function (el) {
       return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el.parentNode).display !== 'none';
     });
     if (!items.length) return;
@@ -704,9 +797,12 @@ html.is-locked,html.is-locked body{overflow:hidden}
   }
 
   player.addEventListener('click', function (event) {
-    var control = event.target.closest ? event.target.closest('[data-step],[data-close],[data-next]') : null;
+    var control = event.target.closest ? event.target.closest('[data-step],[data-close],[data-next],[data-play],[data-skip]') : null;
     if (!control) return;
+    setUI(true);
     if (control.hasAttribute('data-close')) closePlayer();
+    else if (control.hasAttribute('data-play')) togglePlay();
+    else if (control.hasAttribute('data-skip')) skip(Number(control.getAttribute('data-skip')));
     else if (control.hasAttribute('data-next')) stepEpisode(1);
     else stepEpisode(Number(control.getAttribute('data-step')));
   });
@@ -714,10 +810,12 @@ html.is-locked,html.is-locked body{overflow:hidden}
   window.addEventListener('keydown', function (event) {
     if (player.hidden) return;
     if (event.key === 'Escape') { event.preventDefault(); closePlayer(); return; }
+    setUI(true);
     if (event.key === 'Tab') { trapFocus(event); return; }
-    if (event.target === video) return;
-    if (event.key === 'ArrowRight') { event.preventDefault(); stepEpisode(1); }
-    else if (event.key === 'ArrowLeft') { event.preventDefault(); stepEpisode(-1); }
+    if (event.target === seek) return;
+    if ((event.key === ' ' || event.key === 'k') && !(event.target.closest && event.target.closest('button'))) { event.preventDefault(); togglePlay(); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); skip(10); }
+    else if (event.key === 'ArrowLeft') { event.preventDefault(); skip(-10); }
   }, true);
   window.addEventListener('popstate', function () {
     var i = fromHash();
