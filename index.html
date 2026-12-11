@@ -375,11 +375,16 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 
 <style>
 .footer{padding:40px var(--gutter) 56px;border-top:1px solid var(--line);background:var(--deep);color:var(--muted);font-size:14px}
+.credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;max-width:30rem;margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.credits div{display:flex;justify-content:space-between;gap:12px}
+.credits dt{font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.credits dd{margin:0;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--ink)}
 .footer__brand{margin-bottom:6px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink)}
 </style>
 <footer class="footer">
   <p class="footer__brand">Amazing Studio</p>
   <p>3분짜리 숏드라마 여덟 편. 영상은 전부 AI로 만들었습니다.</p>
+  <dl class="credits" aria-label="크레딧"><div><dt>기획</dt><dd>H.K</dd></div><div><dt>각본</dt><dd>H.K</dd></div><div><dt>연출</dt><dd>H.K</dd></div><div><dt>프로듀서</dt><dd>H.K</dd></div><div><dt>제작</dt><dd>H.K</dd></div><div><dt>촬영 · AI 생성</dt><dd>H.K</dd></div><div><dt>편집</dt><dd>H.K</dd></div><div><dt>음악</dt><dd>H.K</dd></div><div><dt>미술</dt><dd>H.K</dd></div><div><dt>타이틀 디자인</dt><dd>H.K</dd></div></dl>
 </footer>
 
 <style>
