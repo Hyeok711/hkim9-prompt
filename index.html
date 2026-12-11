@@ -73,6 +73,12 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 .hero__dim{position:absolute;inset:0;pointer-events:none;background:var(--deep);opacity:0}
 .hero__copy{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(36px,8vh,92px);display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:44rem}
 .hero__kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--accent)}
+@font-face{font-family:"AmazingLogo";src:url(assets/amazing-logo.woff2) format("woff2");font-display:block}
+@font-face{font-family:"AmazingTag";src:url(assets/amazing-tag.woff2) format("woff2");font-weight:800;font-display:swap}
+.logo{display:flex;align-items:flex-start;margin:0;font-family:"AmazingLogo","Black Han Sans",var(--body);font-weight:400;font-size:clamp(40px,10.5vw,84px);line-height:1;letter-spacing:0;color:var(--ink)}
+.logo__word{display:block}
+.logo__ticket{display:grid;place-items:center;width:1.16em;height:1.22em;margin:-.06em 0 0 .22em;border-radius:.2em;background:var(--accent);color:var(--ink);line-height:1;padding-top:.02em;-webkit-mask:radial-gradient(circle at left center,transparent .11em,#000 calc(.11em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .11em,#000 calc(.11em + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at left center,transparent .11em,#000 calc(.11em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .11em,#000 calc(.11em + .5px)) right/51% 100% no-repeat}
+.logo__tag{margin:.42em 0 0 .3em;font-family:"AmazingTag","Montserrat",var(--body);font-weight:800;font-size:clamp(9px,.2em,12px);letter-spacing:.24em;white-space:nowrap;color:var(--muted)}
 .hero__title{font-weight:800;font-size:clamp(2.4rem,11vw,5rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 .hero__body{max-width:30em;margin-top:20px;font-size:clamp(15px,1.5vw,18px);font-weight:400;line-height:1.75;color:rgba(244,239,226,.86)}
 .hero__tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
@@ -92,7 +98,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
     <div class="hero__dim" aria-hidden="true"></div>
     <div class="hero__copy">
       <p class="hero__kicker">옴니버스 숏드라마</p>
-      <h1 class="hero__title">어메이징 스튜디오</h1>
+      <h1 class="logo" aria-label="어메이징 숏"><span class="logo__word" aria-hidden="true">어메이징</span><span class="logo__ticket" aria-hidden="true">숏</span><span class="logo__tag" aria-hidden="true">AMAZING SHORT</span></h1>
       <p class="hero__body">오늘도 평범한 하루였다. 딱 한 가지만 빼고.<br>3분짜리 이야기 여덟 편.</p>
       <ul class="hero__tags"><li>8편</li><li>각 3분</li><li>세로 9:16</li></ul>
       <a class="ticket" href="#now-showing"><span class="ticket__main">상영작 보기</span><span class="ticket__stub" aria-hidden="true">8</span></a>
