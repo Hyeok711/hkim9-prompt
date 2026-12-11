@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>어메이징 스튜디오</title>
 <meta name="claude:search" content="3분짜리 옴니버스 숏드라마 열 편을 모아 둔 상영관 페이지다. 영사기가 돌아가는 오프닝을 스크롤로 넘기면 세로 포스터와 제목, 한 줄 소개가 나오고, 포스터를 누르면 페이지 안의 플레이어에서 영상이 재생되며 이전 편과 다음 편으로 넘길 수 있다. 남색 밤 화면에 포스터가 가로로 늘어선 OTT 목록 모양이다. 숏폼 드라마 모음, 단편 영상 갤러리, 온라인 상영관으로도 부를 수 있다.">
 <meta name="description" content="오늘도 평범한 하루였다. 딱 한 가지만 빼고. 3분짜리 이야기 열 편.">
@@ -17,6 +17,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Amazing Studio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
@@ -40,7 +46,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 <body>
 
 <style>
-.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 var(--gutter);background:linear-gradient(to bottom,rgba(8,11,32,.82),rgba(8,11,32,0))}
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(var(--gutter),env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left));background:linear-gradient(to bottom,rgba(8,11,32,.82),rgba(8,11,32,0))}
 .nav__brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.04em;white-space:nowrap}
 .nav__lens{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(244,239,226,.18),12px -8px 0 -4px var(--accent)}
 .nav__links{display:flex;gap:clamp(14px,3vw,32px);font-size:14px;color:var(--muted);white-space:nowrap}
@@ -615,9 +621,21 @@ html.is-locked,html.is-locked body{overflow:hidden}
   }
 
   function fullElement() { return doc.fullscreenElement || doc.webkitFullscreenElement || null; }
-  // Phones that cannot go full screen (iPhone) already get a player that fills the screen.
+  // iPhone Safari cannot put a page element in full screen, so there the film itself goes full screen
+  // (iOS's own player, which hides Safari's bars). Opened from the home screen there are no bars at all,
+  // so the site's own player is used.
+  var standalone = !!(navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches));
+  var nativeOnly = !(player.requestFullscreen || player.webkitRequestFullscreen) && !!video.webkitEnterFullscreen && !standalone;
+  var nativeFull = false;
+  function enterNative() {
+    if (nativeFull || player.hidden) return;
+    try { video.webkitEnterFullscreen(); } catch (e) {}
+  }
+  video.addEventListener('webkitbeginfullscreen', function () { nativeFull = true; });
+  video.addEventListener('webkitendfullscreen', function () { nativeFull = false; });
   function enterFull() {
     if (fullElement() || player.hidden) return;
+    if (nativeOnly) { enterNative(); return; }
     var fn = player.requestFullscreen || player.webkitRequestFullscreen;
     if (!fn) return;
     wentFull = true;
@@ -677,8 +695,8 @@ html.is-locked,html.is-locked body{overflow:hidden}
       doc.documentElement.classList.add('is-locked');
       outside.forEach(function (el) { if (el) el.setAttribute('inert', ''); });
       heroPaused = true;
-      if (full) enterFull();
       showEpisode(i, autoplay);
+      if (full) enterFull();
       try { player.focus({ preventScroll: true }); } catch (e) {}
     } else {
       showEpisode(i, autoplay);
@@ -728,6 +746,8 @@ html.is-locked,html.is-locked body{overflow:hidden}
   video.addEventListener('ended', function () { if (!player.hidden) stepEpisode(1); });
   // An episode opened from a shared address goes full screen when its play button is pressed.
   video.addEventListener('play', function () { if (!fullElement()) enterFull(); });
+  // iOS can refuse full screen before the film has loaded; try once more when it starts.
+  video.addEventListener('playing', function () { if (nativeOnly && !nativeFull) enterNative(); });
 
   // OTT-style screen: while playing only the film shows; a tap brings back exit, title and controls for 3 seconds.
   var playButton = player.querySelector('[data-play]');
