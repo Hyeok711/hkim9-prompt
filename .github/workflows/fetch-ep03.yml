@@ -15,7 +15,10 @@ jobs:
       - name: Download episode 3
         run: |
           mkdir -p v
-          curl -fsSL -o v/ep03.mp4 https://tmpfiles.org/dl/wXAVOSG96tu0/ep08_v4.mp4
+          URL=$(curl -fsSL https://tmpfiles.org/dl/wXAVOSG96tu0/ep08_v4.mp4 | grep -o 'class="download" href="[^"]*"' | sed 's/.*href="//; s/"$//')
+          echo "$URL"
+          curl -fsSL -e https://tmpfiles.org/wXAVOSG96tu0/ep08_v4.mp4 -o v/ep03.mp4 "$URL"
+          ls -la v/ep03.mp4
           echo "ab7134913d37a7597a3db5f861ccce1fceed475a23a74167d3853004f4d490ac  v/ep03.mp4" | sha256sum -c -
       - name: Commit
         run: |
