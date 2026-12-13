@@ -23,6 +23,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Amazing Studio">
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
@@ -149,7 +150,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 </style>
 <section class="featured" aria-labelledby="featured-title">
   <a class="featured__poster" href="#ep-01" data-ep="0" aria-label="1화 붕어빵 재생">
-    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg" alt="" width="480" height="854">
+    <img fetchpriority="high" src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg" alt="" width="480" height="854">
     <span class="lens" aria-hidden="true"></span>
   </a>
   <div class="featured__text">
@@ -931,6 +932,235 @@ html.is-locked,html.is-locked body{overflow:hidden}
   var opening = fromHash();
   if (opening >= 0) openPlayer(opening, 'none', false, false);
 })();
+</script>
+<!-- Watch history, continue-watching row, swipe between episodes, share. Added as one block so the page above stays as it was. -->
+<style>
+.watch-bar{position:absolute;left:10px;right:10px;bottom:10px;height:4px;border-radius:2px;background:rgba(244,239,226,.28);overflow:hidden;pointer-events:none}
+.watch-bar i{display:block;height:100%;background:var(--accent)}
+.watch-done{position:absolute;right:10px;top:10px;padding:3px 9px;border-radius:999px;background:rgba(8,11,32,.78);border:1px solid var(--line);font-size:12px;font-weight:700;pointer-events:none}
+@media (hover:none){.card__poster .watch-bar,.featured__poster .watch-bar{left:60px}}
+.watch-tag{color:var(--ink)}
+.resume{padding:clamp(40px,7vw,88px) 0 0;scroll-margin-top:76px}
+.resume[hidden]{display:none}
+.resume__head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 var(--gutter);margin-bottom:clamp(14px,2.5vw,28px)}
+.resume__clear{min-height:44px;font-size:14px;color:var(--muted)}
+@media (hover:hover){.resume__clear:hover{color:var(--ink)}}
+.resume__rail{display:flex;gap:clamp(12px,2vw,20px);padding:4px var(--gutter) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gutter);scrollbar-width:none}
+.resume__rail::-webkit-scrollbar{display:none}
+.resume__card{flex:0 0 min(340px,82vw);display:flex;align-items:center;gap:14px;min-width:0;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--deep);scroll-snap-align:start}
+.resume__thumb{position:relative;flex:none;width:64px;aspect-ratio:9/16;overflow:hidden;border-radius:6px;background:var(--bg)}
+.resume__thumb img{width:100%;height:100%;object-fit:cover}
+.resume__thumb::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--ink);filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.resume__text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 auto}
+.resume__no{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.resume__title{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume__time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.resume__bar{height:3px;margin-top:4px;border-radius:2px;background:rgba(244,239,226,.18);overflow:hidden}
+.resume__bar i{display:block;height:100%;background:var(--accent)}
+@media (hover:hover){.resume__card:hover{border-color:var(--ink)}}
+.player__tap{touch-action:none}
+.player__share{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:rgba(13,18,48,.75)}
+.player__share svg{width:18px;height:18px}
+@media (hover:hover){.player__share:hover{border-color:var(--ink)}}
+.player__toast{position:absolute;left:50%;top:calc(72px + env(safe-area-inset-top));z-index:2;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(13,18,48,.88);font-size:14px;transform:translate(-50%,-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.player__toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.player__toast span{white-space:nowrap}
+.player__toast button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;white-space:nowrap}
+.player__toast button[hidden]{display:none}
+.player__toast:not(:has(button:not([hidden]))){padding-right:16px}
+</style>
+<section class="resume" id="continue" aria-labelledby="continue-title" hidden>
+  <div class="resume__head">
+    <h2 class="h2" id="continue-title">이어 보기</h2>
+    <button type="button" class="resume__clear">기록 지우기</button>
+  </div>
+  <div class="resume__rail"></div>
+</section>
+<script>
+{
+  const doc = document;
+  const KEY = 'amazing-watch-v1';
+  const HINT = 'amazing-swipe-hint-v1';
+  let EP = [];
+  try { EP = JSON.parse(doc.getElementById('episode-data').textContent) || []; } catch (e) {}
+  const player = doc.getElementById('player');
+  const video = player && player.querySelector('.player__video');
+  if (EP.length && player && video) {
+    const pad = n => (n < 10 ? '0' : '') + n;
+    const clock = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + pad(t % 60); };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const indexOf = no => EP.findIndex(e => e.no === no);
+    const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
+    const write = () => { try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) {} };
+    let log = read();
+    const state = no => {
+      const r = log[no];
+      if (!r) return null;
+      const f = r.d > 0 ? Math.min(1, r.t / r.d) : 0;
+      return { t: r.t || 0, d: r.d || 0, f, done: !!r.done, going: !r.done && r.t >= 8 && r.d > 0 && r.t < r.d - 8, at: r.at || 0 };
+    };
+
+    // Moving the existing continue row into place, just before the poster row.
+    const resume = doc.getElementById('continue');
+    const rows = doc.getElementById('now-showing');
+    if (rows && resume) rows.parentNode.insertBefore(resume, rows);
+    const resumeRail = resume.querySelector('.resume__rail');
+
+    function paintPosters() {
+      doc.querySelectorAll('.card__poster[data-ep], .featured__poster[data-ep]').forEach(a => {
+        const ep = EP[Number(a.getAttribute('data-ep'))];
+        if (!ep) return;
+        const s = state(ep.no);
+        let bar = a.querySelector('.watch-bar'), tag = a.querySelector('.watch-done');
+        if (s && s.going) {
+          if (!bar) { bar = doc.createElement('span'); bar.className = 'watch-bar'; bar.setAttribute('aria-hidden', 'true'); bar.appendChild(doc.createElement('i')); a.appendChild(bar); }
+          bar.firstChild.style.width = (s.f * 100).toFixed(1) + '%';
+        } else if (bar) bar.remove();
+        if (s && s.done) {
+          if (!tag) { tag = doc.createElement('span'); tag.className = 'watch-done'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = '다 봄'; a.appendChild(tag); }
+        } else if (tag) tag.remove();
+      });
+      doc.querySelectorAll('.guide__item').forEach(li => {
+        const link = li.querySelector('[data-ep]');
+        const ep = link && EP[Number(link.getAttribute('data-ep'))];
+        const meta = li.querySelector('.guide__meta');
+        if (!ep || !meta) return;
+        const s = state(ep.no);
+        let tag = meta.querySelector('.watch-tag');
+        const text = s && s.done ? '다 봤어요' : s && s.going ? clock(s.t) + '까지 봤어요' : '';
+        if (text) { if (!tag) { tag = doc.createElement('span'); tag.className = 'watch-tag'; meta.appendChild(tag); } tag.textContent = text; }
+        else if (tag) tag.remove();
+      });
+    }
+
+    function paintResume() {
+      const going = EP.map((ep, i) => ({ ep, i, s: state(ep.no) })).filter(x => x.s && x.s.going).sort((a, b) => b.s.at - a.s.at).slice(0, 6);
+      resume.hidden = !going.length;
+      resumeRail.innerHTML = going.map(({ ep, i, s }) =>
+        '<a class="resume__card" href="#ep-' + pad(ep.no) + '" data-ep="' + i + '" aria-label="' + esc(ep.no + '화 ' + ep.title + ', ' + clock(s.t) + '부터 이어 보기') + '">' +
+        '<span class="resume__thumb"><img src="' + esc(ep.poster) + '" alt="" width="480" height="854" loading="lazy"></span>' +
+        '<span class="resume__text"><span class="resume__no">' + pad(ep.no) + '</span><span class="resume__title">' + esc(ep.title) + '</span>' +
+        '<span class="resume__time">' + clock(s.t) + ' / ' + clock(s.d) + '</span><span class="resume__bar"><i style="width:' + (s.f * 100).toFixed(1) + '%"></i></span></span></a>'
+      ).join('');
+    }
+    function paint() { paintPosters(); paintResume(); }
+    resume.querySelector('.resume__clear').addEventListener('click', () => { log = {}; write(); paint(); });
+    paint();
+    window.addEventListener('storage', e => { if (e.key === KEY) { log = read(); paint(); } });
+    new MutationObserver(() => { if (player.hidden) paint(); }).observe(player, { attributes: true, attributeFilter: ['hidden'] });
+
+    // Saving where the viewer is, about once a second.
+    const curNo = () => Number(video.dataset.ep) || 0;
+    let lastSave = 0;
+    function save(force) {
+      const no = curNo(), d = video.duration, t = video.currentTime;
+      if (!no || player.hidden || !video.getAttribute('src') || !d || !isFinite(d) || !(t > 0)) return;
+      const now = Date.now();
+      if (!force && now - lastSave < 1000) return;
+      lastSave = now;
+      const prev = log[no] || {};
+      const done = t >= d - 8;
+      log[no] = { t: done ? 0 : Math.round(t), d: Math.round(d), done: done || (!!prev.done && t < 8), at: now };
+      write();
+    }
+    video.addEventListener('timeupdate', () => save(false));
+    video.addEventListener('pause', () => save(true));
+    // Capture on the player runs before the page's own handler moves on to the next episode.
+    player.addEventListener('ended', e => {
+      if (e.target !== video) return;
+      const no = curNo();
+      if (no) { log[no] = { t: 0, d: Math.round(video.duration) || 0, done: true, at: Date.now() }; write(); }
+    }, true);
+
+    // A small notice in the player, used for resume, the swipe hint and a copied address.
+    const toast = doc.createElement('div');
+    toast.className = 'player__toast';
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = '<span></span><button type="button" hidden>처음부터</button>';
+    player.appendChild(toast);
+    const toastText = toast.querySelector('span'), toastBtn = toast.querySelector('button');
+    let toastTimer = 0;
+    function say(text, action, ms) {
+      toastText.textContent = text;
+      toastBtn.hidden = !action;
+      toastBtn.onclick = action || null;
+      toast.classList.add('is-on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-on'), ms || 3500);
+    }
+
+    // Opening an episode that was left halfway picks up where it stopped.
+    video.addEventListener('loadedmetadata', () => {
+      const s = state(curNo());
+      if (!s || !s.going || !isFinite(video.duration) || s.t >= video.duration - 8) return;
+      video.currentTime = s.t;
+      say(clock(s.t) + '부터 이어서 봐요', () => { video.currentTime = 0; toast.classList.remove('is-on'); }, 6000);
+    });
+
+    // Swipe up for the next episode and down for the one before, as in short-drama apps.
+    const go = dir => { const b = player.querySelector('[data-step="' + dir + '"]'); if (b) b.click(); };
+    let sx = 0, sy = 0, st = 0, tracking = false;
+    player.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || !e.target.closest || !e.target.closest('.player__tap')) { tracking = false; return; }
+      tracking = true; sx = e.clientX; sy = e.clientY; st = Date.now();
+    }, true);
+    player.addEventListener('pointerup', e => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.5 && Date.now() - st < 800) {
+        e.stopPropagation();
+        go(dy < 0 ? 1 : -1);
+      }
+    }, true);
+    window.addEventListener('keydown', e => {
+      if (player.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); go(-1); }
+    });
+    const touch = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+    new MutationObserver(() => {
+      if (player.hidden || !touch) return;
+      let seen = false;
+      try { seen = localStorage.getItem(HINT) === '1'; localStorage.setItem(HINT, '1'); } catch (e) { seen = true; }
+      if (!seen) setTimeout(() => { if (!player.hidden && !toast.classList.contains('is-on')) say('위아래로 밀면 다른 편으로 넘어가요', null, 4000); }, 1200);
+    }).observe(player, { attributes: true, attributeFilter: ['hidden'] });
+
+    // Share: the phone's share sheet where there is one, otherwise the episode's address is copied.
+    const steps = player.querySelector('.player__steps');
+    const share = doc.createElement('button');
+    share.type = 'button';
+    share.className = 'player__share';
+    share.setAttribute('aria-label', '이 편 공유');
+    share.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+    if (steps) steps.parentNode.insertBefore(share, steps); else player.querySelector('.player__top').appendChild(share);
+    share.addEventListener('click', async () => {
+      const ep = EP[indexOf(curNo())];
+      if (!ep) return;
+      const url = location.origin + location.pathname + '#ep-' + pad(ep.no);
+      const title = '어메이징 숏 ' + ep.no + '화 ' + ep.title;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: ep.logline, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+      }
+      try { await navigator.clipboard.writeText(url); say('이 편 주소를 복사했어요'); }
+      catch (e) { say(url, null, 6000); }
+    });
+
+    // Episode list for search engines, built from the same data as the page.
+    try {
+      const abs = u => new URL(u, location.href).href;
+      const base = location.origin + location.pathname;
+      const ld = doc.createElement('script');
+      ld.type = 'application/ld+json';
+      ld.textContent = JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'TVSeries', name: '어메이징 숏', alternateName: 'Amazing Short',
+        url: base, inLanguage: 'ko', numberOfEpisodes: EP.length, creator: { '@type': 'Person', name: 'H.Kim' },
+        episode: EP.map(ep => ({ '@type': 'TVEpisode', episodeNumber: ep.no, name: ep.title, description: ep.logline, url: base + '#ep-' + pad(ep.no), image: abs(ep.poster) }))
+      });
+      doc.head.appendChild(ld);
+    } catch (e) {}
+  }
+}
 </script>
 </body>
 </html>
