@@ -49,8 +49,6 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 .nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(var(--gutter),env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left));background:linear-gradient(to bottom,rgba(8,11,32,.82),rgba(8,11,32,0))}
 .nav__brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.03em;white-space:nowrap}
 .nav__name{display:flex;flex-direction:column;line-height:1.1}
-.nav__label{display:flex;justify-content:space-between;width:0;min-width:100%;font-family:var(--display);font-weight:500;font-size:8.5px;line-height:1;color:#e8833a;opacity:.85;margin-top:4px}
-.nav__label i{font-style:normal}
 .nav__lens{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(244,239,226,.18),12px -8px 0 -4px var(--accent)}
 .nav__links{display:flex;gap:clamp(14px,3vw,32px);font-size:14px;color:var(--muted);white-space:nowrap}
 .nav__links a{padding:10px 0}
@@ -58,7 +56,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 @media (max-width:360px){.nav__links a:last-child{display:none}}
 </style>
 <header class="nav">
-  <a class="nav__brand" href="#opening"><span class="nav__lens" aria-hidden="true"></span><span class="nav__name">Amazing Studio<small class="nav__label" aria-label="A DALGONA HOUSE LABEL"><i>A</i><i>&nbsp;</i><i>D</i><i>A</i><i>L</i><i>G</i><i>O</i><i>N</i><i>A</i><i>&nbsp;</i><i>H</i><i>O</i><i>U</i><i>S</i><i>E</i><i>&nbsp;</i><i>L</i><i>A</i><i>B</i><i>E</i><i>L</i></small></span></a>
+  <a class="nav__brand" href="#opening"><span class="nav__lens" aria-hidden="true"></span><span class="nav__name">Amazing Studio</span></a>
   <nav class="nav__links" aria-label="주요 메뉴">
     <a href="#now-showing">상영작</a>
     <a href="#guide">에피소드 안내</a>
@@ -148,18 +146,18 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 }
 </style>
 <section class="featured" aria-labelledby="featured-title">
-  <a class="featured__poster" href="#ep-01" data-ep="0" aria-label="1화 붕어빵 재생">
-    <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg" alt="" width="480" height="854">
+  <a class="featured__poster" href="#ep-01" data-ep="0" aria-label="1화 분실물 센터 재생">
+    <img src="assets/ep01.jpg" alt="" width="480" height="854">
     <span class="lens" aria-hidden="true"></span>
   </a>
   <div class="featured__text">
     <p class="eyebrow">첫 번째 이야기</p>
-    <h2 class="h2" id="featured-title">붕어빵</h2>
-    <p class="lede">눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.</p>
+    <h2 class="h2" id="featured-title">분실물 센터</h2>
+    <p class="lede">막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p>
     <dl class="facts">
-      <div><dt>기적</dt><dd>꿈틀대는 붕어빵 한 마리</dd></div>
-      <div><dt>길이</dt><dd>2분 1초</dd></div>
-      <div><dt>보고 나면</dt><dd>어릴 적 겨울 골목이 떠올라요</dd></div>
+      <div><dt>기적</dt><dd>목소리도 찾아 주는 곳</dd></div>
+      <div><dt>길이</dt><dd>2분 53초</dd></div>
+      <div><dt>보고 나면</dt><dd>미뤄 둔 전화를 걸고 싶어져요</dd></div>
     </dl>
     <a class="play-bar" href="#ep-01" data-ep="0"><span class="play-bar__glyph" aria-hidden="true"></span>1화 재생</a>
   </div>
@@ -202,58 +200,58 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
   </div>
   <div class="rail" tabindex="0" aria-label="상영작 열두 편">
       <article class="card">
-        <a class="card__poster" href="#ep-01" data-ep="0" aria-label="1화 붕어빵 재생">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg" alt="" width="480" height="854" loading="lazy">
+        <a class="card__poster" href="#ep-01" data-ep="0" aria-label="1화 분실물 센터 재생">
+          <img src="assets/ep01.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">01 <span>2분 1초</span></p>
-        <h3 class="card__title">붕어빵</h3>
-        <p class="card__logline">눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.</p>
+        <p class="card__no">01 <span>2분 53초</span></p>
+        <h3 class="card__title">분실물 센터</h3>
+        <p class="card__logline">막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-02" data-ep="1" aria-label="2화 3초 전 재생">
-          <img src="assets/ep02.jpg" alt="" width="480" height="854" loading="lazy">
+        <a class="card__poster" href="#ep-02" data-ep="1" aria-label="2화 마지막 손님 재생">
+          <img src="assets/ep07.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">02 <span>2분 56초</span></p>
-        <h3 class="card__title">3초 전</h3>
-        <p class="card__logline">새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.</p>
+        <p class="card__no">02 <span>3분 3초</span></p>
+        <h3 class="card__title">마지막 손님</h3>
+        <p class="card__logline">문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-03" data-ep="2" aria-label="3화 대리 기사 재생">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3c84e25-609f-43f4-a212-903762ec5c08.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">03 <span>2분 23초</span></p>
-        <h3 class="card__title">대리 기사</h3>
-        <p class="card__logline">새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-04" data-ep="3" aria-label="4화 야간 자율학습 재생">
+        <a class="card__poster" href="#ep-03" data-ep="2" aria-label="3화 야간 자율학습 재생">
           <img src="assets/ep08.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">04 <span>2분 46초</span></p>
+        <p class="card__no">03 <span>2분 46초</span></p>
         <h3 class="card__title">야간 자율학습</h3>
         <p class="card__logline">야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-05" data-ep="4" aria-label="5화 301호 재생">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/992d45ed-5ee9-48ee-8939-e5cb1ccca773.jpg" alt="" width="480" height="854" loading="lazy">
+        <a class="card__poster" href="#ep-04" data-ep="3" aria-label="4화 3초 전 재생">
+          <img src="assets/ep02.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">05 <span>2분 10초</span></p>
-        <h3 class="card__title">301호</h3>
-        <p class="card__logline">다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.</p>
+        <p class="card__no">04 <span>2분 56초</span></p>
+        <h3 class="card__title">3초 전</h3>
+        <p class="card__logline">새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-06" data-ep="5" aria-label="6화 할머니의 리모컨 재생">
+        <a class="card__poster" href="#ep-05" data-ep="4" aria-label="5화 할머니의 리모컨 재생">
           <img src="assets/ep03.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">06 <span>2분 47초</span></p>
+        <p class="card__no">05 <span>2분 47초</span></p>
         <h3 class="card__title">할머니의 리모컨</h3>
         <p class="card__logline">자꾸 나를 잊는 할머니, 서랍 속 낡은 리모컨을 누르면 방금 전으로 딱 세 번 돌아간다.</p>
+      </article>
+      <article class="card">
+        <a class="card__poster" href="#ep-06" data-ep="5" aria-label="6화 대리 기사 재생">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3c84e25-609f-43f4-a212-903762ec5c08.jpg" alt="" width="480" height="854" loading="lazy">
+          <span class="lens" aria-hidden="true"></span>
+        </a>
+        <p class="card__no">06 <span>2분 23초</span></p>
+        <h3 class="card__title">대리 기사</h3>
+        <p class="card__logline">새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.</p>
       </article>
       <article class="card">
         <a class="card__poster" href="#ep-07" data-ep="6" aria-label="7화 소리 수집가 재생">
@@ -265,49 +263,49 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
         <p class="card__logline">밤새 영화 효과음을 만드는 그녀의 헤드폰에, 아직 일어나지 않은 소리가 들려온다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-08" data-ep="7" aria-label="8화 청취자 한 명 재생">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3e4ffe1-d6b3-4bad-8944-4989056f9d5d.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">08 <span>2분 7초</span></p>
-        <h3 class="card__title">청취자 한 명</h3>
-        <p class="card__logline">30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-09" data-ep="8" aria-label="9화 보조출연자 47번 재생">
+        <a class="card__poster" href="#ep-08" data-ep="7" aria-label="8화 보조출연자 47번 재생">
           <img src="assets/ep10.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">09 <span>2분 50초</span></p>
+        <p class="card__no">08 <span>2분 50초</span></p>
         <h3 class="card__title">보조출연자 47번</h3>
         <p class="card__logline">40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-10" data-ep="9" aria-label="10화 분실물 센터 재생">
-          <img src="assets/ep01.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">10 <span>2분 53초</span></p>
-        <h3 class="card__title">분실물 센터</h3>
-        <p class="card__logline">막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-11" data-ep="10" aria-label="11화 남의 우산 재생">
+        <a class="card__poster" href="#ep-09" data-ep="8" aria-label="9화 남의 우산 재생">
           <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/44506513-e405-434e-9dd8-98e8c7f8ffd5.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">11 <span>2분 51초</span></p>
+        <p class="card__no">09 <span>2분 51초</span></p>
         <h3 class="card__title">남의 우산</h3>
         <p class="card__logline">비 한 방울 없는 여름밤, 편의점에서 들고 나온 우산을 펴자 그 안에만 눈이 내린다.</p>
       </article>
       <article class="card">
-        <a class="card__poster" href="#ep-12" data-ep="11" aria-label="12화 마지막 손님 재생">
-          <img src="assets/ep07.jpg" alt="" width="480" height="854" loading="lazy">
+        <a class="card__poster" href="#ep-10" data-ep="9" aria-label="10화 301호 재생">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/992d45ed-5ee9-48ee-8939-e5cb1ccca773.jpg" alt="" width="480" height="854" loading="lazy">
           <span class="lens" aria-hidden="true"></span>
         </a>
-        <p class="card__no">12 <span>3분 3초</span></p>
-        <h3 class="card__title">마지막 손님</h3>
-        <p class="card__logline">문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.</p>
+        <p class="card__no">10 <span>2분 10초</span></p>
+        <h3 class="card__title">301호</h3>
+        <p class="card__logline">다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.</p>
+      </article>
+      <article class="card">
+        <a class="card__poster" href="#ep-11" data-ep="10" aria-label="11화 붕어빵 재생">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg" alt="" width="480" height="854" loading="lazy">
+          <span class="lens" aria-hidden="true"></span>
+        </a>
+        <p class="card__no">11 <span>2분 1초</span></p>
+        <h3 class="card__title">붕어빵</h3>
+        <p class="card__logline">눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.</p>
+      </article>
+      <article class="card">
+        <a class="card__poster" href="#ep-12" data-ep="11" aria-label="12화 청취자 한 명 재생">
+          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3e4ffe1-d6b3-4bad-8944-4989056f9d5d.jpg" alt="" width="480" height="854" loading="lazy">
+          <span class="lens" aria-hidden="true"></span>
+        </a>
+        <p class="card__no">12 <span>2분 7초</span></p>
+        <h3 class="card__title">청취자 한 명</h3>
+        <p class="card__logline">30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.</p>
       </article>
   </div>
 </section>
@@ -337,56 +335,56 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
       <li class="guide__item">
         <span class="guide__no">01</span>
         <div class="guide__body">
-          <h3>붕어빵</h3>
-          <p>눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.</p>
+          <h3>분실물 센터</h3>
+          <p>막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p>
         </div>
-        <p class="guide__meta"><span>기적: 꿈틀대는 붕어빵 한 마리</span><span>보고 나면: 어릴 적 겨울 골목이 떠올라요</span></p>
-        <a class="guide__play" href="#ep-01" data-ep="0" aria-label="1화 붕어빵 재생">재생</a>
+        <p class="guide__meta"><span>기적: 목소리도 찾아 주는 곳</span><span>보고 나면: 미뤄 둔 전화를 걸고 싶어져요</span></p>
+        <a class="guide__play" href="#ep-01" data-ep="0" aria-label="1화 분실물 센터 재생">재생</a>
       </li>
       <li class="guide__item">
         <span class="guide__no">02</span>
         <div class="guide__body">
-          <h3>3초 전</h3>
-          <p>새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.</p>
+          <h3>마지막 손님</h3>
+          <p>문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.</p>
         </div>
-        <p class="guide__meta"><span>기적: 3초 먼저 가는 CCTV</span><span>보고 나면: 괜히 누군가를 챙기고 싶어져요</span></p>
-        <a class="guide__play" href="#ep-02" data-ep="1" aria-label="2화 3초 전 재생">재생</a>
+        <p class="guide__meta"><span>기적: 좋았던 날을 찍는 카메라</span><span>보고 나면: 오늘 사진 한 장 찍고 싶어져요</span></p>
+        <a class="guide__play" href="#ep-02" data-ep="1" aria-label="2화 마지막 손님 재생">재생</a>
       </li>
       <li class="guide__item">
         <span class="guide__no">03</span>
-        <div class="guide__body">
-          <h3>대리 기사</h3>
-          <p>새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 나를 너무 잘 아는 손님</span><span>보고 나면: 집에 있는 얼굴이 보고 싶어져요</span></p>
-        <a class="guide__play" href="#ep-03" data-ep="2" aria-label="3화 대리 기사 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">04</span>
         <div class="guide__body">
           <h3>야간 자율학습</h3>
           <p>야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.</p>
         </div>
         <p class="guide__meta"><span>기적: 혼자 문제 푸는 분필</span><span>보고 나면: 웃다가 코끝이 찡해져요</span></p>
-        <a class="guide__play" href="#ep-04" data-ep="3" aria-label="4화 야간 자율학습 재생">재생</a>
+        <a class="guide__play" href="#ep-03" data-ep="2" aria-label="3화 야간 자율학습 재생">재생</a>
+      </li>
+      <li class="guide__item">
+        <span class="guide__no">04</span>
+        <div class="guide__body">
+          <h3>3초 전</h3>
+          <p>새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.</p>
+        </div>
+        <p class="guide__meta"><span>기적: 3초 먼저 가는 CCTV</span><span>보고 나면: 괜히 누군가를 챙기고 싶어져요</span></p>
+        <a class="guide__play" href="#ep-04" data-ep="3" aria-label="4화 3초 전 재생">재생</a>
       </li>
       <li class="guide__item">
         <span class="guide__no">05</span>
-        <div class="guide__body">
-          <h3>301호</h3>
-          <p>다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 빈터에 남은 문 하나</span><span>보고 나면: 엄마랑 밥 한 끼 먹고 싶어져요</span></p>
-        <a class="guide__play" href="#ep-05" data-ep="4" aria-label="5화 301호 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">06</span>
         <div class="guide__body">
           <h3>할머니의 리모컨</h3>
           <p>자꾸 나를 잊는 할머니, 서랍 속 낡은 리모컨을 누르면 방금 전으로 딱 세 번 돌아간다.</p>
         </div>
         <p class="guide__meta"><span>기적: 딱 세 번 되감는 리모컨</span><span>보고 나면: 할머니 목소리가 듣고 싶어져요</span></p>
-        <a class="guide__play" href="#ep-06" data-ep="5" aria-label="6화 할머니의 리모컨 재생">재생</a>
+        <a class="guide__play" href="#ep-05" data-ep="4" aria-label="5화 할머니의 리모컨 재생">재생</a>
+      </li>
+      <li class="guide__item">
+        <span class="guide__no">06</span>
+        <div class="guide__body">
+          <h3>대리 기사</h3>
+          <p>새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.</p>
+        </div>
+        <p class="guide__meta"><span>기적: 나를 너무 잘 아는 손님</span><span>보고 나면: 집에 있는 얼굴이 보고 싶어져요</span></p>
+        <a class="guide__play" href="#ep-06" data-ep="5" aria-label="6화 대리 기사 재생">재생</a>
       </li>
       <li class="guide__item">
         <span class="guide__no">07</span>
@@ -400,47 +398,47 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
       <li class="guide__item">
         <span class="guide__no">08</span>
         <div class="guide__body">
-          <h3>청취자 한 명</h3>
-          <p>30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 마지막 날 온 사연 하나</span><span>보고 나면: 말없이 들어 준 사람이 생각나요</span></p>
-        <a class="guide__play" href="#ep-08" data-ep="7" aria-label="8화 청취자 한 명 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">09</span>
-        <div class="guide__body">
           <h3>보조출연자 47번</h3>
           <p>40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.</p>
         </div>
         <p class="guide__meta"><span>기적: 처음 받은 대사 한 줄</span><span>보고 나면: 꼭 하고 싶던 말이 떠올라요</span></p>
-        <a class="guide__play" href="#ep-09" data-ep="8" aria-label="9화 보조출연자 47번 재생">재생</a>
+        <a class="guide__play" href="#ep-08" data-ep="7" aria-label="8화 보조출연자 47번 재생">재생</a>
       </li>
       <li class="guide__item">
-        <span class="guide__no">10</span>
-        <div class="guide__body">
-          <h3>분실물 센터</h3>
-          <p>막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 목소리도 찾아 주는 곳</span><span>보고 나면: 미뤄 둔 전화를 걸고 싶어져요</span></p>
-        <a class="guide__play" href="#ep-10" data-ep="9" aria-label="10화 분실물 센터 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">11</span>
+        <span class="guide__no">09</span>
         <div class="guide__body">
           <h3>남의 우산</h3>
           <p>비 한 방울 없는 여름밤, 편의점에서 들고 나온 우산을 펴자 그 안에만 눈이 내린다.</p>
         </div>
         <p class="guide__meta"><span>기적: 우산 속에만 내리는 눈</span><span>보고 나면: 우산 같이 쓰고 싶어져요</span></p>
-        <a class="guide__play" href="#ep-11" data-ep="10" aria-label="11화 남의 우산 재생">재생</a>
+        <a class="guide__play" href="#ep-09" data-ep="8" aria-label="9화 남의 우산 재생">재생</a>
+      </li>
+      <li class="guide__item">
+        <span class="guide__no">10</span>
+        <div class="guide__body">
+          <h3>301호</h3>
+          <p>다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.</p>
+        </div>
+        <p class="guide__meta"><span>기적: 빈터에 남은 문 하나</span><span>보고 나면: 엄마랑 밥 한 끼 먹고 싶어져요</span></p>
+        <a class="guide__play" href="#ep-10" data-ep="9" aria-label="10화 301호 재생">재생</a>
+      </li>
+      <li class="guide__item">
+        <span class="guide__no">11</span>
+        <div class="guide__body">
+          <h3>붕어빵</h3>
+          <p>눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.</p>
+        </div>
+        <p class="guide__meta"><span>기적: 꿈틀대는 붕어빵 한 마리</span><span>보고 나면: 어릴 적 겨울 골목이 떠올라요</span></p>
+        <a class="guide__play" href="#ep-11" data-ep="10" aria-label="11화 붕어빵 재생">재생</a>
       </li>
       <li class="guide__item">
         <span class="guide__no">12</span>
         <div class="guide__body">
-          <h3>마지막 손님</h3>
-          <p>문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.</p>
+          <h3>청취자 한 명</h3>
+          <p>30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.</p>
         </div>
-        <p class="guide__meta"><span>기적: 좋았던 날을 찍는 카메라</span><span>보고 나면: 오늘 사진 한 장 찍고 싶어져요</span></p>
-        <a class="guide__play" href="#ep-12" data-ep="11" aria-label="12화 마지막 손님 재생">재생</a>
+        <p class="guide__meta"><span>기적: 마지막 날 온 사연 하나</span><span>보고 나면: 말없이 들어 준 사람이 생각나요</span></p>
+        <a class="guide__play" href="#ep-12" data-ep="11" aria-label="12화 청취자 한 명 재생">재생</a>
       </li>
   </ol>
 </section>
@@ -544,7 +542,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
   </button>
 </div>
 
-<script type="application/json" id="episode-data">[{"no": 1, "title": "붕어빵", "logline": "눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.", "wonder": "꿈틀대는 붕어빵 한 마리", "tone": "어릴 적 겨울 골목이 떠올라요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/e25e1693-05c0-49f6-844c-af3b3ad45e96.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg"}, {"no": 2, "title": "3초 전", "logline": "새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.", "wonder": "3초 먼저 가는 CCTV", "tone": "괜히 누군가를 챙기고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/85edb9da-81cb-4305-8a57-87821b5531c6.mp4", "poster": "assets/ep02.jpg"}, {"no": 3, "title": "대리 기사", "logline": "새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.", "wonder": "나를 너무 잘 아는 손님", "tone": "집에 있는 얼굴이 보고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/81106140-df50-48c4-801b-4e4b3e724718.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3c84e25-609f-43f4-a212-903762ec5c08.jpg"}, {"no": 4, "title": "야간 자율학습", "logline": "야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.", "wonder": "혼자 문제 푸는 분필", "tone": "웃다가 코끝이 찡해져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/33e5df5d-544c-491c-9bb7-a1f97ab71751.mp4", "poster": "assets/ep08.jpg"}, {"no": 5, "title": "301호", "logline": "다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.", "wonder": "빈터에 남은 문 하나", "tone": "엄마랑 밥 한 끼 먹고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/eec1cf75-903e-4ce8-b665-2279417c48bf.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/992d45ed-5ee9-48ee-8939-e5cb1ccca773.jpg"}, {"no": 6, "title": "할머니의 리모컨", "logline": "자꾸 나를 잊는 할머니, 서랍 속 낡은 리모컨을 누르면 방금 전으로 딱 세 번 돌아간다.", "wonder": "딱 세 번 되감는 리모컨", "tone": "할머니 목소리가 듣고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/3f50c9ec-eaf8-4ac6-a52d-97cb7b2db9ef.mp4", "poster": "assets/ep03.jpg"}, {"no": 7, "title": "소리 수집가", "logline": "밤새 영화 효과음을 만드는 그녀의 헤드폰에, 아직 일어나지 않은 소리가 들려온다.", "wonder": "16분 먼저 들리는 소리", "tone": "아이 웃음소리가 오래 남아요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/b1107f33-a963-45fd-855a-62ef1a333e17.mp4", "poster": "assets/ep06.jpg"}, {"no": 8, "title": "청취자 한 명", "logline": "30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.", "wonder": "마지막 날 온 사연 하나", "tone": "말없이 들어 준 사람이 생각나요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/f5a35bc8-0340-4e9a-8c72-d30022bde3ab.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3e4ffe1-d6b3-4bad-8944-4989056f9d5d.jpg"}, {"no": 9, "title": "보조출연자 47번", "logline": "40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.", "wonder": "처음 받은 대사 한 줄", "tone": "꼭 하고 싶던 말이 떠올라요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/2b17634c-279f-447a-b40b-9ef8660f62de.mp4", "poster": "assets/ep10.jpg"}, {"no": 10, "title": "분실물 센터", "logline": "막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.", "wonder": "목소리도 찾아 주는 곳", "tone": "미뤄 둔 전화를 걸고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/c0f7c724-d98e-41a7-95e5-9078a5644018.mp4", "poster": "assets/ep01.jpg"}, {"no": 11, "title": "남의 우산", "logline": "비 한 방울 없는 여름밤, 편의점에서 들고 나온 우산을 펴자 그 안에만 눈이 내린다.", "wonder": "우산 속에만 내리는 눈", "tone": "우산 같이 쓰고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/174423d1-5aba-45f3-b016-5dc8f5f11586.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/44506513-e405-434e-9dd8-98e8c7f8ffd5.jpg"}, {"no": 12, "title": "마지막 손님", "logline": "문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.", "wonder": "좋았던 날을 찍는 카메라", "tone": "오늘 사진 한 장 찍고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/356ccd65-0e01-4d4a-8c76-084954262d98.mp4", "poster": "assets/ep07.jpg"}]</script>
+<script type="application/json" id="episode-data">[{"no": 1, "title": "분실물 센터", "logline": "막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.", "wonder": "목소리도 찾아 주는 곳", "tone": "미뤄 둔 전화를 걸고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c2aac06e-4ca1-4676-8de9-7a5da2213265.mp4", "poster": "assets/ep01.jpg"}, {"no": 2, "title": "마지막 손님", "logline": "문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.", "wonder": "좋았던 날을 찍는 카메라", "tone": "오늘 사진 한 장 찍고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/6321ce92-b69d-48b9-a233-724eefac63ac.mp4", "poster": "assets/ep07.jpg"}, {"no": 3, "title": "야간 자율학습", "logline": "야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.", "wonder": "혼자 문제 푸는 분필", "tone": "웃다가 코끝이 찡해져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/a1d45cdb-e72c-499d-b691-5cca590b3839.mp4", "poster": "assets/ep08.jpg"}, {"no": 4, "title": "3초 전", "logline": "새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.", "wonder": "3초 먼저 가는 CCTV", "tone": "괜히 누군가를 챙기고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/15b52ac5-43c1-48f7-9c42-62ef860b3da1.mp4", "poster": "assets/ep02.jpg"}, {"no": 5, "title": "할머니의 리모컨", "logline": "자꾸 나를 잊는 할머니, 서랍 속 낡은 리모컨을 누르면 방금 전으로 딱 세 번 돌아간다.", "wonder": "딱 세 번 되감는 리모컨", "tone": "할머니 목소리가 듣고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/de2a000c-7b95-4d4b-9780-465a8d77c6dc.mp4", "poster": "assets/ep03.jpg"}, {"no": 6, "title": "대리 기사", "logline": "새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.", "wonder": "나를 너무 잘 아는 손님", "tone": "집에 있는 얼굴이 보고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/58d669af-42fe-41a3-b0a0-c50f383402f5.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3c84e25-609f-43f4-a212-903762ec5c08.jpg"}, {"no": 7, "title": "소리 수집가", "logline": "밤새 영화 효과음을 만드는 그녀의 헤드폰에, 아직 일어나지 않은 소리가 들려온다.", "wonder": "16분 먼저 들리는 소리", "tone": "아이 웃음소리가 오래 남아요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/b1107f33-a963-45fd-855a-62ef1a333e17.mp4", "poster": "assets/ep06.jpg"}, {"no": 8, "title": "보조출연자 47번", "logline": "40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.", "wonder": "처음 받은 대사 한 줄", "tone": "꼭 하고 싶던 말이 떠올라요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/29259079-fd04-4fdf-9f5c-f873a6485116.mp4", "poster": "assets/ep10.jpg"}, {"no": 9, "title": "남의 우산", "logline": "비 한 방울 없는 여름밤, 편의점에서 들고 나온 우산을 펴자 그 안에만 눈이 내린다.", "wonder": "우산 속에만 내리는 눈", "tone": "우산 같이 쓰고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/522a7317-c674-4b02-a55e-7d1ad9d66688.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/44506513-e405-434e-9dd8-98e8c7f8ffd5.jpg"}, {"no": 10, "title": "301호", "logline": "다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.", "wonder": "빈터에 남은 문 하나", "tone": "엄마랑 밥 한 끼 먹고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/a45ad1cb-3b48-4ce8-91b5-8c0122f2cca5.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/992d45ed-5ee9-48ee-8939-e5cb1ccca773.jpg"}, {"no": 11, "title": "붕어빵", "logline": "눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.", "wonder": "꿈틀대는 붕어빵 한 마리", "tone": "어릴 적 겨울 골목이 떠올라요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/7e8ee671-53e0-4a9b-bd5f-0c4c9ed73d6f.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg"}, {"no": 12, "title": "청취자 한 명", "logline": "30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.", "wonder": "마지막 날 온 사연 하나", "tone": "말없이 들어 준 사람이 생각나요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/55fe0a6e-9a7f-4b25-8531-97ed30db7339.mp4", "poster": "https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3e4ffe1-d6b3-4bad-8944-4989056f9d5d.jpg"}]</script>
 <script>
 (function () {
   var doc = document;
