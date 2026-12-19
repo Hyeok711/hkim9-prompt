@@ -57,6 +57,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 </style>
 <header class="nav">
   <a class="nav__brand" href="#opening"><span class="nav__lens" aria-hidden="true"></span><span class="nav__name">Amazing Studio</span></a>
+  <p class="open-badge"><i aria-hidden="true"></i>오픈 대기 · 1·2화 먼저 공개</p>
   <nav class="nav__links" aria-label="주요 메뉴">
     <a href="#now-showing">상영작</a>
     <a href="#guide">에피소드 안내</a>
@@ -92,7 +93,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 @media (hover:hover){.ticket:hover .ticket__stub{transform:translateX(7px) rotate(4deg)}}
 .hero__cue{position:absolute;right:var(--gutter);bottom:clamp(32px,7vh,84px);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);pointer-events:none}
 .hero__cue i{display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--ink),rgba(244,239,226,0));transform-origin:top;animation:cue 2.4s cubic-bezier(.4,0,.2,1) infinite}
-.open-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:6px 12px;border:1px solid var(--accent);border-radius:999px;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);background:rgba(8,11,32,.55)}
+.open-badge{position:absolute;left:max(var(--gutter),env(safe-area-inset-left));top:calc(52px + env(safe-area-inset-top));display:inline-flex;align-items:center;gap:7px;margin:0;padding:5px 11px;font-size:11px!important;border:1px solid var(--accent);border-radius:999px;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);background:rgba(8,11,32,.55)}
 .open-badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 .card__poster.is-soon{cursor:default}
@@ -108,7 +109,6 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__dim" aria-hidden="true"></div>
     <div class="hero__copy">
-      <p class="open-badge"><i aria-hidden="true"></i>오픈 대기 · 1·2화 먼저 공개</p>
       <p class="hero__kicker">옴니버스 숏드라마</p>
       <h1 class="logo" aria-label="어메이징 숏"><span class="logo__col"><span class="logo__word" aria-hidden="true">어메이징</span><span class="logo__tag" aria-hidden="true"><i>A</i><i>M</i><i>A</i><i>Z</i><i>I</i><i>N</i><i>G</i><i class="sp"></i><i>S</i><i>H</i><i>O</i><i>R</i><i>T</i></span></span><span class="logo__ticket" aria-hidden="true">숏</span></h1>
       <p class="hero__body">오늘도 겨우 버틴 평범한 하루.<br>그런 나에게도 기적 하나만 와 준다면.</p>
