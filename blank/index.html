@@ -194,7 +194,7 @@ html.lock,html.lock body{overflow:hidden}
   var D=document,EP=JSON.parse(D.getElementById('data').textContent),CDN='https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/';
   var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z" fill="currentColor"/></svg>';
   D.getElementById('eps').innerHTML=EP.map(function(e,i){return '<li class="ep"><a class="ep__pic" href="#ep-'+e.no+'" data-ep="'+i+'" aria-label="'+e.no+'화 '+e.title+' 재생"><span class="sheet" style="--x:'+e.x+';--y:'+e.y+'"></span>'+PLAY+'</a><b class="ep__n">'+e.title+'</b><div class="ep__meta"><b>'+e.no+'화</b><span>'+e.len+'</span></div><p>'+e.log+'</p></li>';}).join('')+
-    '<li class="ep is-next"><div class="ep__pic"><span class="sheet" style="--x:80%;--y:100%"></span></div><b class="ep__n">반반</b><div class="ep__meta"><b>11화</b><span>준비 중</span></div><p>이름을 되찾은 다음 날, 계약서가 두 장 온다.</p></li>';
+    '<li class="ep is-next"><div class="ep__pic"><span class="sheet" style="--x:80%;--y:100%"></span></div><b class="ep__n">반반</b><div class="ep__meta"><b>11화</b><span>준비 중</span></div><p>상대가 한겸의 팬이라며 기권한다.</p></li>';
 
   var pl=D.getElementById('pl'),v=pl.querySelector('video'),q=function(s){return pl.querySelector(s)},seek=q('input'),nx=q('.pl__next');
   var cur=-1,pushed=false,last=null,went=false,timer=0,scrub=false,outs=[D.querySelector('.top'),D.querySelector('main'),D.querySelector('.foot')];
