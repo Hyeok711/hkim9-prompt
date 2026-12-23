@@ -264,6 +264,7 @@ html.lock,html.lock body{overflow:hidden}
   A.addEventListener('play',function(){if(cur)li(cur).classList.add('on')});A.addEventListener('pause',function(){if(cur)li(cur).classList.remove('on')});
   A.addEventListener('timeupdate',paint);A.addEventListener('ended',function(){var n=R[R.indexOf(cur)+1];if(n)start(n);else{A.currentTime=0;paint()}});
   var v=D.querySelector('#pl video');if(v)v.addEventListener('play',function(){A.pause()});
+  var pl=D.getElementById('pl');if(pl&&window.MutationObserver)new MutationObserver(function(){if(!pl.hidden)A.pause()}).observe(pl,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
