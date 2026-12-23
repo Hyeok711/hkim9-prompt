@@ -132,17 +132,11 @@ html.lock,html.lock body{overflow:hidden}
 .pl.wait:not(.ui):not(.bad) .pl__spin{display:block}@keyframes spin{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @font-face{font-family:"AmazingLogo";src:url(../assets/amazing-logo.woff2) format("woff2");font-display:block}
-.top a.to-a{position:relative;overflow:hidden;align-self:stretch;gap:.24em;padding:0 14px;background:#070a22;font-family:"AmazingLogo","Black Han Sans",sans-serif;font-weight:400;font-size:27px;line-height:1;color:#f4efe2}
-.to-a:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 150% at 100% 50%,rgba(239,205,130,.34),rgba(239,205,130,0) 62%);animation:beam 4s ease-in-out infinite}
-.to-a>span{position:relative;transition:transform .35s var(--ease)}
+.top a.to-a{gap:.22em;font-family:"AmazingLogo","Black Han Sans",sans-serif;font-weight:400;font-size:21px;line-height:1;color:#fff;opacity:.95}
 .to-a__t{display:grid;place-items:center;width:1.12em;border-radius:.16em;background:linear-gradient(150deg,#efdcaa 0%,#cfae6e 48%,#a9864b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#141a3a;line-height:1;padding-bottom:.03em;-webkit-mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat}
-.to-a__t{font-size:.9em;width:1.36em;height:1.36em;border-radius:.2em}
-.to-a__t:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%) 160% 0/260% 100% no-repeat;animation:shine 5s ease-in-out infinite}
-.to-a:hover .to-a__t{transform:rotate(-7deg) scale(1.1)}
-@keyframes beam{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes shine{0%,60%{background-position:160% 0}85%,100%{background-position:-60% 0}}
-@media(min-width:900px){.top a.to-a{font-size:32px;padding:0 20px}}
-@media(prefers-reduced-motion:reduce){.to-a:before,.to-a__t:after{animation:none}}
+.to-a__t{font-size:.9em;width:1.32em;height:1.32em;border-radius:.2em}
+.top a.to-a:hover{opacity:1}
+@media(min-width:900px){.top a.to-a{font-size:24px}}
 </style>
 </head>
 <body>
