@@ -127,10 +127,10 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 .show::after{content:"";position:absolute;inset:0;z-index:-1}
 .show__bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .show--amazing{background:var(--bg)}
-.show--amazing::after{background:linear-gradient(to top,rgba(13,18,48,.97) 12%,rgba(13,18,48,.62) 46%,rgba(13,18,48,.08))}
-.show__fan{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transform:rotate(-7deg) scale(1.28) translateY(-13%)}
+.show--amazing::after{background:linear-gradient(to top,rgba(13,18,48,.98) 16%,rgba(13,18,48,.74) 44%,rgba(13,18,48,.05) 78%)}
+.show__fan{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start;transform:rotate(-7deg) scale(1.16) translateY(-9%)}
 .show__fan img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px}
-.show__fan img:nth-child(2){margin-top:22%}.show__fan img:nth-child(3){margin-top:6%}
+.show__fan img:nth-child(3n+2){transform:translateY(9%)}.show__fan img:nth-child(3n){transform:translateY(-6%)}
 .show--amazing .logo{font-size:clamp(38px,5.4vw,72px)}
 .show--zero{background:#0a0a09;border-radius:0}
 .show--zero::after{background:linear-gradient(to top,rgba(10,10,9,.96) 8%,rgba(10,10,9,.5) 42%,rgba(10,10,9,0) 70%)}
@@ -147,7 +147,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
   <h2 class="h2 series__head" id="series-title">두 가지 시리즈가 있어요</h2>
   <div class="series__grid">
     <a class="show show--amazing" href="#now-showing">
-      <span class="show__fan" aria-hidden="true"><img src="assets/ep08.jpg" alt="" width="480" height="854" loading="lazy"><img src="assets/ep01.jpg" alt="" width="480" height="854" loading="lazy"><img src="assets/ep09b.jpg" alt="" width="480" height="854" loading="lazy"></span>
+      <span class="show__fan" aria-hidden="true"><img src="assets/ep08.jpg" alt="" width="480" height="854" loading="lazy"><img src="assets/ep01.jpg" alt="" width="480" height="854" loading="lazy"><img src="assets/ep09b.jpg" alt="" width="480" height="854" loading="lazy"><img src="assets/ep06.jpg" alt="" width="480" height="854" loading="lazy"><img src="assets/ep10.jpg" alt="" width="480" height="854" loading="lazy"><img src="assets/ep02.jpg" alt="" width="480" height="854" loading="lazy"></span>
       <span class="logo" role="img" aria-label="어메이징 숏"><span class="logo__col"><span class="logo__word" aria-hidden="true">어메이징</span><span class="logo__tag" aria-hidden="true"><i>A</i><i>M</i><i>A</i><i>Z</i><i>I</i><i>N</i><i>G</i><i class="sp"></i><i>S</i><i>H</i><i>O</i><i>R</i><i>T</i></span></span><span class="logo__ticket" aria-hidden="true">숏</span></span>
       <span class="show__line">평범한 하루에 찾아온 작은 기적. 한 편씩 따로 봐도 되는 이야기 모음입니다.</span>
       <span class="show__meta"><span>한 편 완결 · 13편</span><b>보러 가기</b></span>

@@ -53,10 +53,10 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 @media (hover:hover){.go:hover{background:var(--amber)}}
 @media (min-width:900px){
   .hero__img{object-position:50% 40%}
-  .hero::after{inset:0;background:linear-gradient(to top,var(--bg),rgba(10,10,9,.15) 46%,rgba(10,10,9,0))}
-  .hero__copy{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:48px;bottom:56px}
-  .title{grid-row:1/4;font-size:clamp(96px,13vw,208px)}
-  .hero__roll{margin:0}.go{justify-self:start}
+  .hero::after{inset:0;background:linear-gradient(to top,var(--bg),rgba(10,10,9,.35) 40%,rgba(10,10,9,0) 80%)}
+  .hero__copy{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:end;column-gap:56px;bottom:56px}
+  .title{grid-row:1/4;font-size:clamp(96px,12vw,196px)}
+  .hero__roll{grid-row:2;margin:0}.go{grid-row:3;justify-self:start}
 }
 
 .say{padding:clamp(72px,14vw,180px) var(--g);font-weight:700;font-size:clamp(25px,4.6vw,62px);line-height:1.36;letter-spacing:-.03em;text-wrap:balance}
