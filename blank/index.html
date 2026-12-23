@@ -131,10 +131,21 @@ html.lock,html.lock body{overflow:hidden}
 .pl__spin{position:absolute;left:50%;top:50%;display:none;width:44px;height:44px;margin:-22px;border:3px solid rgba(236,232,223,.22);border-top-color:var(--paper);border-radius:50%;animation:spin 1s linear infinite;pointer-events:none}
 .pl.wait:not(.ui):not(.bad) .pl__spin{display:block}@keyframes spin{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:"AmazingLogo";src:url(../assets/amazing-logo.woff2) format("woff2");font-display:block}
+.top a.to-a{position:relative;overflow:hidden;align-self:stretch;gap:.18em;padding:0 16px;background:#070a22;font-family:"AmazingLogo","Black Han Sans",sans-serif;font-weight:400;font-size:27px;line-height:1;color:#f4efe2}
+.to-a:before{content:"";position:absolute;inset:-60% -10%;background:conic-gradient(from 248deg at 104% 50%,transparent 0 6deg,rgba(255,226,170,.42) 14deg,rgba(255,226,170,.42) 32deg,transparent 42deg);animation:beam 5s ease-in-out infinite}
+.to-a>span{position:relative;transition:transform .35s var(--ease)}
+.to-a__t{display:grid;place-items:center;width:1.12em;border-radius:.16em;background:linear-gradient(150deg,#efdcaa 0%,#cfae6e 48%,#a9864b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#141a3a;line-height:1;padding-bottom:.03em;-webkit-mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat}
+.to-a__t:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%) 160% 0/260% 100% no-repeat;animation:shine 5s ease-in-out infinite}
+.to-a:hover .to-a__t{transform:rotate(-7deg) scale(1.1)}
+@keyframes beam{0%,100%{opacity:.55;transform:rotate(-3deg)}50%{opacity:1;transform:rotate(3deg)}}
+@keyframes shine{0%,60%{background-position:160% 0}85%,100%{background-position:-60% 0}}
+@media(min-width:900px){.top a.to-a{font-size:32px;padding:0 20px}}
+@media(prefers-reduced-motion:reduce){.to-a:before,.to-a__t:after{animation:none}}
 </style>
 </head>
 <body>
-<header class="top"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>Amazing Studio</a><a href="../amazing/">어메이징 숏</a></header>
+<header class="top"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>Amazing Studio</a><a class="to-a" href="../amazing/" aria-label="다른 시리즈 어메이징 숏 보기"><span class="to-a__w" aria-hidden="true">어메이징</span><span class="to-a__t" aria-hidden="true">숏</span></a></header>
 <main>
 <section class="hero" aria-labelledby="t">
   <span class="sheet" style="--x:0%;--y:0%" aria-hidden="true"></span>
