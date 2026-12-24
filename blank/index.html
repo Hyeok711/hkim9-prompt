@@ -90,7 +90,8 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 .cast{padding:clamp(80px,12vw,170px) var(--g)}
 .cast ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}
 .face{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1a18}
-.face i{position:absolute;inset:0;background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4cf9627c-2867-4056-bdb2-f50b2ceadf44.jpg);background-size:500% 200%;background-position:var(--x) var(--y);filter:grayscale(1) contrast(1.12);transform:scale(var(--s,1));transition:filter .4s}
+.face i{position:absolute;inset:0;background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4cf9627c-2867-4056-bdb2-f50b2ceadf44.jpg);background-size:500% 200%;background-position:var(--x) var(--y);filter:grayscale(1) contrast(1.12);transform:scale(var(--s,1));transition:filter .5s}
+.cast li.on .face i{filter:none}
 @media (hover:hover){li:hover .face i{filter:none}}
 .cast h3{margin-top:12px;font-weight:900;font-size:22px;letter-spacing:-.04em}
 .cast li p{font-size:14px;color:var(--dim);line-height:1.5}
@@ -277,6 +278,17 @@ html.lock,html.lock body{overflow:hidden}
   A.addEventListener('timeupdate',paint);A.addEventListener('ended',function(){var n=R[R.indexOf(cur)+1];if(n)start(n);else{A.currentTime=0;paint()}});
   var v=D.querySelector('#pl video');if(v)v.addEventListener('play',function(){A.pause()});
   var pl=D.getElementById('pl');if(pl&&window.MutationObserver)new MutationObserver(function(){if(!pl.hidden)A.pause()}).observe(pl,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script>
+/* cast: scrolling through the grid lights one person at a time, in reading order */
+(function(){
+  var g=document.querySelector('.cast ul'),L=[].slice.call(g.children),cur=-1,tick=false;
+  function run(){tick=false;var y=pageYOffset,h=innerHeight,r=g.getBoundingClientRect(),t=r.top+y,max=document.documentElement.scrollHeight-h,
+    a=t-h*.62,b=Math.min(t+r.height-h*.45,max-8),p=(y-a)/(b-a),i=p<0?-1:p>1&&b<max-9?-1:Math.min(L.length-1,Math.floor(p*L.length));
+    if(i===cur)return;if(L[cur])L[cur].classList.remove('on');if(L[i])L[i].classList.add('on');cur=i}
+  function ask(){if(!tick){tick=true;requestAnimationFrame(run)}}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);run();
 })();
 </script>
 </body>
