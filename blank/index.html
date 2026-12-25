@@ -138,14 +138,14 @@ html.lock,html.lock body{overflow:hidden}
 @media(min-width:900px){.top a.to-a{font-size:24px}}
 </style>
 <script src="../holiday.js?v=3"></script>
-<script src="../motion.js?v=1"></script>
+<script src="../motion.js?v=2"></script>
 </head>
 <body>
 <header class="top"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>Amazing Studio</a><a class="to-a" href="../amazing/" aria-label="다른 시리즈 어메이징 숏 보기"><span class="to-a__w" aria-hidden="true">어메이징</span><span class="to-a__t" aria-hidden="true">숏</span></a></header>
 <main>
 <section class="hero" aria-labelledby="t">
   <span class="sheet" style="--x:0%;--y:0%" aria-hidden="true"></span>
-  <video class="hero__v" data-frames="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4e1bbd87-8040-4fb4-a471-40742f53b004.jpg" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/d4a3b405-2f69-4371-b4a7-49f942ca4894.mp4" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+  <span class="hero__v" data-frames="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/775993a5-ffa4-4fed-b3a5-8c69e1c21ad0.jpg" aria-hidden="true"></span>
   <h1 id="t" aria-label="BLANK"><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z" fill="currentColor"/></svg><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z" fill="currentColor"/></svg></h1>
   <div class="hero__go"><a class="go" href="#ep-1" data-ep="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z" fill="currentColor"/></svg>1화 보기</a><span>6화까지 공개</span></div>
 </section>
@@ -259,7 +259,7 @@ html.lock,html.lock body{overflow:hidden}
     if(e.target===seek)return;if(e.key===' '&&!e.target.closest('button')){e.preventDefault();toggle()}else if(e.key==='ArrowRight'){e.preventDefault();skip(10)}else if(e.key==='ArrowLeft'){e.preventDefault();skip(-10)}},true);
   D.addEventListener('click',function(e){var a=e.target.closest('[data-ep]');if(!a)return;e.preventDefault();open(+a.getAttribute('data-ep'),'push',true,true)});
   addEventListener('popstate',function(){var i=hash();if(i>=0){if(pl.hidden||i!==cur)open(i,'none',false)}else if(!pl.hidden){pushed=false;hide()}});
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){var hv=D.querySelector('.hero__v');if(hv)hv.remove()}
+  
   var h=hash();if(h>=0)open(h,'none',false);
 })();
 </script>
