@@ -12,15 +12,9 @@
     '.hol-rib{position:relative;z-index:2;display:grid;place-items:center;height:46px;overflow:hidden;color:#b5131f;background:linear-gradient(180deg,#d9cba8 0,#fbf5e6 14%,#f1e7cf 50%,#fbf5e6 86%,#cfc09b 100%);font:400 24px/1 "Holiday",Georgia,serif;letter-spacing:.01em;white-space:nowrap}' +
     '.hol-rib::before,.hol-rib::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:#b5131f}.hol-rib::before{top:6px}.hol-rib::after{bottom:6px}' +
     '.hol-hat{position:absolute;pointer-events:none;overflow:visible}' +
-    /* 첫 화면 */
-    '.hol .covers{position:relative;grid-template-rows:1fr auto 1fr}' +
-    '.hol .covers .hol-snow{z-index:2}' +
-    '.hol .cover.b{background:#b5131f;color:#fff6e6}.hol .b__cut{background:#1c0709}.hol .b__cut svg>rect{fill:#b5131f}.hol .cap,.hol .a .logo{z-index:3}' +
-    '@media (min-width:760px){.hol .covers{grid-template-rows:none;grid-template-columns:1fr auto 1fr}' +
-    '.hol .covers .hol-rib{width:60px;height:auto;background:linear-gradient(90deg,#d9cba8 0,#fbf5e6 14%,#f1e7cf 50%,#fbf5e6 86%,#cfc09b 100%);font-size:34px}' +
-    '.hol .covers .hol-rib span{writing-mode:vertical-rl;transform:rotate(180deg)}' +
-    '.hol .covers .hol-rib::before,.hol .covers .hol-rib::after{top:0;bottom:0;right:auto;width:1.5px;height:auto}.hol .covers .hol-rib::before{left:8px}.hol .covers .hol-rib::after{left:auto;right:8px}}' +
-    '@media (min-width:760px) and (hover:hover){.hol .covers:has(.a:hover){grid-template-columns:1.3fr auto 1fr}.hol .covers:has(.b:hover){grid-template-columns:1fr auto 1.3fr}}';
+    /* 홈페이지: BLANK 구간이 빨강이 된다 */
+    '.hol .blk{--bg:#b5131f;--fg:#fff6e6;--c1:#fff6e6;--c2:#b5131f}.hol .b__cut{background:#1c0709}.hol .open .hol-snow{z-index:2}.hol .reel .hol-snow{z-index:3}' +
+    '@media (min-width:860px){.hol main>.hol-rib{height:64px;font-size:34px}}';
   doc.head.appendChild(css);
 
   var NS = 'http://www.w3.org/2000/svg';
@@ -87,15 +81,14 @@
   }
 
   function init() {
-    var covers = doc.querySelector('.covers'), title = doc.querySelector('.hero h1#t'), stage = doc.querySelector('.hero__stage');
-    if (covers) {
-      covers.insertBefore(ribbon(), covers.children[1]);
-      var film = doc.querySelector('.film'), cut = doc.querySelector('.b__cut'), path = cut.querySelector('mask path').getAttribute('d'), sp = tops(path), wrap = cut.parentNode, s = layer(wrap);
-      snow(covers, null, { beam: function () { var c = covers.getBoundingClientRect(), f = film.getBoundingClientRect(), a = film.parentNode.getBoundingClientRect(); return { x: f.left - c.left + f.width * .545, y: f.top - c.top + f.height * .474, r: a.right - c.left }; } });
-      watch(cut, function () { var a = wrap.getBoundingClientRect(), b = cut.getBoundingClientRect(); draw(s, sp.map(function (q) { return [b.left - a.left + q[0] * b.width / 1000, b.left - a.left + q[1] * b.width / 1000, b.top - a.top + 1, Math.max(9, b.width * .026)]; })); });
-      ticketCap(doc.querySelector('.a .logo'));
-      hat(doc.querySelector('.brand'), 1, 5, 19);
-      var open = doc.querySelector('.open'); if (open) snow(open, open.querySelector('.open__t'));
+    var blk = doc.querySelector('.blk'), title = doc.querySelector('.hero h1#t'), stage = doc.querySelector('.hero__stage');
+    if (blk) {
+      var open = doc.querySelector('.open'), cut = blk.querySelector('.b__cut'), sp = tops(cut.querySelector('mask path').getAttribute('d')), s = layer(blk), reel = doc.querySelector('.reel'), film = reel.querySelector('.film');
+      snow(open, open.querySelector('.open__t')); hat(open.querySelector('.brand'), 1, 5, 19);
+      watch(cut, function () { var a = blk.getBoundingClientRect(), b = cut.getBoundingClientRect(); draw(s, sp.map(function (q) { return [b.left - a.left + q[0] * b.width / 1000, b.left - a.left + q[1] * b.width / 1000, b.top - a.top + 1, Math.max(9, Math.min(26, b.width * .026))]; })); });
+      blk.parentNode.insertBefore(ribbon(), blk.nextSibling);
+      snow(reel, null, { beam: function () { var c = reel.getBoundingClientRect(), f = film.getBoundingClientRect(); return { x: f.left - c.left + f.width * .545, y: f.top - c.top + f.height * .474, r: c.width }; } });
+      ticketCap(reel.querySelector('.logo'));
     }
     if (title) {
       var hero = title.parentNode, box = hero.closest('.run') || hero; snow(hero, title); box.parentNode.insertBefore(ribbon(), box.nextSibling);
