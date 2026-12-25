@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>어메이징 스튜디오</title>
-<meta name="claude:search" content="H Kim이 AI로 숏드라마를 만들어 보는 스튜디오의 홈페이지다. 스튜디오 소개와 방향, 한 편에 한 이야기로 끝나는 〈어메이징 숏〉, 이어지는 음악 드라마 〈BLANK〉를 볼 수 있다.">
-<meta name="description" content="H Kim의 테스트 공간. 떠오른 이야기를 AI로 찍어 숏드라마로 올립니다. 〈어메이징 숏〉과 〈BLANK〉.">
-<meta name="theme-color" content="#050a1f">
+<meta name="claude:search" content="Amazing Studio(A DGN House Label) 홈페이지. 앞쪽은 작품(어메이징 숏, BLANK), 뒤쪽은 스튜디오 이야기와 연락처(53desk@gmail.com)다.">
+<meta name="description" content="Amazing Studio. AI로 찍는 세로 숏드라마 스튜디오. 재미있는 이야기, 같이 만들어 봐요.">
+<meta name="theme-color" content="#060607">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amazing Studio">
 <meta property="og:title" content="어메이징 스튜디오">
-<meta property="og:description" content="H Kim의 테스트 공간. 재미있는 이야기, 같이 만들어 봐요.">
+<meta property="og:description" content="AI로 찍는 세로 숏드라마. 재미있는 이야기, 같이 만들어 봐요.">
 <meta property="og:url" content="https://hyeok711.github.io/hkim9-prompt/">
 <meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/b7a7a48e-d765-4d3c-9406-26f91e9d65fd.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,9 +26,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>if(/^#(ep-\d+|now-showing|guide)$/.test(location.hash))location.replace('amazing/'+location.hash)</script>
 <style>
-/* 구간마다 화면을 통째로 갈아 끼운다: 검정, 흰 벽(연말에는 빨강), 남색, 전구빛, 다시 검정.
-   구간 이름은 그 구간에 있는 동안 위에 붙어 있다가 다음 구간에 밀려난다. 첫 화면의 전구 셋은 끝에서 넷이 된다. */
-:root{--black:#060607;--ink:#0a0a0a;--cream:#f4efe2;--wall:#f3f5f6;--night:#0a0f38;--lamp:#ffb330;--g:clamp(18px,3.6vw,60px);--bar:52px;--ease:cubic-bezier(.2,.8,.2,1)}
+/* 두 덩어리로 나눈다. 앞은 '작품'(그림과 영상), 뒤는 '우리 이야기'(글자만).
+   덩어리마다 큰 제목 화면이 먼저 나오고, 안에서는 위에 [작품] 또는 [우리 이야기] 꼬리표가 늘 붙어 있다. 이웃한 구간끼리는 색이 겹치지 않는다. */
+:root{--black:#060607;--ink:#0a0a0a;--cream:#f4efe2;--paper:#fff;--night:#0a0f38;--lamp:#ffb330;--g:clamp(18px,3.6vw,60px);--bar:54px;--ease:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--black);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;overflow-x:clip}
@@ -36,55 +36,45 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{l
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 
-.sec{position:relative}
-.bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--g) 0;border-bottom:2px solid currentColor;font-weight:800;font-size:17px;letter-spacing:-.02em}
-.bar h2{font:inherit;letter-spacing:inherit}
-.bar a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.big{font-weight:900;letter-spacing:-.06em;line-height:1.08}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--c1);color:var(--c2);border:2px solid var(--c1);font-weight:800;font-size:17px}
-.btn--o{background:none;color:var(--c1)}
-
-/* 첫 화면 */
-.open{height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--black);color:var(--cream);--c1:var(--cream);--c2:var(--ink)}
-.brand{position:absolute;z-index:4;top:calc(4px + env(safe-area-inset-top));left:var(--g);display:inline-flex;align-items:center;gap:11px;min-height:52px;font-weight:600;font-size:15px;letter-spacing:.03em;line-height:1.1;white-space:nowrap}
-.brand::before{content:"";width:12px;height:12px;margin-left:4px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgba(244,239,226,.18),12px -8px 0 -4px #e23d4b}
-.brand__n{display:flex;flex-direction:column}.brand small{display:flex;justify-content:space-between;width:0;min-width:100%;margin-top:4px;font-weight:500;font-size:8.5px;line-height:1;letter-spacing:0;color:#e8833a}.brand small i{font-style:normal}
-.menu{position:absolute;z-index:4;top:calc(4px + env(safe-area-inset-top));right:calc(var(--g) - 8px);display:flex}
-.menu a{display:inline-flex;align-items:center;min-height:52px;padding:0 9px;font-weight:700;font-size:15px}
-.lampbox{position:absolute;inset:0;overflow:hidden}
-.lamp{position:absolute;left:50%;top:36%;width:max(100%,58svh);aspect-ratio:9/16;transform:translate(-50%,-49%)}
-.lamp i{position:absolute;inset:0;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c22bbd4f-cb13-4311-bc0a-0bfc0bd82b60.jpg) var(--x,0%) 0%/200% 200%}
-.lamp--open i:first-child{opacity:.2}
-.lamp .l1{-webkit-mask:radial-gradient(circle at 17% 50.5%,#000 7%,transparent 24%);mask:radial-gradient(circle at 17% 50.5%,#000 7%,transparent 24%)}
-.lamp .l2{-webkit-mask:radial-gradient(circle at 38.5% 50%,#000 7%,transparent 24%);mask:radial-gradient(circle at 38.5% 50%,#000 7%,transparent 24%)}
-.lamp--open .l1,.lamp--open .l2,.lamp--open .l3{animation:lit .14s .5s linear both}.lamp--open .l2{animation-delay:1.17s}.lamp--open .l3{animation-delay:1.83s}
-@keyframes lit{from{opacity:0}}
-.lamp .l4{--x:100%;opacity:0;transition:opacity .22s linear .35s}.last.on .l4{opacity:1}
-.open__t{position:absolute;left:var(--g);right:var(--g);bottom:calc(34px + env(safe-area-inset-bottom));z-index:3}
-.open h1{font-size:clamp(39px,10.8vw,112px);line-height:1.13}
-.open__t p{max-width:25em;margin-top:18px;font-size:clamp(17px,1.5vw,21px);color:#d8d2c4}
+.sec{position:relative;background:var(--bg);color:var(--fg)}
+.bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:12px;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--g) 0;background:var(--bg);border-bottom:2px solid var(--fg)}
+.bar i{flex:none;padding:3px 9px 4px;background:var(--fg);color:var(--bg);font-style:normal;font-weight:800;font-size:14px;line-height:1.35;letter-spacing:-.02em}
+.bar h3{font-weight:800;font-size:18px;letter-spacing:-.03em;white-space:nowrap}
+.bar a{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;white-space:nowrap}
+.h{font-weight:900;font-size:clamp(42px,11.8vw,116px);line-height:1.1;letter-spacing:-.06em}
+.t{max-width:24em;margin-top:18px;font-size:clamp(17px,1.5vw,21px)}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--fg);color:var(--bg);border:2px solid var(--fg);font-weight:800;font-size:17px}
+.btn--o{background:none;color:var(--fg)}
+.part{font-weight:900;letter-spacing:-.08em;line-height:.9;margin-left:-.05em}
 
-/* BLANK: 글자가 화면이고, 회차는 앨범 뒷면처럼 줄로 */
-.blk{--bg:var(--wall);--fg:var(--ink);--c1:var(--ink);--c2:#fff;background:var(--bg);color:var(--fg)}.blk .bar{background:var(--bg)}
-.b__cut{position:relative;display:block;height:clamp(300px,52svh,720px);margin:20px var(--g) 0;overflow:hidden;background:#0a0808}
-.b__cut>i{position:absolute;inset:0;z-index:1;opacity:0;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/0f353d55-8594-43c6-9d0f-9a7d87d8d999.jpg) var(--x,0%) var(--y,0%)/500% 200%;transition:opacity .25s}.b__cut.pick>i{opacity:1}
-.b__cut svg{position:absolute;z-index:2;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}.b__cut svg>rect{fill:var(--bg)}
-.blk__g{display:grid;gap:44px;padding:clamp(34px,4.6vw,76px) var(--g) clamp(72px,9vw,140px)}
-.blk .big{font-size:clamp(44px,12.4vw,112px)}
-.blk__g p{max-width:23em;margin-top:18px;font-size:clamp(17px,1.5vw,21px)}
-.trk{border-top:3px solid currentColor}
-.trk a{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:baseline;gap:0 8px;padding:13px 0 14px;border-bottom:2px solid currentColor;font-variant-numeric:tabular-nums;transition:padding .25s var(--ease)}
-.trk i,.trk span{font-style:normal;font-weight:600;font-size:15px}
-.trk b{font-weight:900;font-size:clamp(25px,6.6vw,44px);line-height:1.15;letter-spacing:-.05em}
-.trk__e{margin-top:14px;font-size:15px;font-weight:600}
+/* 첫 화면: 세로 화면 하나가 이름 사이에 떠 있다가 넘기면 화면 전체가 된다 */
+.run{position:relative;height:245vh;height:245svh;background:var(--black)}
+.open{--fg:var(--cream);--bg:var(--ink);position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--cream)}
+.menu{position:absolute;z-index:5;top:calc(6px + env(safe-area-inset-top));right:calc(var(--g) - 9px);display:flex}
+.menu a{display:inline-flex;align-items:center;min-height:50px;padding:0 9px;font-weight:700;font-size:16px;text-shadow:0 1px 10px #000a}
+.film0{position:absolute;inset:0;clip-path:inset(24% 22% 30% round 16px)}
+.film0__in{position:absolute;left:50%;top:50%;width:max(100vw,56.25svh);aspect-ratio:9/16;transform:translate(-50%,-50%);background:#100b06}
+.film0::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(to top,#050403 6%,rgba(5,4,3,0));opacity:var(--k,0)}
+.name{position:absolute;inset:0;z-index:3;font-weight:800;font-size:24.6vw;line-height:.9;letter-spacing:-.065em;mix-blend-mode:difference}
+.name span{position:absolute;left:var(--g);top:13svh;margin-left:-.05em}.name span+span{left:auto;right:var(--g);top:auto;bottom:21svh;margin:0 .03em 0 0}
+.lab{position:absolute;z-index:3;right:var(--g);bottom:calc(21svh - 22px);display:flex;justify-content:space-between;width:63vw;font-weight:600;font-size:12px;line-height:1;color:#f08a3c}.lab i{font-style:normal}
+.tiny{position:absolute;z-index:3;left:var(--g);bottom:calc(22px + env(safe-area-inset-bottom));font-size:14px;color:#c9c3b4}
+.say{position:absolute;z-index:4;left:var(--g);right:var(--g);bottom:calc(34px + env(safe-area-inset-bottom));opacity:0;visibility:hidden}.say.on{visibility:visible}
+
+/* 큰 제목 화면: 작품 */
+.works{--bg:var(--paper);--fg:var(--ink);padding:clamp(56px,7vw,110px) var(--g) clamp(48px,5vw,80px)}
+.works .part{font-size:clamp(150px,46vw,640px)}
+.ix{margin-top:clamp(28px,4vw,64px);border-top:3px solid var(--fg)}
+.ix a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 24px;padding:16px 0 18px;border-bottom:3px solid var(--fg);transition:padding .25s var(--ease)}
+.ix b{font-weight:900;font-size:clamp(34px,9vw,92px);line-height:1.1;letter-spacing:-.06em}.ix span{font-weight:600;font-size:clamp(16px,1.5vw,21px)}
 
 /* 어메이징 숏: 영사기와 큰 포스터 */
-.amz{background:var(--night);color:var(--cream);--c1:var(--cream);--c2:var(--night)}.amz .bar{background:var(--night)}
-.reel{position:relative;height:clamp(320px,56svh,680px);overflow:hidden}
+.amz{--bg:var(--night);--fg:var(--cream)}
+.reel{position:relative;display:block;height:clamp(320px,56svh,680px);overflow:hidden}
 .film{position:absolute;top:50%;left:50%;height:max(118%,58vw);aspect-ratio:16/9;transform:translate(-50%,-54%);background:url(assets/hl_2.jpg) 100% 66.667%/200% 400%}
 .reel::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(to top,var(--night) 4%,rgba(10,15,56,0))}
-.amz .logo{position:absolute;z-index:4;left:var(--g);bottom:22px}
+.reel .logo{position:absolute;z-index:4;left:var(--g);bottom:22px}
 @font-face{font-family:"AmazingLogo";src:url(assets/amazing-logo.woff2) format("woff2");font-display:block}
 @font-face{font-family:"AmazingTag";src:url(assets/amazing-tag.woff2) format("woff2");font-weight:800;font-display:swap}
 .logo{display:inline-flex;flex-direction:row;align-items:stretch;gap:.16em;margin:0;font-family:"AmazingLogo","Black Han Sans",sans-serif;font-weight:400;font-size:clamp(56px,16.4vw,150px);line-height:.92;letter-spacing:0;color:#f4efe2}
@@ -94,119 +84,157 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .logo__tag{display:flex;justify-content:space-between;width:0;min-width:93%;align-self:center;margin:.02em 0 0;font-family:"AmazingTag","Montserrat",sans-serif;font-weight:800;font-size:clamp(9px,.165em,14px);line-height:1;color:#cdb98d}
 .logo__tag i{font-style:normal}
 .logo__tag .sp{width:.6em}
-.amz__t{padding:20px var(--g) 30px;font-size:clamp(17px,1.5vw,21px)}.amz__t b{display:block;font-weight:800;font-size:clamp(25px,3.4vw,46px);line-height:1.25;letter-spacing:-.045em}
-.post{display:flex;gap:12px;padding:0 var(--g) clamp(72px,9vw,140px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);scrollbar-width:none}.post::-webkit-scrollbar{display:none}
+.amz__t{padding:20px var(--g) 30px;font-size:clamp(17px,1.5vw,21px)}.amz__t b{display:block;font-weight:800;font-size:clamp(26px,3.4vw,46px);line-height:1.25;letter-spacing:-.045em}
+.post{display:flex;gap:12px;padding:0 var(--g) clamp(64px,8vw,120px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);scrollbar-width:none}.post::-webkit-scrollbar{display:none}
 .post li{flex:0 0 min(74vw,340px);scroll-snap-align:start}
 .post img{display:block;width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;object-position:50% 30%;border-radius:12px}
 .post b{display:block;margin-top:14px;font-weight:800;font-size:25px;line-height:1.2;letter-spacing:-.04em}.post span{display:block;margin-top:6px;font-size:16px;color:#c9c9dc}
 
-/* 방향: 불이 켜진 방 */
-.way{background:var(--lamp);color:var(--ink)}.way .bar{background:var(--lamp)}
-.way__in{padding:clamp(56px,7vw,110px) var(--g) clamp(72px,9vw,150px)}
-.way .big{font-size:clamp(56px,17.4vw,236px);line-height:.98}
-.way__in>p{max-width:22em;margin-top:clamp(22px,2.6vw,40px);font-size:clamp(19px,2.1vw,30px);font-weight:600;line-height:1.5}
-.rule{margin-top:clamp(52px,7vw,110px)}
-.rule li{display:grid;gap:10px;padding:22px 0 34px;border-top:3px solid var(--ink)}
-.rule h3{font-weight:900;font-size:clamp(31px,8.4vw,68px);line-height:1.14;letter-spacing:-.055em}
-.rule p{max-width:27em;font-size:clamp(17px,1.45vw,20px);line-height:1.7}
+/* BLANK: 글자가 화면이고, 회차는 앨범 뒷면처럼 줄로 */
+.blk{--bg:#f1f2f4;--fg:var(--ink)}
+.b__cut{position:relative;display:block;height:clamp(300px,52svh,720px);margin:20px var(--g) 0;overflow:hidden;background:#0a0808}
+.b__cut>i{position:absolute;inset:0;z-index:1;opacity:0;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/0f353d55-8594-43c6-9d0f-9a7d87d8d999.jpg) var(--x,0%) var(--y,0%)/500% 200%;transition:opacity .25s}.b__cut.pick>i{opacity:1}
+.b__cut svg{position:absolute;z-index:2;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}.b__cut svg>rect{fill:var(--bg)}
+.blk__g{display:grid;gap:44px;padding:clamp(34px,4.6vw,76px) var(--g) clamp(64px,8vw,120px)}
+.trk{border-top:3px solid var(--fg)}
+.trk a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;gap:0 8px;padding:13px 0 14px;border-bottom:2px solid var(--fg);font-variant-numeric:tabular-nums;transition:padding .25s var(--ease)}
+.trk i,.trk span{font-style:normal;font-weight:600;font-size:15px}
+.trk b{font-weight:900;font-size:clamp(25px,6.6vw,44px);line-height:1.15;letter-spacing:-.05em}
 
-/* 연락: 네 번째 불 */
-.last{background:var(--black);color:var(--cream);--c1:var(--cream);--c2:var(--ink)}.last .bar{background:var(--black);z-index:6}
-.last__in{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - var(--bar));padding:62svh var(--g) calc(28px + env(safe-area-inset-bottom))}
-.last__in>*{position:relative;z-index:2}.last .lampbox{z-index:0;position:absolute}.last .lamp{top:33%}
-.last .big{font-size:clamp(40px,11vw,112px);line-height:1.12}
-.last__in>p{max-width:24em;margin-top:18px;font-size:clamp(17px,1.5vw,21px);color:#d8d2c4}
-.mail{display:block;margin-top:34px;font-weight:900;font-size:min(9.7vw,158px);line-height:1.1;letter-spacing:-.045em;color:var(--lamp);white-space:nowrap}
-.foot{margin-top:clamp(56px,7vw,100px);padding-top:18px;border-top:2px solid #3a3833;font-size:14px;color:#aaa496}.foot b{color:var(--cream)}
+/* 우리 이야기: 그림 없이 글자만. 전구 셋은 켜져 있고 네 번째는 비어 있다 */
+.us{--bg:var(--black);--fg:var(--cream)}
+.us__top{position:relative;overflow:hidden;padding:46svh var(--g) clamp(44px,5vw,80px)}
+.lamp{position:absolute;left:50%;top:0;width:max(100%,58svh);aspect-ratio:9/16;transform:translate(-50%,-32%)}
+.lamp i{position:absolute;inset:0;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c22bbd4f-cb13-4311-bc0a-0bfc0bd82b60.jpg) 0% 0%/200% 200%}
+.us .part{position:relative;font-size:clamp(100px,30.5vw,330px)}
+.us__in{padding:clamp(8px,2vw,30px) var(--g) clamp(72px,9vw,150px)}
+.us .t{max-width:25em;color:#d8d2c4}
+.rule{margin-top:clamp(48px,6vw,96px)}
+.rule li{display:grid;gap:10px;padding:22px 0 36px;border-top:3px solid var(--fg)}
+.rule h4{margin:0;font-weight:900;font-size:clamp(31px,8.4vw,66px);line-height:1.14;letter-spacing:-.055em}
+.rule p{max-width:27em;font-size:clamp(17px,1.45vw,20px);line-height:1.7;color:#d8d2c4}
 
-@media (hover:hover){.trk a:hover{padding-left:14px}.post a:hover img{filter:brightness(1.12)}.mail:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.12em}}
+/* 연락: 네 번째 불이 켜진다 */
+.call{--bg:var(--lamp);--fg:var(--ink);transition:background .16s linear .25s,color .16s linear .25s}.call .bar,.call .btn,.call .bar i{transition:inherit}
+.call.off{--bg:#0d0b08;--fg:#6b6455}
+.call__in{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - var(--bar));padding:clamp(44px,6vw,96px) var(--g) calc(26px + env(safe-area-inset-bottom))}
+.call .h{font-size:clamp(50px,15.4vw,200px);line-height:1}
+.mail{display:block;margin-top:clamp(38px,5vw,80px);font-weight:900;font-size:min(9.7vw,158px);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
+.foot{margin-top:clamp(56px,7vw,100px);padding-top:16px;border-top:2px solid currentColor;font-size:14px}
+
+@media (hover:hover){.trk a:hover,.ix a:hover{padding-left:16px}.post a:hover img{filter:brightness(1.12)}.mail:hover{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:.12em}}
 @media (min-width:860px){
-  :root{--bar:60px}.bar{font-size:20px}.menu a{padding:0 14px;font-size:16px}
-  .open .lamp,.last .lamp{left:auto;right:0;top:44%;width:min(64vw,1150px);transform:translateY(-49%);-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
-  .open__t{bottom:clamp(40px,6vh,72px)}.open h1{font-size:clamp(60px,7vw,128px)}
+  :root{--bar:62px}.bar{gap:16px}.bar h3{font-size:21px}.bar i{font-size:16px;padding:4px 12px 5px}.menu a{padding:0 14px;font-size:17px}
+  .film0{clip-path:inset(16% 39% 16% round 16px)}
+  .name{font-size:min(17.4vw,38svh)}.name span{top:17svh}.name span+span{bottom:18svh}
+  .lab{width:min(46vw,100svh);bottom:calc(18svh - 26px);font-size:16px}.tiny{font-size:16px;bottom:34px}
+  .say{bottom:clamp(40px,6vh,72px)}.say .h{font-size:clamp(60px,7vw,128px)}
+  .works .part{font-size:min(40vw,640px)}
   .b__cut{height:clamp(380px,60svh,760px);margin-top:28px}
-  .blk__g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start}.blk .big{font-size:clamp(56px,6.6vw,124px)}
+  .blk__g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start}.blk .h{font-size:clamp(56px,6.6vw,124px)}
   .trk b{font-size:clamp(28px,2.9vw,48px)}.trk a{grid-template-columns:3em minmax(0,1fr) auto}
   .amz__t{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding:26px var(--g) 44px}.amz__t p{max-width:22em}
   .post{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible}.post b{font-size:30px}
+  .us__top{padding-top:40svh}.lamp{left:auto;right:0;width:min(66vw,1150px);transform:translateY(-36%);-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+  .us .part{font-size:min(20.5vw,340px);white-space:nowrap}.us .part br{display:none}
   .rule li{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding:30px 0 56px}
-  .last__in{padding-top:30svh}.last .big{font-size:clamp(60px,7vw,128px)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="holiday.js?v=5"></script>
+<script src="holiday.js?v=6"></script>
 <script src="motion.js?v=3"></script>
 </head>
 <body>
 <main>
-<section class="open" aria-label="소개">
-  <div class="lampbox" aria-hidden="true"><div class="lamp lamp--open"><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i></div></div>
-  <p class="brand" role="img" aria-label="어메이징 스튜디오, A DGN House Label"><span class="brand__n" aria-hidden="true">Amazing Studio<small><i>A</i><i>&nbsp;</i><i>D</i><i>G</i><i>N</i><i>&nbsp;</i><i>H</i><i>O</i><i>U</i><i>S</i><i>E</i><i>&nbsp;</i><i>L</i><i>A</i><i>B</i><i>E</i><i>L</i></small></span></p>
-  <nav class="menu" aria-label="바로가기"><a href="#blank">작품</a><a href="#way">방향</a><a href="#contact">연락</a></nav>
-  <div class="open__t">
-    <h1 class="big">여기는 H&nbsp;Kim의<br>테스트 공간입니다.</h1>
-    <p>떠오른 이야기를 숏드라마로 만들어 올립니다. 마음에 들 때까지 고치고, 다시 찍습니다.</p>
-    <div class="go"><a class="btn" href="blank/#ep-1">BLANK 1화 보기</a></div>
-  </div>
+<div class="run">
+<section class="open" aria-label="Amazing Studio">
+  <div class="film0" aria-hidden="true"><div class="film0__in"><span data-pack="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/bd90e701-dbcd-4a7d-bd4d-c4fd8f82fd10.zip"></span></div></div>
+  <h1 class="name" aria-label="Amazing Studio, A DGN House Label"><span aria-hidden="true">Amazing</span><span aria-hidden="true">Studio</span></h1>
+  <span class="lab" aria-hidden="true"><i>A</i><i>&nbsp;</i><i>D</i><i>G</i><i>N</i><i>&nbsp;</i><i>H</i><i>O</i><i>U</i><i>S</i><i>E</i><i>&nbsp;</i><i>L</i><i>A</i><i>B</i><i>E</i><i>L</i></span>
+  <p class="tiny">여기는 H.KIM님의 테스트 공간입니다.</p>
+  <nav class="menu" aria-label="바로가기"><a href="#works">작품</a><a href="#us">우리 이야기</a><a href="#contact">연락</a></nav>
+  <div class="say"><p class="h">재미있는 이야기,<br>같이 만들어 봐요.</p><div class="go"><a class="btn" href="#works">작품 보기</a><a class="btn btn--o" href="#us">우리 이야기</a></div></div>
+</section>
+</div>
+
+<section class="sec works" id="works" aria-labelledby="hw">
+  <h2 class="part" id="hw">작품</h2>
+  <ul class="ix"><li><a href="#amazing"><b>어메이징 숏</b><span>한 편에 한 이야기. 3편 공개</span></a></li><li><a href="#blank"><b>BLANK</b><span>이어지는 음악 드라마. 6화까지 공개</span></a></li></ul>
 </section>
 
-<section class="sec blk" id="blank" aria-labelledby="hb">
-  <div class="bar"><h2 id="hb">BLANK</h2><a href="blank/">시리즈 보기</a></div>
-  <a class="b__cut" href="blank/" aria-label="BLANK 시리즈 보기"><span data-pack="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/3381ba99-0463-4b32-880f-b1485d547578.zip" aria-hidden="true"></span><i></i><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><mask id="m"><rect x="-10" y="-10" width="1020" height="1020" fill="#fff"/><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z" fill="#000"/></mask><rect x="-10" y="-10" width="1020" height="1020" mask="url(#m)"/></svg></a>
-  <div class="blk__g">
-    <div>
-      <p class="big" style="margin:0;max-width:none">빼앗긴 내 노래를<br>되찾는다.</p>
-      <p>배달 간 파티에서 내가 만든 노래가 나온다. 차트 1위. 그런데 내 이름이 없다. 매 화 새 노래가 나오는 음악 드라마.</p>
-      <div class="go"><a class="btn" href="blank/#ep-1">1화 보기</a></div>
-    </div>
-    <div><ol class="trk"><li><a href="blank/#ep-1" data-x="0%" data-y="0%"><i>1화</i><b>네 번째 비트</b><span>2분 32초</span></a></li><li><a href="blank/#ep-2" data-x="25%" data-y="0%"><i>2화</i><b>계약금 일억</b><span>2분 24초</span></a></li><li><a href="blank/#ep-3" data-x="50%" data-y="0%"><i>3화</i><b>이름 사용 금지</b><span>2분 18초</span></a></li><li><a href="blank/#ep-4" data-x="75%" data-y="0%"><i>4화</i><b>먹고 가</b><span>1분 58초</span></a></li><li><a href="blank/#ep-5" data-x="100%" data-y="0%"><i>5화</i><b>0위</b><span>1분 58초</span></a></li><li><a href="blank/#ep-6" data-x="0%" data-y="100%"><i>6화</i><b>정전</b><span>2분 2초</span></a></li></ol><p class="trk__e">6화까지 공개했습니다.</p></div>
-  </div>
-</section>
-
-<section class="sec amz" id="amazing" aria-labelledby="ha0">
-  <div class="bar"><h2 id="ha0">어메이징 숏</h2><a href="amazing/">시리즈 보기</a></div>
-  <a class="reel" href="amazing/" aria-label="어메이징 숏 시리즈 보기" style="display:block"><span class="film" aria-hidden="true"></span><span class="logo" aria-hidden="true"><span class="logo__col"><span class="logo__word" aria-hidden="true">어메이징</span><span class="logo__tag" aria-hidden="true"><i>A</i><i>M</i><i>A</i><i>Z</i><i>I</i><i>N</i><i>G</i><i class="sp"></i><i>S</i><i>H</i><i>O</i><i>R</i><i>T</i></span></span><span class="logo__ticket" aria-hidden="true">숏</span></span></a>
-  <div class="amz__t"><b>평범한 하루에 찾아온 기적 하나.</b><p>한 편에 한 이야기. 이어지지 않으니 아무 편이나 먼저 보셔도 됩니다.</p></div>
+<section class="sec amz" id="amazing" aria-labelledby="ha">
+  <div class="bar"><i>작품</i><h3 id="ha">어메이징 숏</h3><a href="amazing/">전체 보기</a></div>
+  <a class="reel" href="amazing/" aria-label="어메이징 숏 전체 보기"><span class="film" aria-hidden="true"></span><span class="logo" aria-hidden="true"><span class="logo__col"><span class="logo__word" aria-hidden="true">어메이징</span><span class="logo__tag" aria-hidden="true"><i>A</i><i>M</i><i>A</i><i>Z</i><i>I</i><i>N</i><i>G</i><i class="sp"></i><i>S</i><i>H</i><i>O</i><i>R</i><i>T</i></span></span><span class="logo__ticket" aria-hidden="true">숏</span></span></a>
+  <div class="amz__t"><b>평범한 하루에 찾아온 기적 하나.</b><p>이어지지 않는 이야기라 아무 편이나 먼저 보셔도 됩니다.</p></div>
   <ul class="post" tabindex="0" aria-label="어메이징 숏 공개작"><li><a href="amazing/#ep-01"><img src="assets/ep08.jpg" alt="" width="480" height="854" loading="lazy"><b>야간 자율학습</b><span>야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.</span></a></li><li><a href="amazing/#ep-02"><img src="assets/ep10.jpg" alt="" width="480" height="854" loading="lazy"><b>보조출연자 47번</b><span>40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.</span></a></li><li><a href="amazing/#ep-03"><img src="assets/ep01.jpg" alt="" width="480" height="854" loading="lazy"><b>분실물 센터</b><span>막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</span></a></li></ul>
 </section>
 
-<section class="sec way" id="way" aria-labelledby="hw">
-  <div class="bar"><h2 id="hw">우리의 방향</h2></div>
-  <div class="way__in">
-    <p class="big" style="margin:0;max-width:none">이야기가<br>먼저입니다.</p>
-    <p>촬영장 없이 AI로 찍습니다. 그래도 순서는 같습니다. 재미있는 이야기를 먼저 고르고, 그다음에 카메라를 듭니다.</p>
+<section class="sec blk" id="blank" aria-labelledby="hb">
+  <div class="bar"><i>작품</i><h3 id="hb">BLANK</h3><a href="blank/">전체 보기</a></div>
+  <a class="b__cut" href="blank/" aria-label="BLANK 전체 보기"><span data-pack="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/1762f902-3c48-47f4-9ecb-3e4cea45552d.zip" aria-hidden="true"></span><i></i><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><mask id="m"><rect x="-10" y="-10" width="1020" height="1020" fill="#fff"/><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z" fill="#000"/></mask><rect x="-10" y="-10" width="1020" height="1020" mask="url(#m)"/></svg></a>
+  <div class="blk__g">
+    <div>
+      <p class="h">빼앗긴 내 노래를<br>되찾는다.</p>
+      <p class="t">배달 간 파티에서 내가 만든 노래가 나온다. 차트 1위. 그런데 내 이름이 없다.</p>
+      <div class="go"><a class="btn" href="blank/#ep-1">1화 보기</a></div>
+    </div>
+    <ol class="trk"><li><a href="blank/#ep-1" data-x="0%" data-y="0%"><i>1화</i><b>네 번째 비트</b><span>2분 32초</span></a></li><li><a href="blank/#ep-2" data-x="25%" data-y="0%"><i>2화</i><b>계약금 일억</b><span>2분 24초</span></a></li><li><a href="blank/#ep-3" data-x="50%" data-y="0%"><i>3화</i><b>이름 사용 금지</b><span>2분 18초</span></a></li><li><a href="blank/#ep-4" data-x="75%" data-y="0%"><i>4화</i><b>먹고 가</b><span>1분 58초</span></a></li><li><a href="blank/#ep-5" data-x="100%" data-y="0%"><i>5화</i><b>0위</b><span>1분 58초</span></a></li><li><a href="blank/#ep-6" data-x="0%" data-y="100%"><i>6화</i><b>정전</b><span>2분 2초</span></a></li></ol>
+  </div>
+</section>
+
+<section class="sec us" id="us" aria-labelledby="hu">
+  <div class="us__top"><div class="lamp" aria-hidden="true"><i></i></div><h2 class="part" id="hu">우리<br> 이야기</h2></div>
+  <div class="bar"><i>우리 이야기</i><h3>방향</h3></div>
+  <div class="us__in">
+    <p class="h" style="margin-top:clamp(40px,5vw,72px)">이야기가<br>먼저입니다.</p>
+    <p class="t">촬영장도 카메라도 없이 AI로 찍습니다. 그래도 순서는 같습니다. 재미있는 이야기를 먼저 고르고, 찍는 건 그다음입니다.</p>
     <ul class="rule">
-      <li><h3>평범한 하루에서 시작합니다.</h3><p>야자 하다 졸던 교실, 떡볶이 배달, 지하철 분실물 센터. 누구나 아는 자리에서 이야기를 엽니다. 멋있는 장면일수록 그럴 만한 이유부터 만듭니다.</p></li>
-      <li><h3>한 화에 한 곡, 새 노래가 나옵니다.</h3><p>BLANK는 매 화 노래를 새로 만듭니다. 가사는 그 화에서 인물이 겪은 일로 씁니다. 드라마를 보고 나면 노래가 남도록.</p></li>
-      <li><h3>다음 편이 궁금해야 합니다.</h3><p>한 편은 3분 안팎. 휴대폰을 세로로 든 채 끝까지 보고, 다음이 궁금해지는 데서 멈춥니다.</p></li>
+      <li><h4>있을 법한 이야기를 고릅니다.</h4><p>누구나 아는 자리에서 시작합니다. 멋있는 장면일수록 그럴 만한 이유부터 만듭니다.</p></li>
+      <li><h4>마음에 들 때까지 다시 찍습니다.</h4><p>어색한 표정 하나, 튀는 컷 하나도 그냥 넘기지 않습니다. 노래도 장면에 맞춰 새로 만듭니다.</p></li>
+      <li><h4>짧아도 다음이 궁금하게.</h4><p>한 편은 3분 안팎입니다. 휴대폰을 세로로 든 채 끝까지 보고, 다음 편을 누르게 만드는 것이 목표입니다.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="sec last" id="contact" aria-labelledby="hl">
-  <div class="bar"><h2 id="hl">연락</h2></div>
-  <div class="last__in">
-    <div class="lampbox" aria-hidden="true"><div class="lamp"><i class="l3"></i><i class="l4"></i></div></div>
-    <p class="big" style="margin:0;max-width:none;color:inherit">재미있는 이야기,<br>같이 만들어 봐요.</p>
-    <p>이야기가 있는 분도, 함께 만들고 싶은 분도 좋습니다. 편하게 메일 주세요.</p>
-    <a class="mail" href="mailto:53desk@gmail.com">53desk@gmail.com</a>
-    <div class="go"><a class="btn" href="mailto:53desk@gmail.com">메일 쓰기</a><button type="button" class="btn btn--o" id="copy" aria-live="polite">주소 복사</button></div>
-    <footer class="foot"><b>Amazing Studio</b>, A DGN House Label<br>영상과 음악은 전부 AI로 만들었습니다. 만든 사람 H.Kim</footer>
+<section class="sec call" id="contact" aria-labelledby="hc">
+  <div class="bar"><i>우리 이야기</i><h3 id="hc">연락</h3></div>
+  <div class="call__in">
+    <div>
+      <p class="h">이야기<br>들려주세요.</p>
+      <p class="t">떠오른 이야기가 있는 분도, 함께 만들고 싶은 분도 좋습니다. 편하게 메일 주세요.</p>
+      <a class="mail" href="mailto:53desk@gmail.com">53desk@gmail.com</a>
+      <div class="go"><a class="btn" href="mailto:53desk@gmail.com">메일 쓰기</a><button type="button" class="btn btn--o" id="copy" aria-live="polite">주소 복사</button></div>
+    </div>
+    <footer class="foot"><b>Amazing Studio</b>, A DGN House Label<br>영상과 음악은 전부 AI로 만들었습니다. 만든 사람 H.KIM</footer>
   </div>
 </section>
 </main>
 <script>
 (function(){
-  var D=document,l=D.querySelector('.last'),cut=D.querySelector('.b__cut'),pic=cut.querySelector('i'),cp=D.getElementById('copy'),t=0;
-  /* 네 번째 불: 마지막 구간에 들어서면 켜진다 */
-  if(window.IntersectionObserver)new IntersectionObserver(function(e){l.classList.toggle('on',e[0].isIntersecting)},{rootMargin:'-45% 0px -45% 0px'}).observe(l);else l.className+=' on';
+  var D=document,$=function(s){return D.querySelector(s)},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* 첫 화면: 넘긴 만큼 세로 화면이 커진다 */
+  var run=$('.run'),op=$('.open'),f=$('.film0'),fi=$('.film0__in'),nm=op.querySelectorAll('.name span'),lab=$('.lab'),tiny=$('.tiny'),say=$('.say'),W,H,fw,fh,cw,cy,busy=false;
+  function lay(){W=op.clientWidth;H=op.clientHeight;var m=W<860;fw=Math.min(W*(m?.6:.3),H*(m?.5:.68)*9/16);fh=fw*16/9;cw=Math.max(W,H*9/16);cy=H*(m?.45:.5);paint()}
+  function cl(v){return Math.max(0,Math.min(1,v))}
+  function paint(){
+    busy=false;var p=still?0:cl(pageYOffset/(run.offsetHeight-H)),q=cl(p/.6),k=q*q*(3-2*q),l=(W-fw)/2*(1-k),t=(cy-fh/2)*(1-k),b=(H-cy-fh/2)*(1-k),o=cl(1-k*2.2),s=cl((p-.52)/.2);
+    f.style.clipPath='inset('+t.toFixed(1)+'px '+l.toFixed(1)+'px '+b.toFixed(1)+'px round '+(16*(1-k)).toFixed(1)+'px)';f.style.setProperty('--k',k.toFixed(3));
+    fi.style.transform='translate(-50%,-50%) translateY('+((cy-H/2)*(1-k)).toFixed(1)+'px) scale('+((fw+(cw-fw)*k)/cw).toFixed(4)+')';
+    nm[0].style.transform='translateY('+(-k*H*.34).toFixed(1)+'px)';nm[1].style.transform='translateY('+(k*H*.34).toFixed(1)+'px)';lab.style.transform=nm[1].style.transform;
+    nm[0].style.opacity=nm[1].style.opacity=lab.style.opacity=tiny.style.opacity=o;say.style.opacity=s;say.classList.toggle('on',s>.02);
+  }
+  addEventListener('scroll',function(){if(!busy&&pageYOffset<run.offsetHeight+200){busy=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',lay);lay();
+  /* 연락: 들어서면 불이 켜진다 */
+  var c=$('.call');if(window.IntersectionObserver&&!still){c.classList.add('off');new IntersectionObserver(function(e){c.classList.toggle('off',!e[0].isIntersecting)},{rootMargin:'0px 0px -42% 0px'}).observe(c)}
   /* 회차 줄에 올리면 그 화의 장면이 BLANK 글자 안에 들어온다 */
+  var cut=$('.b__cut'),pic=cut.querySelector('i');
   [].forEach.call(D.querySelectorAll('.trk a'),function(a){
     function on(){pic.style.setProperty('--x',a.dataset.x);pic.style.setProperty('--y',a.dataset.y);cut.classList.add('pick')}function off(){cut.classList.remove('pick')}
     a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
   });
+  var cp=D.getElementById('copy'),tm=0;
   cp.addEventListener('click',function(){
-    function done(s){cp.textContent=s;clearTimeout(t);t=setTimeout(function(){cp.textContent='주소 복사'},2000)}
+    function done(s){cp.textContent=s;clearTimeout(tm);tm=setTimeout(function(){cp.textContent='주소 복사'},2000)}
     var v='53desk@gmail.com';if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){done('복사했습니다')},function(){done(v)});else done(v);
   });
 })();
