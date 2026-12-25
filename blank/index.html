@@ -93,11 +93,12 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 .cast ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}
 .face{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1a18}
 .face i{position:absolute;inset:0;background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4cf9627c-2867-4056-bdb2-f50b2ceadf44.jpg);background-size:500% 200%;background-position:var(--x) var(--y);filter:grayscale(1) contrast(1.12);transform:scale(var(--s,1));transition:filter .5s}
+.face .own{background-size:cover;background-position:50% 0}
 .cast li.on .face i{filter:none}
 @media (hover:hover){li:hover .face i{filter:none}}
 .cast h3{margin-top:12px;font-weight:900;font-size:22px;letter-spacing:-.04em}
 .cast li p{font-size:14px;color:var(--dim);line-height:1.5}
-@media (min-width:900px){.cast ul{grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 14px}}
+@media (min-width:900px){.cast ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 14px}}
 
 .foot{padding:32px var(--g) max(48px,env(safe-area-inset-bottom));border-top:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;font-size:14px;color:var(--dim)}
 .foot a{color:var(--ink);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
@@ -184,6 +185,7 @@ html.lock,html.lock body{overflow:hidden}
     <li><div class="face"><i style="--x:25%;--y:100%"></i></div><h3>문재경</h3><p>레이블 템포의 실장. 일억짜리 계약서를 들고 온다</p></li>
     <li><div class="face"><i style="--x:50%;--y:100%"></i></div><h3>윤세한</h3><p>레이블 템포의 대표. 돈이 되는 이름만 남긴다</p></li>
     <li><div class="face"><i style="--x:75%;--y:100%"></i></div><h3>옥순자</h3><p>LP바 주인. 한때 이름 없이 히트곡을 썼다</p></li>
+    <li><div class="face"><i class="own" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/bb381cc9-40af-41c7-a25f-26cc970f8569.jpg)"></i></div><h3>만석</h3><p>을지로 배틀 래퍼. 빈자리는 제 이름으로 채운다</p></li>
     <li><div class="face"><i style="--x:100%;--y:100%"></i></div><h3>루카카</h3><p>언더 100의 98위. 한겸의 첫 상대</p></li>
   </ul>
 </section>
