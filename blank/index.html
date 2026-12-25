@@ -32,10 +32,9 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 .top a{display:inline-flex;align-items:center;min-height:44px;gap:6px}
 .top svg{width:18px;height:18px}
 
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#fff}
+.run{position:relative;height:200vh;height:200svh}
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#fff}
 .hero__v,.hero .sheet{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero__v{animation:in 1.2s var(--ease) both}
-@keyframes in{from{opacity:0}}
 .hero h1{position:absolute;inset:calc(58px + env(safe-area-inset-top)) var(--g) calc(98px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between}
 .hero h1 svg{display:block;width:100%;height:30%;overflow:visible}
 .hero__go{position:absolute;left:var(--g);right:var(--g);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;font-weight:600}
@@ -129,7 +128,7 @@ html.lock,html.lock body{overflow:hidden}
 .pl.bad .pl__err{display:grid}.pl.bad .pl__mid{display:none}
 .pl__spin{position:absolute;left:50%;top:50%;display:none;width:44px;height:44px;margin:-22px;border:3px solid rgba(236,232,223,.22);border-top-color:var(--paper);border-radius:50%;animation:spin 1s linear infinite;pointer-events:none}
 .pl.wait:not(.ui):not(.bad) .pl__spin{display:block}@keyframes spin{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.run{height:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @font-face{font-family:"AmazingLogo";src:url(../assets/amazing-logo.woff2) format("woff2");font-display:block}
 .top a.to-a{gap:.22em;font-family:"AmazingLogo","Black Han Sans",sans-serif;font-weight:400;font-size:21px;line-height:1;color:#fff;opacity:.95}
 .to-a__t{display:grid;place-items:center;width:1.12em;border-radius:.16em;background:linear-gradient(150deg,#efdcaa 0%,#cfae6e 48%,#a9864b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#141a3a;line-height:1;padding-bottom:.03em;-webkit-mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat}
@@ -137,18 +136,17 @@ html.lock,html.lock body{overflow:hidden}
 .top a.to-a:hover{opacity:1}
 @media(min-width:900px){.top a.to-a{font-size:24px}}
 </style>
-<script src="../holiday.js?v=3"></script>
-<script src="../motion.js?v=2"></script>
+<script src="../holiday.js?v=4"></script>
+<script src="../motion.js?v=3"></script>
 </head>
 <body>
-<header class="top"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>Amazing Studio</a><a class="to-a" href="../amazing/" aria-label="다른 시리즈 어메이징 숏 보기"><span class="to-a__w" aria-hidden="true">어메이징</span><span class="to-a__t" aria-hidden="true">숏</span></a></header>
 <main>
-<section class="hero" aria-labelledby="t">
-  <span class="sheet" style="--x:0%;--y:0%" aria-hidden="true"></span>
-  <span class="hero__v" data-frames="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/775993a5-ffa4-4fed-b3a5-8c69e1c21ad0.jpg" aria-hidden="true"></span>
+<div class="run"><section class="hero" aria-labelledby="t">
+  <header class="top"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>Amazing Studio</a><a class="to-a" href="../amazing/" aria-label="다른 시리즈 어메이징 숏 보기"><span class="to-a__w" aria-hidden="true">어메이징</span><span class="to-a__t" aria-hidden="true">숏</span></a></header>
+  <span class="hero__v" data-pack="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/72253fa7-395e-435c-9e04-96fc4effa9e3.zip" aria-hidden="true"></span>
   <h1 id="t" aria-label="BLANK"><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z" fill="currentColor"/></svg><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z" fill="currentColor"/></svg></h1>
   <div class="hero__go"><a class="go" href="#ep-1" data-ep="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z" fill="currentColor"/></svg>1화 보기</a><span>6화까지 공개</span></div>
-</section>
+</section></div>
 <p class="say">배달 간 파티에서 내가 만든 노래가 나온다. 차트 1위. 그런데 내 이름이 없다.</p>
 <dl class="roll"><dt>작사</dt><dd>백도준</dd><dt>작곡</dt><dd>백도준</dd><dt>진짜 만든 사람</dt><dd><span class="blank" role="img" aria-label="빈칸"></span></dd></dl>
 
@@ -199,12 +197,12 @@ html.lock,html.lock body{overflow:hidden}
 </div>
 
 <script type="application/json" id="data">[
-{"no":1,"title":"네 번째 비트","len":"2분 32초","song":"네 번째 비트","log":"배달 간 음원 파티에서 삼십만 원에 넘긴 내 노래가 1위 곡으로 나온다.","id":"8a646ca6-72c5-4d32-a9a9-04b20e28f2e9","x":"0%","y":"0%"},
+{"no":1,"title":"네 번째 비트","len":"2분 45초","song":"네 번째 비트","log":"배달 간 음원 파티에서 삼십만 원에 넘긴 내 노래가 1위 곡으로 나온다.","id":"7d4caf5b-9269-4b67-95e0-504de22bc4c1","x":"0%","y":"0%"},
 {"no":2,"title":"계약금 일억","len":"2분 24초","song":"월세 냈어","log":"밀린 월세를 낸 아침, 일억짜리 계약서를 든 사람이 옥상으로 찾아온다.","id":"aa4b34ac-6f55-46f3-99fe-82628387b040","x":"25%","y":"0%"},
-{"no":3,"title":"이름 사용 금지","len":"2분 8초","song":"펜은 좋더라","log":"계약서 제8조, 을은 자신의 이름을 사용할 수 없다. 한겸은 펜을 내려놓고 걸어서 집에 간다.","id":"bc8b9923-0e70-4590-acc6-35b67cb180d9","x":"50%","y":"0%"},
+{"no":3,"title":"이름 사용 금지","len":"2분 18초","song":"펜은 좋더라","log":"계약서 제8조, 을은 자신의 이름을 사용할 수 없다. 한겸은 펜을 내려놓고 걸어서 집에 간다.","id":"7445db68-9d86-47ce-9c24-995c130bf8a6","x":"50%","y":"0%"},
 {"no":4,"title":"먹고 가","len":"1분 58초","song":"먹고 가","log":"새벽 시장에서 녹음한 순댓국집 할머니의 욕이 하루 만에 백만 번 재생된다.","id":"a47d40ef-c55d-413c-a80c-2531b1f3f1f7","x":"75%","y":"0%"},
 {"no":5,"title":"0위","len":"1분 58초","song":"아래층","log":"금요일마다 열리는 순위전에 이름을 올렸다. 100위 아래, 0위.","id":"0c1fa330-c6bd-4e96-abe4-59642f273b22","x":"100%","y":"0%"},
-{"no":6,"title":"정전","len":"2분","song":"정전","log":"관객이 막 뛰려는 순간, 공연장 불이 전부 꺼진다.","id":"4a346060-fc04-4292-89eb-09adad99622c","x":"0%","y":"100%"}
+{"no":6,"title":"정전","len":"2분 2초","song":"정전","log":"관객이 막 뛰려는 순간, 공연장 불이 전부 꺼진다.","id":"e7193bc6-d423-4c89-808b-545a9643ef65","x":"0%","y":"100%"}
 ]</script>
 <script type="application/json" id="soon">[
 {"no":7,"title":"작자 미상","log":"LP바에서 꺼낸 낡은 판 한 장. 만든 사람 칸에 이름 대신 ‘작자 미상’이 적혀 있다.","x":"25%","y":"100%"},

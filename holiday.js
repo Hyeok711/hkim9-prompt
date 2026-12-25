@@ -95,9 +95,10 @@
       watch(cut, function () { var a = wrap.getBoundingClientRect(), b = cut.getBoundingClientRect(); draw(s, sp.map(function (q) { return [b.left - a.left + q[0] * b.width / 1000, b.left - a.left + q[1] * b.width / 1000, b.top - a.top + 1, Math.max(9, b.width * .026)]; })); });
       ticketCap(doc.querySelector('.a .logo'));
       hat(doc.querySelector('.brand'), 1, 5, 19);
+      var open = doc.querySelector('.open'); if (open) snow(open, open.querySelector('.open__t'));
     }
     if (title) {
-      var hero = title.parentNode; snow(hero, title); hero.parentNode.insertBefore(ribbon(), hero.nextSibling);
+      var hero = title.parentNode, box = hero.closest('.run') || hero; snow(hero, title); box.parentNode.insertBefore(ribbon(), box.nextSibling);
       var sv = title.querySelectorAll('svg'), l = layer(title), sets = [].map.call(sv, function (v) { return tops(v.querySelector('path').getAttribute('d')); });
       watch(title, function () { var a = title.getBoundingClientRect(), L = []; [].forEach.call(sv, function (v, i) { var b = v.getBoundingClientRect(); sets[i].forEach(function (q) { L.push([b.left - a.left + q[0] * b.width / 1000, b.left - a.left + q[1] * b.width / 1000, b.top - a.top + 2, Math.max(8, Math.min(13, b.width * .022))]); }); }); draw(l, L); });
     }
