@@ -232,13 +232,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .pf__b{cursor:default}.pf__b::after{inset:46% 0 0}
   .pf__i{top:50%;width:max(calc(100% + var(--lean) + 4px),calc(var(--ch)*.8));height:auto;min-width:0;transform:translate(-50%,-50%) skewX(7deg)}
   .pf__t{left:18px;right:auto;bottom:22px;width:max-content;transform:skewX(7deg);transform-origin:0 100%;transition:transform .5s var(--ease),left .5s var(--ease)}
-  .pf__t b{font-size:clamp(18px,1.55vw,26px);transform-origin:0 100%;transition:transform .5s var(--ease)}
+  .pf__t b{font-size:clamp(15px,1.55vw,26px);transform-origin:0 100%;transition:transform .5s var(--ease)}
   .pf__t span{position:absolute;left:0;top:100%;width:calc(var(--ow) - 56px);margin-top:10px;font-size:clamp(17px,1.35vw,21px);opacity:0;transition:opacity .2s}
   .pf.on .pf__t{left:28px;transform:translateY(-112px) skewX(7deg)}.pf.on .pf__t b{transform:scale(2.1)}.pf.on .pf__t span{opacity:1;transition:opacity .35s .16s}
   .pf__p{left:34px;bottom:26px;min-height:50px;font-size:17px;transform:skewX(7deg);transform-origin:0 100%;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}.pf.on .pf__p{opacity:1;visibility:visible;transition-delay:.16s}.pf__p:hover{background:#fff;color:#000}
   .win ol{grid-template-columns:repeat(5,1fr);gap:clamp(30px,3.6vw,60px) clamp(16px,2vw,34px)}.wi__f{border-width:9px;border-bottom-width:14px}.wi b{font-size:21px}
   .wi__p{display:block;position:absolute;z-index:3;left:14px;right:14px;bottom:36px;font-size:16px;line-height:1.5;color:#fff;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .35s var(--ease)}.wi__f::after{content:"";position:absolute;z-index:2;inset:30% 0 0;background:linear-gradient(0deg,#000e,#0000);opacity:0;transition:opacity .25s}.wi:hover .wi__p,.wi:hover .wi__f::after{opacity:1;transform:none}
 }
+@media (min-width:860px) and (max-aspect-ratio:1/1){.ts:first-child b{left:calc(50% + 10vw)}.ts:last-child b{left:calc(50% - 7vw)}}
 </style>
 <script src="../holiday.js?v=8"></script>
 </head>
