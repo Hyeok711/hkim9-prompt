@@ -12,9 +12,10 @@
     '.hol-rib{position:relative;z-index:2;display:grid;place-items:center;height:46px;overflow:hidden;color:#b5131f;background:linear-gradient(180deg,#d9cba8 0,#fbf5e6 14%,#f1e7cf 50%,#fbf5e6 86%,#cfc09b 100%);font:400 24px/1 "Holiday",Georgia,serif;letter-spacing:.01em;white-space:nowrap}' +
     '.hol-rib::before,.hol-rib::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:#b5131f}.hol-rib::before{top:6px}.hol-rib::after{bottom:6px}' +
     '.hol-hat{position:absolute;pointer-events:none;overflow:visible}' +
-    /* 홈페이지: BLANK 구간이 빨강이 된다 */
-    '.hol .blk{--bg:#b5131f;--fg:#fff6e6}.hol .b__cut{background:#1c0709}.hol .open .hol-snow{z-index:2}.hol .reel .hol-snow{z-index:3}.hol-big{position:absolute;inset:0;z-index:4;pointer-events:none}' +
-    '@media (min-width:860px){.hol main>.hol-rib{height:64px;font-size:34px}}';
+    '.hol .open .hol-snow{z-index:2}.hol-big{position:absolute;inset:0;z-index:4;pointer-events:none}' +
+    /* 홈페이지(OTT): 대표 화면에 눈, 이름에 모자, 아래에 리본 */
+    '.hol .hero .hol-snow{z-index:2;height:100%;-webkit-mask:linear-gradient(#000 70%,transparent 96%);mask:linear-gradient(#000 70%,transparent 96%)}.hol .ott .hol-rib{height:36px;margin-top:26px;font-size:20px}.hol .ott .hol-rib::before{top:4px}.hol .ott .hol-rib::after{bottom:4px}' +
+    '@media (min-width:860px){.hol .ott .hol-rib{height:42px;margin-top:0;font-size:23px}}';
   doc.head.appendChild(css);
 
   var NS = 'http://www.w3.org/2000/svg';
@@ -81,16 +82,20 @@
   }
 
   function init() {
-    var blk = doc.querySelector('.blk'), title = doc.querySelector('.hero h1#t'), stage = doc.querySelector('.hero__stage');
-    if (blk) {
-      var open = doc.querySelector('.open'), cut = blk.querySelector('.b__cut'), sp = tops(cut.querySelector('mask path').getAttribute('d')), s = layer(blk), reel = doc.querySelector('.reel'), film = reel.querySelector('.film');
+    var title = doc.querySelector('.hero h1#t'), stage = doc.querySelector('.hero__stage');
+    /* 홈페이지(OTT) */
+    if (doc.querySelector('.ott')) {
+      var hr = doc.querySelector('.hero'), br = doc.querySelector('.nav .brand'), wd = hr.querySelector('.sc__n svg'), wl = layer(wd.parentNode), wt = tops(wd.querySelector('path').getAttribute('d'));
+      snow(hr); hr.parentNode.insertBefore(ribbon(), hr.nextSibling); hat(br, 0, 0, 20);
+      watch(br, function () { var fz = parseFloat(getComputedStyle(br).fontSize), v = br.querySelector('.hol-hat'); v.setAttribute('width', fz * .62); v.setAttribute('height', fz * .5); v.style.left = -fz * .1 + 'px'; v.style.top = -fz * .3 + 'px'; });
+      watch(wd, function () { var w = wd.clientWidth || wd.getBoundingClientRect().width; draw(wl, wt.map(function (q) { return [q[0] * w / 1000, q[1] * w / 1000, 1, Math.max(9, Math.min(24, w * .03))]; })); });
+    }
+    /* 스튜디오 소개: 큰 이름에 눈과 모자 */
+    var open = doc.querySelector('.open');
+    if (open) {
       snow(open, open.querySelector('.name')); var w = open.querySelector('.name span'), cap = doc.createElement('div'); cap.className = 'hol-big'; open.insertBefore(cap, open.querySelector('.lab')); hat(cap, 0, 0, 40);
       watch(w, function () { var fz = parseFloat(getComputedStyle(w).fontSize), v = cap.firstChild; v.setAttribute('width', fz * .5); v.setAttribute('height', fz * .4); v.style.left = w.offsetLeft - fz * .02 + 'px'; v.style.top = w.offsetTop - fz * .16 + 'px'; });
       var go = function () { cap.style.transform = w.style.transform; cap.style.opacity = w.style.opacity || 1; }; addEventListener('scroll', function () { requestAnimationFrame(go); }, { passive: true });
-      watch(cut, function () { var a = blk.getBoundingClientRect(), b = cut.getBoundingClientRect(); draw(s, sp.map(function (q) { return [b.left - a.left + q[0] * b.width / 1000, b.left - a.left + q[1] * b.width / 1000, b.top - a.top + 1, Math.max(9, Math.min(26, b.width * .026))]; })); });
-      blk.parentNode.insertBefore(ribbon(), blk);
-      snow(reel, null, { beam: function () { var c = reel.getBoundingClientRect(), f = film.getBoundingClientRect(); return { x: f.left - c.left + f.width * .545, y: f.top - c.top + f.height * .474, r: c.width }; } });
-      ticketCap(reel.querySelector('.logo'));
     }
     if (title) {
       var hero = title.parentNode, box = hero.closest('.run') || hero; snow(hero, title); box.parentNode.insertBefore(ribbon(), box.nextSibling);
