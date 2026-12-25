@@ -26,7 +26,7 @@
 <style>
 @font-face{font-family:"AmazingLogo";src:url(../assets/amazing-logo.woff2) format("woff2");font-display:block}
 /* 바탕은 홈페이지와 같다. 가만히 있으면 멈춰 있고, 손대면 움직인다 */
-:root{--g:clamp(16px,3.6vw,64px);--dim:#a7a7b0;--ln:#2b2b31;--nav:60px;--ease:cubic-bezier(.2,.8,.2,1);--po:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/2165b6e5-1d19-43dc-9683-1f80c8b2362c.jpg);--cv:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/3a1c4e02-5623-4675-a439-892ac07a3695.jpg);--fc:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4cf9627c-2867-4056-bdb2-f50b2ceadf44.jpg);--so:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/43b88935-a7a3-4974-b6d5-df74997e9234.jpg)}
+:root{--g:clamp(16px,3.6vw,64px);--dim:#a7a7b0;--ln:#2b2b31;--nav:60px;--ease:cubic-bezier(.2,.8,.2,1);--po:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/2165b6e5-1d19-43dc-9683-1f80c8b2362c.jpg);--cv:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/3a1c4e02-5623-4675-a439-892ac07a3695.jpg);--fc:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4cf9627c-2867-4056-bdb2-f50b2ceadf44.jpg);--so:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/43b88935-a7a3-4974-b6d5-df74997e9234.jpg);--fa:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/2f54f795-022e-4736-8117-b140ff2471e5.jpg)}
 @property --amb{syntax:"<color>";inherits:true;initial-value:#22324f}
 *,*::before,*::after{box-sizing:border-box}
 html{background:#000;color-scheme:dark;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
@@ -241,9 +241,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .cr8 dl div{grid-template-columns:clamp(150px,17vw,300px) 1fr}
   .sg__b{grid-template-columns:1fr auto 44px;gap:0 32px;padding:clamp(12px,1.35vw,24px) 0}.sg__b .cv{display:none}.sg__t{grid-column:1;grid-row:1;align-self:center;font-size:clamp(34px,4.7vw,84px);line-height:1.12;font-weight:900;letter-spacing:-.065em}.sg__t i{font-size:.36em}.sg__b small{grid-column:2;grid-row:1;align-self:center;font-size:17px;text-align:right}.sg__k{grid-area:1/3/2/4;font-size:28px;height:44px}.sg__k .eq{height:30px}
   .sg__x{grid-template-columns:repeat(3,auto);justify-content:start;padding:4px 0 50px;font-size:20px}
-  .cst{gap:8px;overflow:visible;padding:0 var(--g);height:clamp(420px,66svh,680px)}
+  .cst{--ch:clamp(420px,66svh,680px);gap:8px;overflow:visible;padding:0 var(--g);height:var(--ch)}
   .cp{flex:1 1 0;min-width:0;border-radius:10px;transition:flex-grow .55s var(--ease);cursor:default}.cp.on{flex-grow:4.4}
-  .cp__i{position:absolute;inset:0;aspect-ratio:auto}.cp__i i{inset:0 auto 0 50%;height:100%;width:auto;aspect-ratio:4/5;min-width:100%;translate:-50% 0}
+  .cp__i{position:absolute;inset:0;aspect-ratio:auto}.cp__i i{inset:auto;left:50%;top:50%;width:max(100%,calc(var(--ch)*.8));height:auto;aspect-ratio:4/5;translate:-50% -50%}
   .cp b{left:16px;right:8px;bottom:18px;font-size:20px;white-space:nowrap;transition:font-size .4s var(--ease),bottom .4s var(--ease)}.cp__p{left:24px;right:24px;top:auto;bottom:24px;font-size:18px;opacity:0;white-space:nowrap}
   .cp.on b{left:24px;bottom:58px;font-size:46px}.cp.on .cp__p{opacity:1;transition-delay:.18s}
 }
