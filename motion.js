@@ -38,7 +38,7 @@
     }
     function step(t) {
       var dt = Math.min(.05, (t - t0) / 1000 || .016), d = want() - cur; t0 = t; if (Math.abs(d) > .02) dir = d > 0 ? 1 : -1;
-      if (Math.abs(d) < .02) { run = false; draw(); feed(); return; }
+      if (Math.abs(d) < .08) { run = false; draw(); feed(); return; }
       cur += d * (1 - Math.exp(-dt / .2)); draw(); feed(); requestAnimationFrame(step);
     }
     function ask() { if (N && !run) { run = true; t0 = performance.now(); requestAnimationFrame(step); } }
