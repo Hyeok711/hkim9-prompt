@@ -46,22 +46,22 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 .nav__links a.to-b:hover{opacity:1}
 @media(min-width:900px){.to-b svg{width:86px;height:28px}}
 </style>
-<script src="../holiday.js?v=2"></script>
+<script src="../holiday.js?v=3"></script>
 </head>
 <body>
 
 <style>
 .nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(var(--gutter),env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left));background:linear-gradient(to bottom,rgba(8,11,32,.82),rgba(8,11,32,0))}
-.nav__brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.03em;white-space:nowrap}
+.nav__brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--display);font-weight:700;font-size:15px;white-space:nowrap}
 .nav__name{display:flex;flex-direction:column;line-height:1.1}
-.nav__lens{width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(244,239,226,.18),12px -8px 0 -4px var(--accent)}
+.nav__brand svg{flex:none;width:18px;height:18px}
 .nav__links{display:flex;gap:clamp(14px,3vw,32px);font-size:14px;color:var(--muted);white-space:nowrap}
 .nav__links a{padding:10px 0}
 @media (hover:hover){.nav__links a:hover{color:var(--ink)}}
-@media (max-width:360px){.nav{gap:10px}.nav__brand{gap:10px;font-size:14px}}
+@media (max-width:360px){.nav{gap:10px}.nav__brand{font-size:14px}}
 </style>
 <header class="nav">
-  <a class="nav__brand" href="../"><span class="nav__lens" aria-hidden="true"></span><span class="nav__name">Amazing Studio</span></a>
+  <a class="nav__brand" href="../" aria-label="Amazing Studio 첫 화면으로 나가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg><span class="nav__name">Amazing Studio</span></a>
   <nav class="nav__links" aria-label="주요 메뉴"><a class="to-b" href="../blank/" aria-label="다른 시리즈 BLANK 보기"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z"/></svg></a></nav>
 </header>
 

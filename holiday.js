@@ -15,7 +15,7 @@
     /* 첫 화면 */
     '.hol .covers{position:relative;grid-template-rows:1fr auto 1fr}' +
     '.hol .covers .hol-snow{z-index:2}' +
-    '.hol .cover.b{background:#b5131f;color:#fff6e6}.hol .b__cut svg>rect{fill:#b5131f}.hol .cap,.hol .a .logo{z-index:3}' +
+    '.hol .cover.b{background:#b5131f;color:#fff6e6}.hol .b__cut{background:#1c0709}.hol .b__cut svg>rect{fill:#b5131f}.hol .cap,.hol .a .logo{z-index:3}' +
     '@media (min-width:760px){.hol .covers{grid-template-rows:none;grid-template-columns:1fr auto 1fr}' +
     '.hol .covers .hol-rib{width:60px;height:auto;background:linear-gradient(90deg,#d9cba8 0,#fbf5e6 14%,#f1e7cf 50%,#fbf5e6 86%,#cfc09b 100%);font-size:34px}' +
     '.hol .covers .hol-rib span{writing-mode:vertical-rl;transform:rotate(180deg)}' +
@@ -103,7 +103,7 @@
     }
     if (stage) {
       snow(stage, stage.querySelector('.hero__copy')); var h = doc.querySelector('.hero'); h.parentNode.insertBefore(ribbon(), h.nextSibling);
-      ticketCap(stage.querySelector('.logo')); var ln = doc.querySelector('.nav__lens'); ln.style.position = 'relative'; hat(ln, -3, -12, 19);
+      ticketCap(stage.querySelector('.logo'));
     }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();

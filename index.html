@@ -36,6 +36,7 @@ a{color:inherit;text-decoration:none}h1,h2,p,ul{margin:0;padding:0}ul{list-style
 .covers{display:grid;grid-template-rows:1fr 1fr;height:100vh;height:100svh;min-height:620px}
 .brand{position:absolute;z-index:3;top:calc(4px + env(safe-area-inset-top));left:var(--g);display:inline-flex;align-items:center;gap:11px;min-height:52px;margin:0;color:var(--cream);font-weight:600;font-size:15px;letter-spacing:.03em;line-height:1.1;white-space:nowrap;pointer-events:none}
 .brand::before{content:"";width:12px;height:12px;margin-left:4px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 4px rgba(244,239,226,.18),12px -8px 0 -4px #e23d4b}
+.brand__n{display:flex;flex-direction:column}.brand small{display:flex;justify-content:space-between;width:0;min-width:100%;margin-top:4px;font-weight:500;font-size:8.5px;line-height:1;letter-spacing:0;color:#e8833a}.brand small i{font-style:normal}
 .cover{position:relative;display:block;overflow:hidden;min-width:0;min-height:0}
 .cover:focus-visible{outline:4px solid #ffb14a;outline-offset:-4px;z-index:2}
 .cap{position:absolute;left:var(--g);right:var(--g);bottom:calc(16px + env(safe-area-inset-bottom) * var(--sb,0));display:flex;align-items:flex-end;justify-content:space-between;gap:16px;font-size:15px;line-height:1.4}
@@ -87,11 +88,11 @@ a{color:inherit;text-decoration:none}h1,h2,p,ul{margin:0;padding:0}ul{list-style
 .foot b{color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<script src="holiday.js?v=2"></script>
+<script src="holiday.js?v=3"></script>
 </head>
 <body>
 <main>
-<h1 class="brand" aria-label="어메이징 스튜디오">Amazing Studio</h1>
+<h1 class="brand" aria-label="어메이징 스튜디오, A DGN House Label"><span class="brand__n" aria-hidden="true">Amazing Studio<small><i>A</i><i>&nbsp;</i><i>D</i><i>G</i><i>N</i><i>&nbsp;</i><i>H</i><i>O</i><i>U</i><i>S</i><i>E</i><i>&nbsp;</i><i>L</i><i>A</i><i>B</i><i>E</i><i>L</i></small></span></h1>
 <div class="covers">
   <a class="cover a" href="amazing/" aria-label="어메이징 숏. 한 편에 한 이야기. 8편 공개">
     <span class="film" aria-hidden="true"></span><span class="logo" aria-hidden="true"><span class="logo__col"><span class="logo__word" aria-hidden="true">어메이징</span><span class="logo__tag" aria-hidden="true"><i>A</i><i>M</i><i>A</i><i>Z</i><i>I</i><i>N</i><i>G</i><i class="sp"></i><i>S</i><i>H</i><i>O</i><i>R</i><i>T</i></span></span><span class="logo__ticket" aria-hidden="true">숏</span></span>
