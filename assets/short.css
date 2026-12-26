@@ -1,6 +1,6 @@
 /* 어메이징 숏: 명조 제목과 장면 한 장. BLANK는 길게 늘인 검은 글자. 홈과 어메이징 숏 페이지가 같이 쓴다. */
 .lg{display:inline-flex;align-items:center;gap:.14em;font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;line-height:1;white-space:nowrap}
-.lg i{display:grid;place-items:center;width:1.22em;height:1.18em;padding-bottom:.02em;border-radius:.12em;background:#b8945c;color:#fff;font-style:normal;-webkit-mask:radial-gradient(circle at 0 50%,#0000 .11em,#000 calc(.11em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 .11em,#000 calc(.11em + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 .11em,#000 calc(.11em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 .11em,#000 calc(.11em + .5px)) right/51% 100% no-repeat}
+.lg i{display:grid;place-items:center;width:1.22em;height:1.18em;padding-bottom:.02em;border-radius:.05em;background:#b8945c;color:#fff;font-style:normal;-webkit-mask:radial-gradient(circle at 0 50%,#0000 .11em,#000 calc(.11em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 .11em,#000 calc(.11em + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 .11em,#000 calc(.11em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 .11em,#000 calc(.11em + .5px)) right/51% 100% no-repeat}
 .sf{font-family:"Noto Serif KR","AppleMyungjo",serif;font-weight:500;letter-spacing:-.05em}
 
 /* 장면: 배경 / 제목 / 인물 세 겹. 넘기면 폭이 열리며 화면을 채운다 */
@@ -15,20 +15,20 @@
 .sc__fg{position:absolute;z-index:2;left:var(--tx);bottom:-1px;width:var(--tw);transform:translate3d(calc(var(--mx,0)*8px),calc(max(var(--p,0),0)*7cqh),0)}
 .sc__fg img{display:block;width:100%;height:auto}
 .inf{padding:26px var(--g) 0}
-.inf__n{font-size:15px;font-weight:600;color:#93713b}
+.inf__n{font-size:15px;font-weight:600;color:var(--gold)}
 .inf__d{margin-top:8px;font-size:17px;line-height:1.65;text-wrap:pretty}
-.inf__m{margin-top:4px;font-size:15px;color:#6b6e73}
+.inf__m{margin-top:4px;font-size:15px;color:var(--dim)}
 .inf__go{display:flex;gap:26px;align-items:center;margin-top:16px}
-.kb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;background:#0a0a0a;color:#fff;font-weight:600;font-size:16px;letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+.kb{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
 .kb svg{width:13px;height:13px;fill:currentColor}
-.kt{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;letter-spacing:-.02em;box-shadow:inset 0 -11px 0 -10px #0a0a0a;cursor:pointer;white-space:nowrap}
+.kt{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;letter-spacing:-.02em;box-shadow:inset 0 -11px 0 -10px var(--ink);cursor:pointer;white-space:nowrap}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0;padding:0;list-style:none}
 .fp{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#ddd}
 .fp i{position:absolute;inset:0;background:url(faces-short.jpg) var(--x) 0/600% 100%;filter:grayscale(1) contrast(1.08) brightness(1.12);transition:filter .7s}
 .who li.on .fp i{filter:none}
 .who b{display:block;margin-top:12px;font-family:"Noto Serif KR","AppleMyungjo",serif;font-weight:600;font-size:20px;line-height:1.3;letter-spacing:-.05em}
-.who p{margin-top:2px;font-size:15px;line-height:1.5;color:#6b6e73;text-wrap:pretty}
-@media (hover:hover){.who li:hover .fp i{filter:none}.kb:hover{background:#3a3a3a}.kt:hover{color:#93713b}}
+.who p{margin-top:2px;font-size:15px;line-height:1.5;color:var(--dim);text-wrap:pretty}
+@media (hover:hover){.who li:hover .fp i{filter:none}.kb:hover{background:var(--ink2)}.kt:hover{color:var(--gold)}}
 @media (min-width:860px){
   .sc{height:min(56vw,88svh);min-height:480px}
   .sc::after{background:linear-gradient(90deg,#0009,#0000 52%)}
