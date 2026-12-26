@@ -26,11 +26,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>if(/^#(ep-\d+|now-showing|guide)$/.test(location.hash))location.replace('amazing/'+location.hash)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Serif+KR:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/short.css?v=6">
+<link rel="stylesheet" href="../assets/short.css?v=7">
 <style>
 /* 흰 종이. 앞은 전부 BLANK(길게 늘인 검은 글자, 흑백), 다 끝난 뒤에 어메이징 숏(명조와 장면, assets/short.css).
    장식은 두지 않는다. 가만히 있으면 멈춰 있고, 넘기거나 손대면 움직인다. */
-:root{--g:clamp(20px,4.4vw,84px);--bg:#fff;--ink:#0a0a0a;--ink2:#3a3a3a;--dim:#6b6e73;--gold:#93713b;--ln:#0a0a0a1f;--nav:60px;--ease:cubic-bezier(.2,.8,.2,1);--po:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/b489ea4e-62f4-43e3-9d28-c22cf6aa752c.jpg);--cv:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/a791965e-7bbc-4c39-8c2e-0ca91a80d352.jpg);--fc:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4cf9627c-2867-4056-bdb2-f50b2ceadf44.jpg)}
+:root{--g:clamp(20px,4.4vw,84px);--bg:#fff;--ink:#0a0a0a;--ink2:#3a3a3a;--dim:#6b6e73;--gold:#866530;--ln:#0a0a0a1f;--nav:60px;--ease:cubic-bezier(.2,.8,.2,1);--po:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/b489ea4e-62f4-43e3-9d28-c22cf6aa752c.jpg);--cv:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/a791965e-7bbc-4c39-8c2e-0ca91a80d352.jpg);--fc:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4cf9627c-2867-4056-bdb2-f50b2ceadf44.jpg)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);color-scheme:light;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 html.lock,html.lock body{overflow:hidden}
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .nav{position:fixed;z-index:30;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;height:calc(var(--nav) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--g) 0;background:var(--bg)}
 .brand{position:relative;display:block;font-weight:700;font-size:19px;line-height:1;letter-spacing:-.05em;white-space:nowrap}
 .lab{display:flex;justify-content:space-between;margin:5px .1em 0 .05em;font-weight:600;font-size:8.5px;line-height:1;letter-spacing:0;color:var(--gold)}.lab i{font-style:normal}
-.nav__m{display:flex;align-items:center}.nav__m a{display:flex;align-items:center;min-height:44px}.nav__m a.on{display:none}
+.nav__m{display:flex;align-items:center}.nav__m a{display:flex;align-items:center;min-height:44px}.nav__m a.on{display:none}.nav__m a::before{content:"";width:7px;height:7px;margin:-4px 10px 0 0;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.nav__m .nb::before{margin-top:4px;transform:rotate(225deg)}
 .nb svg{display:block;width:70px;height:23px;fill:var(--ink)}.ns .lg{font-size:20px}
 
 .b1,.b2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;font-weight:600;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .kb1{display:grid;grid-template-columns:34px 1fr auto auto;align-items:center;gap:14px;padding:12px var(--g)}
 .kb1 .po{width:34px;aspect-ratio:3/4}.kb1 .po>i{top:50%;translate:0 -50%;transform:none}
 .kb1 p{min-width:0;font-weight:600;font-size:16px;line-height:1.35;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kb1 small{display:block;font-weight:400;font-size:13px;letter-spacing:-.02em;color:var(--dim)}
-.kb1 button{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;letter-spacing:-.03em;white-space:nowrap}.kb1 .z{font-weight:400;color:var(--dim)}
+.kb1 button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:600;font-size:15px;letter-spacing:-.03em;white-space:nowrap}.kb1 .z{font-weight:400;color:var(--dim)}
 .kp .bar1{position:absolute;left:0;bottom:-1px;height:2px;width:var(--w);background:var(--gold)}
 .go{position:absolute;z-index:1;left:0;right:0;bottom:0;height:3px;background:#fff6}.go::after{content:"";display:block;height:100%;width:var(--w);background:#fff}
 .so{flex:0 0 calc((100vw - 58px)/3.3)}.so>button{display:block;width:100%;text-align:left}
@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .am .kp{margin:0 0 clamp(56px,6vw,96px);border-top:1px solid var(--ln)}
 
 .foot{margin-top:clamp(110px,12vw,210px);padding:34px var(--g) calc(44px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-start;font-size:15px;color:var(--dim)}
-.foot .brand{color:var(--ink)}.foot nav{display:flex;gap:22px;font-weight:500}.foot nav a{min-height:32px}.foot p{flex-basis:100%;font-size:12px;color:var(--dim)}
+.foot .brand{color:var(--ink)}.foot nav{display:flex;gap:22px;font-weight:500}.foot nav a{display:inline-flex;align-items:center;min-height:44px}.foot>button{min-height:44px;opacity:1!important}.foot p{flex-basis:100%;font-size:12px;color:var(--dim)}
 
 /* 카드에 올리면 예고가 돈다 (PC) */
 .pk{position:absolute;z-index:20;width:var(--w);overflow:hidden;background:var(--bg);box-shadow:0 30px 80px #0003;transform-origin:50% 50%}
@@ -151,7 +151,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 @media (min-width:860px){
   :root{--nav:84px}
   .brand{font-size:24px}.lab{font-size:10.5px;margin-top:6px}
-  .nav__m{gap:40px}.nav__m a,.nav__m a.on{position:relative;display:flex;min-height:52px}.nav__m a+a::before{content:"";position:absolute;left:-20px;top:16px;bottom:16px;width:1px;background:var(--ln)}.nav__m a.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--ink)}.nb svg{width:92px;height:28px}.ns .lg{font-size:25px}
+  .nav__m{gap:40px}.nav__m a,.nav__m a.on{position:relative;display:flex;min-height:52px}.nav__m a::before{display:none}.nav__m a+a::before{content:"";display:block;margin:0;border:0;transform:none;height:auto;position:absolute;left:-20px;top:16px;bottom:16px;width:1px;background:var(--ln)}.nav__m a.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--ink)}.nb svg{width:92px;height:28px}.ns .lg{font-size:25px}
   .zoom__i{bottom:38px;font-size:clamp(18px,1.5vw,24px)}.zoom__i br{display:none}
   .zoom__c{bottom:clamp(50px,9vh,110px)}
   .b1,.b2{min-height:54px;padding:0 32px}
@@ -237,7 +237,7 @@ html,body{background:#000;color-scheme:dark}
 </head>
 <body class="ott">
 <header class="nav"><a class="brand" href="./" data-to="top" aria-label="Amazing Studio, A DGH Label. 홈">Amazing Studio<span class="lab" aria-hidden="true"><i>A</i><i>&nbsp;</i><i>D</i><i>G</i><i>H</i><i>&nbsp;</i><i>L</i><i>A</i><i>B</i><i>E</i><i>L</i></span></a>
-  <nav class="nav__m" aria-label="작품"><a class="nb" href="#blank" data-to="blank" aria-label="BLANK"><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z"/></svg></a><a class="ns" href="#short" data-to="short" aria-label="어메이징 숏"><span class="lg" aria-hidden="true">어메이징<i>숏</i></span></a></nav></header>
+  <nav class="nav__m" aria-label="작품"><a class="nb on" href="#blank" data-to="blank" aria-label="BLANK"><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z"/></svg></a><a class="ns" href="#short" data-to="short" aria-label="어메이징 숏"><span class="lg" aria-hidden="true">어메이징<i>숏</i></span></a></nav></header>
 <main>
 <h1 hidden>어메이징 스튜디오</h1>
 <section class="zoom run" id="blank" aria-label="BLANK"><div class="zoom__s"><div class="zoom__v"><span class="zoom__p" data-pack="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/9b7fa532-38b2-4e61-88cd-d5a877d8c923.zip"></span></div><span class="zoom__d"></span><canvas aria-hidden="true"></canvas>
@@ -410,7 +410,7 @@ html,body{background:#000;color-scheme:dark}
 
   /* ---------- 이어서 보기 ---------- */
   function resume(){row1('#keep','blank');row1('#keep2','short')}
-  function row1(q,s){var r=$(q),m=mem(),k=Object.keys(m).filter(function(k){return I[k]&&I[k].s===s}).sort(function(a,b){return m[b].at-m[a].at})[0];r.hidden=!k;if(!k)return;
+  function row1(q,s){var r=$(q),m=mem(),k=Object.keys(m).filter(function(k){return I[k]&&m[k]&&I[k].s===s}).sort(function(a,b){return m[b].at-m[a].at})[0];r.hidden=!k;if(!k)return;
     var e=I[k],p=m[k].d?Math.round(m[k].t/m[k].d*100):0;r.innerHTML='<div class="kb1">'+poster(k)+'<p><small>'+(p?'이어서 보기':'다음 편')+'</small>'+(e.n?e.n+'화 ':e.m+'편 ')+e.t+'</p><button type="button" data-play="'+k+'" aria-label="'+full(k)+(p?' 이어서 보기':' 재생')+'">재생</button>'+(p?'<button type="button" class="z" data-play="'+k+'" data-zero aria-label="'+full(k)+' 처음부터 보기">처음부터</button>':'')+'</div><span class="bar1" style="--w:'+p+'%"></span>'}
   resume();
 
