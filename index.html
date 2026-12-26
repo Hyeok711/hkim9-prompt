@@ -113,16 +113,16 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 /* 커밍순: 아직 안 나온 이야기. 낮에도 검은 극장. 작은 그림을 누르면 큰 자리로 올라온다 */
 .cs{margin-top:clamp(84px,9.6vw,170px);padding:clamp(56px,7vw,120px) 0 clamp(60px,7vw,120px);background:#000;color:#fff;scroll-margin-top:var(--nav)}
 .cs__h{padding:0 var(--g)}
-.cs h2{font-weight:800;font-size:min(16.2vw,190px);line-height:1;letter-spacing:-.065em;white-space:nowrap;margin-left:-.04em}
+.cs h2{font-weight:800;font-size:min(15vw,190px);line-height:1;letter-spacing:-.065em;white-space:nowrap;margin-left:-.04em}
 .cs__h p{margin-top:14px;font-weight:500;font-size:clamp(17px,1.6vw,26px);letter-spacing:-.03em;color:#d8b479}
 .cs__g{margin-top:clamp(28px,3.4vw,56px)}
-.cs__p{position:relative;display:block;overflow:hidden;background:#111}
+.cs__p{position:relative;display:block;overflow:hidden;background:#000}
 .cs__p img,.cs__p i{position:absolute;left:0;width:100%;height:auto;aspect-ratio:9/16;display:block}
 .cs__p i{background:var(--cp) var(--x) var(--y)/500% 200%}
 .cs__t,.cs__t small,.cs__t b{display:block}
 .cs__l{position:relative}
 .cs__l .cs__p{aspect-ratio:4/5}.cs__l .cs__p>*{top:-9%}
-.cs__l .cs__p::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0000,#000b 62%,#000)}
+.cs__l .cs__p::after{content:"";position:absolute;inset:30% 0 -1px;background:linear-gradient(#0000,#000b 62%,#000)}
 .cs__l .cs__t{position:absolute;left:var(--g);right:var(--g);bottom:10px}
 .cs__l small{font-weight:600;font-size:15px;color:#d8b479}
 .cs__l b{margin-top:4px;font-weight:700;font-size:clamp(38px,3.6vw,60px);line-height:1.15;letter-spacing:-.055em}
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .cs li button:focus-visible{outline:2px solid #d8b479;outline-offset:4px}
 .cs__l.sw1>*{animation:csin .5s var(--ease)}@keyframes csin{from{opacity:0}}
 .cs--am{margin-top:clamp(90px,10vw,180px);margin-bottom:calc(-1*clamp(110px,12vw,210px))}
-.cs--am h2,.cs--am b{font-family:"Noto Serif KR","AppleMyungjo",serif;font-weight:600}.cs--am h2{letter-spacing:-.075em;font-size:min(15.6vw,186px)}
+.cs--am h2,.cs--am b{font-family:"Noto Serif KR","AppleMyungjo",serif;font-weight:600}.cs--am h2{letter-spacing:-.075em;font-size:min(14.4vw,186px)}
 .am__h .am__n{margin-top:26px;font-size:17px;line-height:1.5}.am__n a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--gold);text-decoration:underline;text-underline-offset:5px}
 @media (hover:hover) and (pointer:fine){.cs li button:hover .cs__p>*{transform:scale(1.05)}}
 @media (min-width:860px){
