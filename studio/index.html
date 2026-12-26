@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 try{sessionStorage.removeItem('amz.t')}catch(e){}
 function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
-<script defer src="../visit.js?v=9"></script>
+<script defer src="../visit.js?v=10"></script>
 <script src="../motion.js?v=3"></script>
 </head>
 <body>
@@ -130,6 +130,7 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
   <div class="us__in">
     <p class="h" style="margin-top:clamp(40px,5vw,72px)">이야기가<br>먼저입니다.</p>
     <p class="t">촬영장도 카메라도 없이 AI로 찍습니다. 그래도 순서는 같습니다. 재미있는 이야기를 먼저 고르고, 찍는 건 그다음입니다.</p>
+    <p class="t">Amazing Studio는 수익을 내지 않는 개인 창작 공간입니다. 광고도 판매도 없습니다. AI로 이야기를 만드는 일이 좋아서 합니다.</p>
     <ul class="rule">
       <li><h4>있을 법한 이야기를 고릅니다.</h4><p>누구나 아는 자리에서 시작합니다. 멋있는 장면일수록 그럴 만한 이유부터 만듭니다.</p></li>
       <li><h4>마음에 들 때까지 다시 찍습니다.</h4><p>어색한 표정 하나, 튀는 컷 하나도 그냥 넘기지 않습니다. 노래도 장면에 맞춰 새로 만듭니다.</p></li>
@@ -147,7 +148,7 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
       <a class="mail" href="mailto:53desk@gmail.com">53desk@gmail.com</a>
       <div class="go"><a class="btn" href="mailto:53desk@gmail.com">메일 쓰기</a><button type="button" class="btn btn--o" id="copy" aria-live="polite">주소 복사</button></div>
     </div>
-    <footer class="foot"><b>Amazing Studio</b>, A DGH Label<br>영상과 음악은 전부 AI로 만들었습니다. 만든 사람 Director H<br><button type="button" data-visit style="display:inline-block;padding:10px 0;font-size:12px;text-decoration:underline;text-underline-offset:3px;opacity:.75">쿠키 설정</button></footer>
+    <footer class="foot"><b>Amazing Studio</b>, A DGH Label<br>영상과 음악은 전부 AI로 만들었습니다. 만든 사람 Director H<br>수익을 내지 않는 개인 창작 공간입니다. 광고도 판매도 없습니다.<br><button type="button" data-visit style="display:inline-block;padding:10px 0;font-size:12px;text-decoration:underline;text-underline-offset:3px;opacity:.75">쿠키 설정</button></footer>
   </div>
 </section>
 </main>
