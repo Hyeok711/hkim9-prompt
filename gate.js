@@ -20,6 +20,15 @@
     '#gate input{border:1px solid #6b6b6b;background:#000;color:#fff}#gate button{border:0;background:#fff;color:#000;font-size:17px;cursor:pointer}';
   ROOT.appendChild(css); ROOT.classList.add('gate');
 
+  /* 10번 틀릴 때마다 우리 방문 기록 서버에 남긴다. 보내는 것은 연 페이지와 틀린 횟수뿐 */
+  var bad = 0;
+  function miss() {
+    try { bad = (+localStorage.getItem('amz.bad') || 0) + 1; localStorage.setItem('amz.bad', bad); } catch (e) { bad++; }
+    if (bad % 10) return;
+    var zero = '000000000000000000000000', page = (/\/(blank|amazing|studio)\//.exec(location.pathname) || ['', 'home'])[1];
+    fetch('https://amazing-visit.higgsfield.app/api/hit', { method: 'POST', keepalive: true, credentials: 'omit', body: JSON.stringify({ e: 'bad', v: zero, s: zero, p: page, n: bad }) }).catch(function () {});
+  }
+
   function build() {
     var f = D.createElement('form'); f.id = 'gate'; f.noValidate = true;
     f.innerHTML = '<b>Amazing Studio</b><p role="alert">비밀번호를 입력해 주세요</p><input type="password" inputmode="numeric" autocomplete="off" aria-label="비밀번호"><button>들어가기</button>';
@@ -28,8 +37,8 @@
       e.preventDefault();
       crypto.subtle.digest('SHA-256', new TextEncoder().encode('amz:' + i.value.trim())).then(function (b) {
         var h = [].map.call(new Uint8Array(b), function (x) { return (x + 256).toString(16).slice(1); }).join('');
-        if (h !== KEY) { say.textContent = '비밀번호가 맞지 않아요'; i.value = ''; i.focus(); return; }
-        try { localStorage.setItem('amz.key', KEY); } catch (er) {}
+        if (h !== KEY) { miss(); say.textContent = '비밀번호가 맞지 않아요'; i.value = ''; i.focus(); return; }
+        try { localStorage.setItem('amz.key', KEY); localStorage.removeItem('amz.bad'); } catch (er) {}
         f.remove(); ROOT.classList.remove('gate'); dispatchEvent(new Event('resize'));
       });
     };
