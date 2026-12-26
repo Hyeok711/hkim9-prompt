@@ -7,7 +7,7 @@
 <title>어메이징 숏 · 어메이징 스튜디오</title>
 <meta name="claude:search" content="3분짜리 옴니버스 숏드라마 어메이징 숏. 공개된 세 편(분실물 센터, 야간 자율학습, 보조출연자 47번)과 편마다 나오는 사람들, 공개 예정 열 편을 볼 수 있는 흰 바탕의 페이지다.">
 <meta name="description" content="하루를 버틴 평범한 사람들에게 작은 기적이 하나씩 찾아오는, 3분 안팎의 짧은 이야기 열세 편.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f2f2f2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amazing Studio">
 <meta property="og:title" content="어메이징 숏">
@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="../assets/short.css?v=8">
 <style>
-:root{--bg:#fff;--ink:#0a0a0a;--ink2:#3a3a3a;--dim:#6b6e73;--gold:#866530;--ln:#0a0a0a1f;--g:clamp(20px,4.4vw,84px);--nav:62px;color-scheme:light}
+:root{--bg:#f2f2f2;--ink:#0a0a0a;--ink2:#3a3a3a;--dim:#6b6e73;--gold:#866530;--ln:#0a0a0a1f;--g:clamp(20px,4.4vw,84px);--nav:62px;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55;word-break:keep-all;overflow-x:clip}
@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .footer b{font-weight:700;font-size:20px;letter-spacing:-.05em;color:var(--ink)}.footer nav{display:flex;gap:20px;font-weight:500;font-size:15px;color:var(--ink)}.footer nav a{display:inline-flex;align-items:center;min-height:44px}.footer p{flex-basis:100%}
 @media (hover:hover){.sn li:hover img{filter:none}}
 @media (min-width:860px){
-  :root{--bg:#fff;--ink:#0a0a0a;--ink2:#3a3a3a;--dim:#6b6e73;--gold:#866530;--ln:#0a0a0a1f;--nav:84px}.nav__b{font-size:21px}.nb svg{width:92px;height:28px}
+  :root{--bg:#f2f2f2;--ink:#0a0a0a;--ink2:#3a3a3a;--dim:#6b6e73;--gold:#866530;--ln:#0a0a0a1f;--nav:84px}.nav__b{font-size:21px}.nb svg{width:92px;height:28px}
   .sn ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:64px 20px}.sn b{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -139,7 +139,7 @@ html,body{background:#000;color-scheme:dark}
 </style>
 <script>(function(){var R=document.documentElement,N=document.getElementById('night'),q=(location.search.match(/[?&](day|night|auto)\b/)||[])[1],T;
 try{sessionStorage.removeItem('amz.t')}catch(e){}
-function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
+function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#f2f2f2';try{dispatchEvent(new Event('themechange'))}catch(e){}}
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
 <script defer src="../visit.js?v=10"></script>
 </head>

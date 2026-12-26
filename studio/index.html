@@ -7,7 +7,7 @@
 <title>스튜디오 소개, 어메이징 스튜디오</title>
 <meta name="claude:search" content="Amazing Studio(A DGH Label) 소개 페이지. 만드는 방향과 연락처(53desk@gmail.com).">
 <meta name="description" content="Amazing Studio. AI로 찍는 세로 숏드라마 스튜디오. 재미있는 이야기, 같이 만들어 봐요.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f2f2f2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amazing Studio">
 <meta property="og:title" content="어메이징 스튜디오 소개">
@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 스튜디오 소개. 작품은 홈페이지에 있고 여기는 우리 이야기와 연락처만 있다. 이웃한 구간끼리는 색이 겹치지 않는다. */
-:root{--black:#ffffff;--ink:#0a0a0a;--cream:#f4efe2;--paper:#fff;--night:#0a0f38;--lamp:#ffffff;--g:clamp(18px,3.6vw,60px);--bar:54px;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--black:#f2f2f2;--ink:#0a0a0a;--cream:#f4efe2;--paper:#fff;--night:#0a0f38;--lamp:#f2f2f2;--g:clamp(18px,3.6vw,60px);--bar:54px;--ease:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--black);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;overflow-x:clip}
@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .say{position:absolute;z-index:4;left:var(--g);right:var(--g);bottom:calc(34px + env(safe-area-inset-bottom));opacity:0;visibility:hidden}.say.on{visibility:visible}
 
 /* 우리 이야기: 그림 없이 글자만. 전구 셋은 켜져 있고 네 번째는 비어 있다 */
-.us{--bg:#fff;--fg:var(--ink)}
+.us{--bg:#f2f2f2;--fg:var(--ink)}
 .us__top{position:relative;overflow:hidden;padding:clamp(90px,16vw,200px) var(--g) clamp(44px,5vw,80px)}
 .lamp{display:none;position:absolute;left:50%;top:0;width:max(100%,58svh);aspect-ratio:9/16;transform:translate(-50%,-32%)}
 .lamp i{position:absolute;inset:0;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c22bbd4f-cb13-4311-bc0a-0bfc0bd82b60.jpg) 0% 0%/200% 200%}
@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* 연락: 네 번째 불이 켜진다 */
 .call{--bg:var(--lamp);--fg:var(--ink);transition:background .16s linear .25s,color .16s linear .25s}.call .bar,.call .btn,.call .bar i{transition:inherit}
-.call.off{--bg:#fff;--fg:#b4b7bb}
+.call.off{--bg:#f2f2f2;--fg:#b4b7bb}
 .call__in{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - var(--bar));padding:clamp(44px,6vw,96px) var(--g) calc(26px + env(safe-area-inset-bottom))}
 .call .h{font-size:clamp(50px,15.4vw,200px);line-height:1}
 .mail{display:block;margin-top:clamp(38px,5vw,80px);font-weight:700;font-size:min(9.7vw,158px);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 <script>(function(){var R=document.documentElement,N=document.getElementById('night'),q=(location.search.match(/[?&](day|night|auto)\b/)||[])[1],T;
 try{sessionStorage.removeItem('amz.t')}catch(e){}
-function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
+function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#f2f2f2';try{dispatchEvent(new Event('themechange'))}catch(e){}}
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
 <script defer src="../visit.js?v=10"></script>
 <script src="../motion.js?v=3"></script>

@@ -6,7 +6,7 @@
 <script src="../gate.js?v=5"></script>
 <title>BLANK · 어메이징 스튜디오</title>
 <meta name="description" content="배달 간 파티에서 내가 만든 노래가 나온다. 만든 사람 칸에는 다른 이름이 적혀 있다. 숏드라마 〈BLANK〉.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f2f2f2">
 <meta property="og:type" content="video.tv_show">
 <meta property="og:site_name" content="Amazing Studio">
 <meta property="og:title" content="BLANK">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* One idea: the title is a wall. White page, black type set edge to edge, the club burning behind it. No accent colour. */
-:root{--bg:#ffffff;--ink:#0a0a0a;--dim:#62676b;--line:#0a0a0a;--g:clamp(16px,4.2vw,64px);--paper:#ffffff;--amber:#ffb14a;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+:root{--bg:#f2f2f2;--ink:#0a0a0a;--dim:#62676b;--line:#0a0a0a;--g:clamp(16px,4.2vw,64px);--paper:#ffffff;--amber:#ffb14a;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;overflow-x:clip}
@@ -148,7 +148,7 @@ html.lock,html.lock body{overflow:hidden}
 </style>
 <script>(function(){var R=document.documentElement,N=document.getElementById('night'),q=(location.search.match(/[?&](day|night|auto)\b/)||[])[1],T;
 try{sessionStorage.removeItem('amz.t')}catch(e){}
-function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
+function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#f2f2f2';try{dispatchEvent(new Event('themechange'))}catch(e){}}
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
 <script defer src="../visit.js?v=10"></script>
 <script src="../motion.js?v=3"></script>
