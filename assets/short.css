@@ -46,7 +46,7 @@
   .tk__n{font-size:19px;padding:4px 17px 6px}
   .tk h3{margin-top:14px;font-size:var(--fl,9.4vw)}
   .tk__f{width:auto;height:calc(100% + 58px);right:var(--frl,2%)}.tk__f img{width:auto;height:100%}
-  .tk__t{position:absolute;z-index:3;left:clamp(28px,3vw,48px);bottom:clamp(28px,3vw,44px);width:min(43%,430px)}
+  .tk__t{position:absolute;z-index:3;left:clamp(28px,3vw,48px);bottom:clamp(28px,3vw,44px);width:min(38%,370px)}
   .tk__d{font-size:clamp(17px,1.35vw,20px)}.tk__go{margin:18px 0 0}.kb{min-height:56px;font-size:18px}
   .tk__b{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,2.6vw,44px)}
   .who{gap:clamp(12px,1.4vw,22px)}.who b{font-size:clamp(25px,2.2vw,34px);margin-top:14px}.who p{font-size:clamp(15px,1.15vw,17px)}
