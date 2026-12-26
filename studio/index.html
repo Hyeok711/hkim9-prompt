@@ -64,7 +64,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* 우리 이야기: 그림 없이 글자만. 전구 셋은 켜져 있고 네 번째는 비어 있다 */
 .us{--bg:#fff;--fg:var(--ink)}
 .us__top{position:relative;overflow:hidden;padding:clamp(90px,16vw,200px) var(--g) clamp(44px,5vw,80px)}
-.lamp{position:absolute;left:50%;top:0;width:max(100%,58svh);aspect-ratio:9/16;transform:translate(-50%,-32%)}
+.lamp{display:none;position:absolute;left:50%;top:0;width:max(100%,58svh);aspect-ratio:9/16;transform:translate(-50%,-32%)}
 .lamp i{position:absolute;inset:0;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c22bbd4f-cb13-4311-bc0a-0bfc0bd82b60.jpg) 0% 0%/200% 200%}
 .us .part{position:relative;font-size:clamp(100px,30.5vw,330px)}
 .us__in{padding:clamp(8px,2vw,30px) var(--g) clamp(72px,9vw,150px)}
@@ -89,12 +89,24 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .name{font-size:min(17.4vw,38svh)}.name span{top:17svh}.name span+span{bottom:18svh}
   .lab{width:min(46vw,100svh);bottom:calc(18svh - 30px);font-size:21px}.tiny{font-size:16px;bottom:34px}
   .say{bottom:clamp(40px,6vh,72px)}.say .h{font-size:clamp(60px,7vw,128px)}
-  
+  .lamp{left:auto;right:0;width:min(66vw,1150px);transform:translateY(-36%);-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
   .us .part{font-size:min(20.5vw,340px);white-space:nowrap}.us .part br{display:none}
   .rule li{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding:30px 0 56px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="night" media="not all">
+:root{--black:#060607;--lamp:#cda869}
+.open{background:#060607}.lab{color:#cda869}.menu,.home{mix-blend-mode:normal}.tiny{color:#c9c3b4}
+.us{--bg:var(--black);--fg:var(--cream)}.us .t,.rule p{color:#d8d2c4}
+.lamp{display:block}.us__top{padding-top:46svh}
+.call.off{--bg:#0d0b08;--fg:#6b6455}
+@media (min-width:860px){.us__top{padding-top:40svh}.lamp{left:auto;right:0;width:min(66%,1150px);transform:translateY(-36%);-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}}
+</style>
+<script>(function(){var R=document.documentElement,N=document.getElementById('night'),q=(location.search.match(/[?&](day|night|auto)\b/)||[])[1],T;
+try{if(q==='auto')sessionStorage.removeItem('amz.t');else if(q)sessionStorage.setItem('amz.t',q);q=sessionStorage.getItem('amz.t')||''}catch(e){}
+function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
+set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
 <script defer src="../visit.js?v=4"></script>
 <script src="../motion.js?v=3"></script>
 </head>
@@ -112,7 +124,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div>
 
 <section class="sec us" id="us" aria-labelledby="hu">
-  <div class="us__top"><h2 class="part" id="hu">우리<br> 이야기</h2></div>
+  <div class="us__top"><div class="lamp" aria-hidden="true"><i></i></div><h2 class="part" id="hu">우리<br> 이야기</h2></div>
   <div class="bar"><i>우리 이야기</i><h3>방향</h3><a href="../">작품 보러 가기</a></div>
   <div class="us__in">
     <p class="h" style="margin-top:clamp(40px,5vw,72px)">이야기가<br>먼저입니다.</p>
