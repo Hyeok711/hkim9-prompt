@@ -40,9 +40,9 @@
     if (seen.length) m.o = seen.join(',');
     post(m);
   }
-  /* 나라, 시도, 도시 이름과 우편번호(서울의 구를 어림하는 데 씀)를 받아 온다(클라우드플레어가 회선으로 어림한 곳) */
+  /* 나라, 시도, 도시 이름과 우편번호(서울의 구를 어림하는 데 씀), 네트워크 이름(자동 접속을 가려내는 데 씀)을 받아 온다(클라우드플레어가 회선으로 어림한 곳) */
   function place() {
-    try { fetch('https://workers.cloudflare.com/cf.json', { credentials: 'omit', priority: 'low' }).then(function (r) { return r.json(); }).then(function (c) { C = [c.country, c.regionCode, c.region, c.city, c.postalCode]; if (on) send('on'); }).catch(function () {}); } catch (e) {}
+    try { fetch('https://workers.cloudflare.com/cf.json', { credentials: 'omit', priority: 'low' }).then(function (r) { return r.json(); }).then(function (c) { C = [c.country, c.regionCode, c.region, c.city, c.postalCode, c.asOrganization]; if (on) send('on'); }).catch(function () {}); } catch (e) {}
   }
 
   /* 화면에 보일 때만 센다. 보는 동안 15초마다 한 번 */
