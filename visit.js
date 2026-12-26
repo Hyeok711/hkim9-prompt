@@ -27,7 +27,7 @@
   try { if (/^(reload|back_forward)$/.test(performance.getEntriesByType('navigation')[0].type)) moved = true; } catch (e) {}
   try { tag = decodeURIComponent((/[?&]from=([^&]*)/.exec(L.search) || ['', ''])[1].replace(/\+/g, ' ')); } catch (e) {}
 
-  var on = false, stay = 0, t0 = 0, timer = 0, C, P;
+  var on = false, seen = [], stay = 0, t0 = 0, timer = 0, C, P;
   function post(m) {
     m.v = id; m.a = yes === '1' ? 0 : moved ? 2 : 1; m = JSON.stringify(m);
     try { if ('keepalive' in Request.prototype) { fetch(TO, { method: 'POST', body: m, keepalive: true, credentials: 'omit', priority: 'low' }).catch(function () {}); return; } } catch (e) {}
@@ -37,6 +37,7 @@
     var n = Date.now(), m; if (on) stay += Math.max(0, Math.min(n - t0, 30000)); t0 = n; /* 더 벌어졌으면 기기가 잠들어 있던 시간 */
     m = { e: kind, s: view, p: (/\/(blank|amazing|studio)\//.exec(L.pathname) || ['', 'home'])[1], r: ref, f: tag, c: C, t: navigator.maxTouchPoints > 1 ? 1 : 0, d: Math.round(stay / 1000) };
     if (P) { m.ep = P.n; m.q = Math.round(P.q); m.l = Math.round(P.l); P.s = P.q; }
+    if (seen.length) m.o = seen.join(',');
     post(m);
   }
   /* 나라, 시도, 도시 이름만 받아 온다(클라우드플레어가 회선으로 어림한 곳) */
@@ -75,6 +76,15 @@
     V.addEventListener('ended', function () { if (P) { P.q = P.l; tell(); } });
   }
 
+  /* 홈의 상세 창: 어떤 작품을 열어 봤는지("BLANK 4화", "야간 자율학습"). 주소로 바로 들어온 것도 센다 */
+  var sh = D.getElementById('sh');
+  function opened() {
+    if (!sh || sh.hidden || yes === '0') return;
+    var k = sh.querySelector('.sh__k'), h = D.getElementById('sht'), n = k && /^BLANK /.test(k.textContent) ? k.textContent : h && h.textContent;
+    if (n && seen.indexOf(n) < 0 && seen.length < 12) { seen.push(n); if (on) send('on'); }
+  }
+  if (sh && W.MutationObserver) { new MutationObserver(opened).observe(sh, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true }); opened(); }
+
   function me() {
     if (L.hash !== '#me') return; var to = mine ? '' : '1', ok = put('amz.me', to), b = D.createElement('p');
     try { history.replaceState(history.state, '', L.pathname + L.search); } catch (e) {}
@@ -91,7 +101,7 @@
   function pick(v) {
     if (!put('amz.ok', v) && v === '0') W.name = 'amz.0';
     if (v === '0') {
-      hide(); id = ''; view = rnd(); t0 = stay = 0; P = null; moved = true; /* 저장한 번호를 지우고 더 보내지 않는다 */
+      hide(); id = ''; view = rnd(); t0 = stay = 0; P = null; seen = []; moved = true; /* 저장한 번호를 지우고 더 보내지 않는다 */
       put('amz.v', ''); if (W.name !== 'amz.0') W.name = W.name.replace(/^amz\..*/, '');
     } else if (yes !== '1') { if (/^amz\./.test(W.name)) W.name = ''; if (id && !get('amz.v') && !put('amz.v', id)) W.name = 'amz.' + id; } /* 지금 보던 방문을 그대로 잇는다 */
     yes = v; shut(); if (on) send('on'); else show();
