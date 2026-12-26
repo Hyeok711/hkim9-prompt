@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>어메이징 숏 · 어메이징 스튜디오</title>
-<meta name="claude:search" content="3분짜리 옴니버스 숏드라마 열세 편을 모아 둔 상영관 페이지다. 영사기가 돌아가는 오프닝을 스크롤로 넘기면 세로 포스터와 제목, 한 줄 소개가 나오고, 포스터를 누르면 페이지 안의 플레이어에서 영상이 재생되며 이전 편과 다음 편으로 넘길 수 있다. 남색 밤 화면에 포스터가 가로로 늘어선 OTT 목록 모양이다. 숏폼 드라마 모음, 단편 영상 갤러리, 온라인 상영관으로도 부를 수 있다.">
+<meta name="claude:search" content="3분짜리 옴니버스 숏드라마 어메이징 숏. 공개된 세 편(분실물 센터, 야간 자율학습, 보조출연자 47번)과 편마다 나오는 사람들, 공개 예정 열 편을 볼 수 있는 흰 바탕의 페이지다.">
 <meta name="description" content="하루를 버틴 평범한 사람들에게 작은 기적이 하나씩 찾아오는, 3분 안팎의 짧은 이야기 열세 편.">
-<meta name="theme-color" content="#080b20">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amazing Studio">
 <meta property="og:title" content="어메이징 숏">
@@ -21,478 +21,48 @@
 <link rel="apple-touch-icon" href="../icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Amazing Studio">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="../assets/short.css?v=1">
 <style>
-/* Plan: one night-indigo screening room. A pinned projector film scrubs with the scroll, then 9:16 posters stand in a row; each poster plays in a player on the page. Single dark theme by choice. */
-:root{--bg:#0d1230;--deep:#080b20;--ink:#f4efe2;--muted:#a9b2cf;--accent:#e23d4b;--line:rgba(244,239,226,.16);
---display:"Outfit","Noto Sans KR",system-ui,sans-serif;--body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
---gutter:clamp(16px,5vw,72px);--vh:min(100vh,1080px);color-scheme:dark}
-@supports (height:100svh){:root{--vh:min(100svh,1080px)}}
+:root{--g:clamp(16px,3.6vw,64px);--nav:62px;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--deep);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.65;word-break:keep-all;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
+html{background:#fff;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:#fff;color:#0a0a0a;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55;word-break:keep-all;overflow-x:clip}
+a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:3px solid #0a0a0a;outline-offset:3px}
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;height:calc(var(--nav) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--g) 0;background:#fffffff2}
+.nav__b{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:800;font-size:18px;letter-spacing:-.05em}.nav__b svg{width:20px;height:20px}
+.nb{display:flex;align-items:center;min-height:44px}.nb svg{display:block;width:82px;height:28px;fill:#0a0a0a}
+.top{position:relative;height:calc(100svh - var(--nav));min-height:560px;max-height:1080px;overflow:clip;overflow-clip-margin:0px}
+.top__h{position:relative;z-index:2;padding:2vh var(--g) 0}
+.top .lg{font-size:19.4vw}.top__h p{margin-top:14px;font-weight:600;font-size:18px;line-height:1.5}
+.top .sts{position:absolute;left:var(--g);right:var(--g);bottom:0;height:44%}
+.sn{padding:clamp(90px,12vw,180px) 0 clamp(70px,8vw,120px)}
+.sn h2{padding:0 var(--g);font-size:clamp(40px,7vw,110px);line-height:1.05}
+.sn ol{display:grid;grid-template-columns:1fr 1fr;gap:30px 12px;margin-top:clamp(22px,3vw,44px);padding:0 var(--g)}
+.sn__p{display:block;aspect-ratio:3/4;overflow:hidden;border-radius:18px;background:#eee}
+.sn__p img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.12);transition:filter .6s,scale .6s cubic-bezier(.2,.8,.2,1)}
+.sn li.on img{filter:none}
+.sn b{display:block;margin-top:11px;font-weight:800;font-size:18px;line-height:1.3;letter-spacing:-.04em}.sn p{margin-top:3px;font-size:15px;line-height:1.5;color:#5d6066;text-wrap:pretty}
+.footer{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;padding:28px var(--g) max(44px,env(safe-area-inset-bottom));border-top:1px solid #0001;font-size:14px;color:#5d6066}
+.footer b{font-weight:800;font-size:20px;letter-spacing:-.05em;color:#0a0a0a}.footer nav{display:flex;gap:20px;font-weight:700;font-size:15px;color:#0a0a0a}.footer nav a{display:inline-flex;align-items:center;min-height:44px}.footer p{flex-basis:100%}
+@media (hover:hover){.sn li:hover img{filter:none;scale:1.04}}
+@media (min-width:860px){
+  :root{--nav:74px}.nav__b{font-size:22px}.nb svg{width:104px;height:34px}
+  .top__h{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-top:0}
+  .top .lg{font-size:min(15.4vw,30svh)}.top__h p{font-size:clamp(18px,1.5vw,23px);padding-bottom:1.2vw;white-space:nowrap}
+  .top .sts{height:46%;--no:20px}
+  .st.y{--w:56%;--x:0%}
+  .sn ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 18px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.nav__links a.to-b{display:flex;align-items:center;min-height:44px;padding:0;color:var(--ink);opacity:.92;transition:opacity .2s}
-.to-b svg{display:block;width:74px;height:25px;fill:currentColor}
-.nav__links a.to-b:hover{opacity:1}
-@media(min-width:900px){.to-b svg{width:86px;height:28px}}
-</style>
-<script src="../holiday.js?v=7"></script>
-<script defer src="../visit.js?v=4"></script>
-</head>
-<body>
 
-<style>
-.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;height:calc(60px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(var(--gutter),env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left));background:linear-gradient(to bottom,rgba(8,11,32,.82),rgba(8,11,32,0))}
-.nav__brand{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--display);font-weight:700;font-size:15px;white-space:nowrap}
-.nav__name{display:flex;flex-direction:column;line-height:1.1}
-.nav__brand svg{flex:none;width:18px;height:18px}
-.nav__links{display:flex;gap:clamp(14px,3vw,32px);font-size:14px;color:var(--muted);white-space:nowrap}
-.nav__links a{padding:10px 0}
-@media (hover:hover){.nav__links a:hover{color:var(--ink)}}
-@media (max-width:360px){.nav{gap:10px}.nav__brand{font-size:14px}}
-</style>
-<header class="nav">
-  <a class="nav__brand" href="../" aria-label="Amazing Studio 첫 화면으로 나가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg><span class="nav__name">Amazing Studio</span></a>
-  <nav class="nav__links" aria-label="주요 메뉴"><a class="to-b" href="../blank/" aria-label="다른 시리즈 BLANK 보기"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z"/></svg></a></nav>
-</header>
-
-<main>
-
-<style>
-.hero{position:relative;height:calc(var(--vh) * 3);background:var(--deep)}
-.hero__stage{position:sticky;top:0;height:var(--vh);overflow:hidden;background:radial-gradient(60% 30% at 62% 42%,rgba(244,239,226,.10),rgba(244,239,226,0) 72%),var(--deep)}
-.hero__film{position:absolute;inset:0;display:block;width:100%;height:100%}
-.hero__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(8,11,32,.95) 0%,rgba(8,11,32,.66) 30%,rgba(8,11,32,0) 60%)}
-.hero__dim{position:absolute;inset:0;pointer-events:none;background:var(--deep);opacity:0}
-.hero__copy{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(36px,8vh,92px);display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:44rem}
-.hero__kicker{display:flex;align-items:center;margin-bottom:14px;font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.24em;color:rgba(244,239,226,.62)}
-@font-face{font-family:"AmazingLogo";src:url(../assets/amazing-logo.woff2) format("woff2");font-display:block}
-@font-face{font-family:"AmazingTag";src:url(../assets/amazing-tag.woff2) format("woff2");font-weight:800;font-display:swap}
-.logo{display:inline-flex;flex-direction:row;align-items:stretch;gap:.16em;margin:0;font-family:"AmazingLogo","Black Han Sans",var(--body);font-weight:400;font-size:clamp(42px,11vw,86px);line-height:.92;letter-spacing:0;color:var(--ink)}
-.logo__col{display:inline-flex;flex-direction:column;justify-content:space-between}
-.logo__word{display:block}
-.logo__ticket{display:grid;place-items:center;width:1.12em;border-radius:.16em;background:linear-gradient(150deg,#efdcaa 0%,#cfae6e 48%,#a9864b 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#141a3a;line-height:1;padding-bottom:.03em;transform:translateY(-.08em);-webkit-mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat}
-.logo__tag{display:flex;justify-content:space-between;width:0;min-width:93%;align-self:center;margin:.02em 0 0;font-family:"AmazingTag","Montserrat",var(--body);font-weight:800;font-size:clamp(9px,.165em,14px);line-height:1;color:#cdb98d}
-.logo__tag i{font-style:normal}
-.logo__tag .sp{width:.6em}
-.hero__title{font-weight:800;font-size:clamp(2.4rem,11vw,5rem);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
-.hero__body{max-width:30em;margin-top:26px;font-size:clamp(15px,1.5vw,18px);font-weight:300;line-height:1.75;color:rgba(244,239,226,.84)}
-.hero__tags{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0;list-style:none}
-.hero__tags li{padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-family:var(--body);font-size:11px;letter-spacing:.04em;color:var(--muted)}
-.ticket{display:inline-flex;align-items:stretch;margin-top:24px;color:var(--bg);font-weight:700;font-size:15px}
-.ticket__main{padding:13px 20px;background:var(--ink);border-radius:6px 0 0 6px}
-.ticket__stub{display:grid;place-items:center;padding:0 16px;background:var(--ink);border-left:2px dashed var(--bg);border-radius:0 6px 6px 0;font-family:var(--mono);transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:left center}
-@media (hover:hover){.ticket:hover .ticket__stub{transform:translateX(7px) rotate(4deg)}}
-.hero__cue{position:absolute;right:var(--gutter);bottom:clamp(32px,7vh,84px);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);pointer-events:none}
-.hero__cue i{display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--ink),rgba(244,239,226,0));transform-origin:top;animation:cue 2.4s cubic-bezier(.4,0,.2,1) infinite}
-.open-badge{position:absolute;left:max(var(--gutter),env(safe-area-inset-left));top:calc(52px + env(safe-area-inset-top));display:inline-flex;align-items:center;gap:7px;margin:0;padding:5px 11px;font-size:11px!important;border:1px solid var(--accent);border-radius:999px;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent);background:rgba(8,11,32,.55)}
-.open-badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-.card__poster.is-soon{cursor:default}
-.card__poster.is-soon img{filter:grayscale(.85) brightness(.45);transform:none!important}
-.soon-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 12px;border:1px solid rgba(244,239,226,.7);border-radius:4px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;white-space:nowrap;color:var(--ink);background:rgba(8,11,32,.6)}
-.guide__play.is-soon{min-width:auto;padding:0 2px;font-size:11px;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
-.guide__play.is-soon::after{display:none}
-@keyframes cue{0%{transform:scaleY(0);opacity:1}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-</style>
-<section class="hero" id="opening" aria-label="오프닝">
-  <div class="hero__stage">
-    <canvas class="hero__film" aria-hidden="true"></canvas>
-    <div class="hero__shade" aria-hidden="true"></div>
-    <div class="hero__dim" aria-hidden="true"></div>
-    <div class="hero__copy">
-      <p class="hero__kicker">옴니버스 숏드라마</p>
-      <h1 class="logo" aria-label="어메이징 숏"><span class="logo__col"><span class="logo__word" aria-hidden="true">어메이징</span><span class="logo__tag" aria-hidden="true"><i>A</i><i>M</i><i>A</i><i>Z</i><i>I</i><i>N</i><i>G</i><i class="sp"></i><i>S</i><i>H</i><i>O</i><i>R</i><i>T</i></span></span><span class="logo__ticket" aria-hidden="true">숏</span></h1>
-      <p class="hero__body">오늘도 겨우 버틴 평범한 하루.<br>그런 나에게도 기적 하나만 와 준다면.</p>
-      <ul class="hero__tags"><li>3편 공개</li><li>각 3분</li><li>세로 9:16</li></ul>
-      <a class="ticket" href="#now-showing"><span class="ticket__main">상영작 보기</span><span class="ticket__stub" aria-hidden="true">3</span></a>
-    </div>
-    <div class="hero__cue" aria-hidden="true"><span>아래로</span><i></i></div>
-  </div>
-</section>
-
-
-
-<style>
-.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--accent)}
-.h2{font-weight:900;font-size:clamp(28px,5vw,56px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
-.lede{max-width:44ch;color:var(--muted);font-size:clamp(15px,1.5vw,18px)}
-.lens{position:absolute;left:50%;top:50%;width:64px;height:64px;border-radius:50%;border:2px solid var(--ink);background:rgba(8,11,32,.45);transform:translate(-50%,-50%) scale(.6);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.lens::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--ink)}
-.featured{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,6vw,88px);align-items:center;padding:clamp(56px,10vw,128px) var(--gutter);background:var(--deep)}
-.featured__poster{position:relative;display:block;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:14px;background:var(--bg);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.featured__poster img,.card__poster img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.featured__text{display:flex;flex-direction:column;gap:18px;min-width:0}
-.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:6px;padding-top:18px;border-top:1px solid var(--line)}
-.facts dt{font-family:var(--mono);font-size:12px;color:var(--muted)}
-.facts dd{margin-top:2px;font-weight:500}
-.play-bar{display:inline-flex;align-items:center;align-self:flex-start;gap:14px;margin-top:8px;padding:15px 26px 15px 20px;background:var(--accent);color:var(--ink);font-weight:700;border-radius:6px}
-.play-bar__glyph{border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){
-  .featured__poster:hover img,.card__poster:hover img{transform:scale(1.04)}
-  a:hover>.lens,a:focus-visible>.lens{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  .play-bar:hover .play-bar__glyph{transform:translateX(5px)}
-}
-@media (hover:none){
-  .lens{left:12px;top:auto;bottom:12px;width:40px;height:40px;opacity:1;transform:none}
-  .lens::after{border-width:7px 0 7px 11px}
-}
-@media (max-width:860px){.featured{grid-template-columns:minmax(0,1fr)}.featured__poster{max-width:260px}}
-@media (max-width:600px){
-  .featured{gap:20px;padding-top:0;padding-bottom:48px}
-  .featured__poster{width:calc(100% + 2 * var(--gutter));max-width:none;margin:0 calc(-1 * var(--gutter));aspect-ratio:4/5;border-radius:0;box-shadow:none}
-  .featured__poster img{object-position:center 22%}
-  .featured__poster::after{content:"";position:absolute;inset:55% 0 0 0;background:linear-gradient(to bottom,rgba(8,11,32,0),var(--deep));pointer-events:none}
-  .featured__text{gap:12px}
-  .facts{gap:10px 24px;padding-top:14px}
-  .play-bar{align-self:stretch;justify-content:center;padding:15px 20px}
-}
-</style>
-<section class="featured" aria-labelledby="featured-title">
-  <a class="featured__poster" href="#ep-01" data-ep="0" aria-label="1화 야간 자율학습 재생">
-    <img src="../assets/ep08.jpg" alt="" width="480" height="854">
-    <span class="lens" aria-hidden="true"></span>
-  </a>
-  <div class="featured__text">
-    <p class="eyebrow">어메이징 숏 첫 번째 이야기</p>
-    <h2 class="h2" id="featured-title">야간 자율학습</h2>
-    <p class="lede">야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.</p>
-    <dl class="facts">
-      <div><dt>기적</dt><dd>혼자 문제 푸는 분필</dd></div>
-      <div><dt>길이</dt><dd>2분 43초</dd></div>
-      <div><dt>보고 나면</dt><dd>웃다가 코끝이 찡해져요</dd></div>
-    </dl>
-    <a class="play-bar" href="#ep-01" data-ep="0"><span class="play-bar__glyph" aria-hidden="true"></span>1화 재생</a>
-  </div>
-</section>
-
-<style>
-.row{padding:clamp(44px,9vw,112px) 0 clamp(28px,6vw,72px);scroll-margin-top:76px}
-.row__head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 var(--gutter);margin-bottom:clamp(16px,3vw,36px)}
-.row__note{margin-top:8px;color:var(--muted);font-size:14px}
-.row__arrows{display:flex;gap:8px}
-.row__arrows button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;font-size:18px}
-@media (hover:hover){.row__arrows button:hover{border-color:var(--ink)}}
-@media (hover:none){.row__arrows{display:none}}
-.rail{display:flex;gap:clamp(12px,2vw,24px);padding:4px var(--gutter) 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--gutter);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.card{flex:0 0 clamp(168px,22vw,248px);min-width:0;scroll-snap-align:start}
-.card__poster{position:relative;display:block;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:var(--deep)}
-.card__no{display:flex;justify-content:space-between;margin:14px 0 2px;font-family:var(--mono);font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
-.card__no span{color:var(--muted)}
-.card__title{font-size:19px;font-weight:700;letter-spacing:-.01em}
-.card__logline{margin-top:6px;font-size:14px;line-height:1.55;color:var(--muted)}
-@media (max-width:600px){
-  .rail{scrollbar-width:none}
-  .rail::-webkit-scrollbar{display:none}
-  .card{flex-basis:43vw}
-  .card__no{margin-top:10px;font-size:12px}
-  .card__title{font-size:16px}
-  .card__logline{font-size:13px}
-}
-</style>
-<section class="row" id="now-showing" aria-labelledby="now-title">
-  <div class="row__head">
-    <div>
-      <h2 class="h2" id="now-title">상영작</h2>
-      <p class="row__note">지금은 1~3화를 볼 수 있고, 4화부터는 차례로 열립니다.</p>
-    </div>
-    <div class="row__arrows">
-      <button type="button" data-slide="-1" aria-label="이전 작품"><span aria-hidden="true">&larr;</span></button>
-      <button type="button" data-slide="1" aria-label="다음 작품"><span aria-hidden="true">&rarr;</span></button>
-    </div>
-  </div>
-  <div class="rail" tabindex="0" aria-label="상영작 열세 편">
-      <article class="card">
-        <a class="card__poster" href="#ep-01" data-ep="0" aria-label="1화 야간 자율학습 재생">
-          <img src="../assets/ep08.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">01 <span>2분 43초</span></p>
-        <h3 class="card__title">야간 자율학습</h3>
-        <p class="card__logline">야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-02" data-ep="1" aria-label="2화 보조출연자 47번 재생">
-          <img src="../assets/ep10.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">02 <span>2분 50초</span></p>
-        <h3 class="card__title">보조출연자 47번</h3>
-        <p class="card__logline">40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.</p>
-      </article>
-      <article class="card">
-        <a class="card__poster" href="#ep-03" data-ep="2" aria-label="3화 분실물 센터 재생">
-          <img src="../assets/ep01.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="lens" aria-hidden="true"></span>
-        </a>
-        <p class="card__no">03 <span>2분 53초</span></p>
-        <h3 class="card__title">분실물 센터</h3>
-        <p class="card__logline">막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="4화 3초 전 공개 예정">
-          <img src="../assets/ep02.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">04 <span>공개 예정</span></p>
-        <h3 class="card__title">3초 전</h3>
-        <p class="card__logline">새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="5화 할머니의 리모컨 공개 예정">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/fd1b3a6d-8c55-489d-bb7f-5981134468d4.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">05 <span>공개 예정</span></p>
-        <h3 class="card__title">할머니의 리모컨</h3>
-        <p class="card__logline">자꾸 나를 잊는 할머니, 서랍 속 낡은 리모컨을 누르면 방금 전으로 딱 세 번 돌아간다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="6화 소리 수집가 공개 예정">
-          <img src="../assets/ep06.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">06 <span>공개 예정</span></p>
-        <h3 class="card__title">소리 수집가</h3>
-        <p class="card__logline">밤새 영화 효과음을 만드는 그녀의 헤드폰에, 아직 일어나지 않은 소리가 들려온다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="7화 마지막 손님 공개 예정">
-          <img src="../assets/ep09b.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">07 <span>공개 예정</span></p>
-        <h3 class="card__title">마지막 손님</h3>
-        <p class="card__logline">문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="8화 붕어빵 공개 예정">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">08 <span>공개 예정</span></p>
-        <h3 class="card__title">붕어빵</h3>
-        <p class="card__logline">눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="9화 불꽃놀이 공개 예정">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/ab9c87e7-5241-4b2e-8a19-eaac3b311f63.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">09 <span>공개 예정</span></p>
-        <h3 class="card__title">불꽃놀이</h3>
-        <p class="card__logline">비로 불꽃 축제가 취소된 밤, 내일 이사 가는 친구에게 젖은 막대 폭죽 하나라도 붙여 주려는 아이를 강 건너 누군가 보고 있다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="10화 대리 기사 공개 예정">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3c84e25-609f-43f4-a212-903762ec5c08.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">10 <span>공개 예정</span></p>
-        <h3 class="card__title">대리 기사</h3>
-        <p class="card__logline">새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="11화 남의 우산 공개 예정">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/44506513-e405-434e-9dd8-98e8c7f8ffd5.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">11 <span>공개 예정</span></p>
-        <h3 class="card__title">남의 우산</h3>
-        <p class="card__logline">비 한 방울 없는 여름밤, 편의점에서 들고 나온 우산을 펴자 그 안에만 눈이 내린다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="12화 301호 공개 예정">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/992d45ed-5ee9-48ee-8939-e5cb1ccca773.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">12 <span>공개 예정</span></p>
-        <h3 class="card__title">301호</h3>
-        <p class="card__logline">다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.</p>
-      </article>
-      <article class="card">
-        <div class="card__poster is-soon" role="img" aria-label="13화 청취자 한 명 공개 예정">
-          <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3e4ffe1-d6b3-4bad-8944-4989056f9d5d.jpg" alt="" width="480" height="854" loading="lazy">
-          <span class="soon-badge" aria-hidden="true">COMING SOON</span>
-        </div>
-        <p class="card__no">13 <span>공개 예정</span></p>
-        <h3 class="card__title">청취자 한 명</h3>
-        <p class="card__logline">30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.</p>
-      </article>
-  </div>
-</section>
-
-<style>
-.guide{display:flex;flex-direction:column;gap:14px;padding:clamp(40px,8vw,104px) var(--gutter) clamp(56px,9vw,120px);scroll-margin-top:76px}
-.guide__list{margin:clamp(16px,3vw,32px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.guide__item{display:grid;grid-template-columns:56px minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px 24px;align-items:start;padding:22px 0;border-bottom:1px solid var(--line)}
-.guide__no{padding-top:4px;font-family:var(--mono);font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums}
-.guide__body h3{font-size:clamp(17px,2vw,24px);font-weight:700}
-.guide__body p{margin-top:4px;color:var(--muted);font-size:15px}
-.guide__meta{display:flex;flex-direction:column;gap:2px;padding-top:4px;font-size:14px;color:var(--muted)}
-.guide__play{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-family:var(--mono);font-size:14px}
-.guide__play::after{content:"";position:absolute;left:0;bottom:9px;width:100%;height:1px;background:var(--accent);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.guide__play:hover::after{transform:scaleX(1.5)}}
-@media (max-width:860px){.guide__item{grid-template-columns:40px minmax(0,1fr) auto}.guide__meta{grid-column:2/3;grid-row:2}}
-@media (max-width:600px){
-  .guide__item{grid-template-columns:30px minmax(0,1fr) auto;gap:6px 12px;padding:16px 0}
-  .guide__no{font-size:13px}
-  .guide__body p,.guide__meta{font-size:13px}
-}
-</style>
-<section class="guide" id="guide" aria-labelledby="guide-title">
-  <h2 class="h2" id="guide-title">에피소드 안내</h2>
-  <p class="lede">이어지는 이야기가 아니라서 아무 편이나 먼저 보셔도 됩니다. 지금은 1~3화가 재생되고, 4화부터는 차례로 열립니다.</p>
-  <ol class="guide__list">
-      <li class="guide__item">
-        <span class="guide__no">01</span>
-        <div class="guide__body">
-          <h3>야간 자율학습</h3>
-          <p>야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 혼자 문제 푸는 분필</span><span>보고 나면: 웃다가 코끝이 찡해져요</span></p>
-        <a class="guide__play" href="#ep-01" data-ep="0" aria-label="1화 야간 자율학습 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">02</span>
-        <div class="guide__body">
-          <h3>보조출연자 47번</h3>
-          <p>40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 처음 받은 대사 한 줄</span><span>보고 나면: 꼭 하고 싶던 말이 떠올라요</span></p>
-        <a class="guide__play" href="#ep-02" data-ep="1" aria-label="2화 보조출연자 47번 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">03</span>
-        <div class="guide__body">
-          <h3>분실물 센터</h3>
-          <p>막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 목소리도 찾아 주는 곳</span><span>보고 나면: 미뤄 둔 전화를 걸고 싶어져요</span></p>
-        <a class="guide__play" href="#ep-03" data-ep="2" aria-label="3화 분실물 센터 재생">재생</a>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">04</span>
-        <div class="guide__body">
-          <h3>3초 전</h3>
-          <p>새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 3초 먼저 가는 CCTV</span><span>보고 나면: 괜히 누군가를 챙기고 싶어져요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">05</span>
-        <div class="guide__body">
-          <h3>할머니의 리모컨</h3>
-          <p>자꾸 나를 잊는 할머니, 서랍 속 낡은 리모컨을 누르면 방금 전으로 딱 세 번 돌아간다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 딱 세 번 되감는 리모컨</span><span>보고 나면: 할머니 목소리가 듣고 싶어져요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">06</span>
-        <div class="guide__body">
-          <h3>소리 수집가</h3>
-          <p>밤새 영화 효과음을 만드는 그녀의 헤드폰에, 아직 일어나지 않은 소리가 들려온다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 16분 먼저 들리는 소리</span><span>보고 나면: 아이 웃음소리가 오래 남아요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">07</span>
-        <div class="guide__body">
-          <h3>마지막 손님</h3>
-          <p>문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 좋았던 날을 찍는 카메라</span><span>보고 나면: 오늘 사진 한 장 찍고 싶어져요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">08</span>
-        <div class="guide__body">
-          <h3>붕어빵</h3>
-          <p>눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 꿈틀대는 붕어빵 한 마리</span><span>보고 나면: 어릴 적 겨울 골목이 떠올라요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">09</span>
-        <div class="guide__body">
-          <h3>불꽃놀이</h3>
-          <p>비로 불꽃 축제가 취소된 밤, 내일 이사 가는 친구에게 젖은 막대 폭죽 하나라도 붙여 주려는 아이를 강 건너 누군가 보고 있다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 강 건너에서 켜진 불꽃</span><span>보고 나면: 누가 나를 보고 있었구나 싶어져요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">10</span>
-        <div class="guide__body">
-          <h3>대리 기사</h3>
-          <p>새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 나를 너무 잘 아는 손님</span><span>보고 나면: 집에 있는 얼굴이 보고 싶어져요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">11</span>
-        <div class="guide__body">
-          <h3>남의 우산</h3>
-          <p>비 한 방울 없는 여름밤, 편의점에서 들고 나온 우산을 펴자 그 안에만 눈이 내린다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 우산 속에만 내리는 눈</span><span>보고 나면: 우산 같이 쓰고 싶어져요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">12</span>
-        <div class="guide__body">
-          <h3>301호</h3>
-          <p>다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 빈터에 남은 문 하나</span><span>보고 나면: 엄마랑 밥 한 끼 먹고 싶어져요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-      <li class="guide__item">
-        <span class="guide__no">13</span>
-        <div class="guide__body">
-          <h3>청취자 한 명</h3>
-          <p>30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.</p>
-        </div>
-        <p class="guide__meta"><span>기적: 마지막 날 온 사연 하나</span><span>보고 나면: 말없이 들어 준 사람이 생각나요</span></p>
-        <span class="guide__play is-soon">COMING SOON</span>
-      </li>
-  </ol>
-</section>
-
-</main>
-
-<style>
-.footer{padding:40px var(--gutter) 56px;border-top:1px solid var(--line);background:var(--deep);color:var(--muted);font-size:14px}
-.credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;max-width:30rem;margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line)}
-.credits div{display:flex;justify-content:space-between;gap:12px}
-.credits dt{font-size:12px;letter-spacing:.06em;color:var(--muted)}
-.credits dd{margin:0;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--ink)}
-.credits--one{grid-template-columns:minmax(0,1fr);max-width:15rem}
-.footer__brand{margin-bottom:6px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink)}
-</style>
-<footer class="footer">
-  <p class="footer__brand">Amazing Studio</p>
-  <p>숏드라마 〈어메이징 숏〉과 〈BLANK〉. 영상은 전부 AI로 만들었습니다.</p>
-  <dl class="credits credits--one" aria-label="크레딧"><div><dt>만든 사람</dt><dd>H.Kim</dd></div></dl>
-  <button type="button" data-visit style="display:inline-block;padding:10px 0;font-size:12px;text-decoration:underline;text-underline-offset:3px;opacity:.75">쿠키 설정</button>
-</footer>
-
-<style>
+/* 재생 화면 */
+.player{--ink:#f6f6f6;--deep:#000;--accent:#ffcf33;--line:rgba(255,255,255,.22);--muted:#b5b5bb;--mono:inherit}
 html.is-locked,html.is-locked body{overflow:hidden}
 .player{position:fixed;inset:0;z-index:60;background:#000;color:var(--ink);overscroll-behavior:contain}
 .player[hidden]{display:none}
@@ -500,20 +70,20 @@ html.is-locked,html.is-locked body{overflow:hidden}
 .player__video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .player__top{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 32px max(12px,env(safe-area-inset-left));background:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,0));pointer-events:none}
 .player__top>*{pointer-events:auto}
-.player__exit{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 10px;border:1px solid var(--line);border-radius:999px;background:rgba(13,18,48,.75);font-weight:700;font-size:15px}
+.player__exit{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 10px;border:1px solid var(--line);border-radius:999px;background:rgba(20,20,22,.75);font-weight:700;font-size:15px}
 .player__exit svg{width:20px;height:20px}
 .player__label{flex:1 1 auto;display:flex;align-items:baseline;gap:10px;min-width:0}
 .player__num{font-family:var(--mono);font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums}
 .player__title{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player__steps{flex:none;display:flex;gap:8px}
-.player__steps button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:rgba(13,18,48,.75)}
+.player__steps button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:rgba(20,20,22,.75)}
 .player__steps svg{width:18px;height:18px}
 @media (hover:hover){.player__exit:hover,.player__steps button:hover{border-color:var(--ink)}}
-.next-card{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:calc(86px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;width:min(340px,calc(100% - 32px));padding:10px 16px 10px 10px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:rgba(13,18,48,.94);box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:left;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.next-card{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:calc(86px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;width:min(340px,calc(100% - 32px));padding:10px 16px 10px 10px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:rgba(20,20,22,.94);box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:left;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility 0s .3s}
 .next-card.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
 .next-card__thumb{position:relative;flex:none;width:56px;aspect-ratio:9/16;overflow:hidden;border-radius:6px;background:var(--deep)}
 .next-card__thumb img{width:100%;height:100%;object-fit:cover}
-.next-card__count{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,11,32,.5);font-family:var(--mono);font-size:24px;font-weight:500}
+.next-card__count{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);font-family:var(--mono);font-size:24px;font-weight:500}
 .next-card__text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .next-card__kicker{font-family:var(--mono);font-size:12px;color:var(--accent)}
 .next-card__title{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -529,7 +99,7 @@ html.is-locked,html.is-locked body{overflow:hidden}
 .player__center{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:clamp(28px,9vw,72px);transform:translate(-50%,-50%)}
 .player__center button{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.35)}
 .player__center svg{width:30px;height:30px}
-.player__center .player__play{width:80px;height:80px;border:1px solid var(--line);background:rgba(13,18,48,.65)}
+.player__center .player__play{width:80px;height:80px;border:1px solid var(--line);background:rgba(20,20,22,.65)}
 .player__play svg{width:34px;height:34px}
 .player__skip-n{position:absolute;inset:0;display:grid;place-items:center;padding-top:2px;font-family:var(--mono);font-size:10px;font-weight:500}
 .player__play .i-pause,.player.is-playing .player__play .i-play{display:none}
@@ -544,7 +114,18 @@ html.is-locked,html.is-locked body{overflow:hidden}
 .player__spin{position:absolute;left:50%;top:50%;display:none;width:48px;height:48px;margin:-24px 0 0 -24px;border:3px solid rgba(244,239,226,.25);border-top-color:var(--ink);border-radius:50%;animation:spin 1s linear infinite;pointer-events:none}
 .player.is-wait:not(.is-ui) .player__spin{display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
+
 </style>
+<script defer src="../visit.js?v=4"></script>
+</head>
+<body>
+<header class="nav"><a class="nav__b" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>Amazing Studio</a><a class="nb" href="../blank/" aria-label="다른 시리즈 BLANK 보기"><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z"/></svg></a></header>
+<main>
+<section class="top" aria-labelledby="t"><div class="top__h"><h1 id="t" class="lg" aria-label="어메이징 숏"><span aria-hidden="true">어메이징</span><i aria-hidden="true">숏</i></h1><p>오늘도 겨우 버틴 평범한 하루.<br>그런 나에게도 기적 하나만 와 준다면.</p></div><div class="sts"><a class="st y" href="#ep-01" data-ep="0" style="--w:112%;--x:4%;--d:26" aria-label="1편 분실물 센터"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/046909d2-d31b-4d3e-93e0-866522ff4c13.webp" alt="" width="929" height="1249" draggable="false"></a><a class="st gr" href="#ep-02" data-ep="1" style="--w:138%;--x:0%;--d:92" aria-label="2편 야간 자율학습"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/ffd0524f-6d69-4212-80a6-7f6aaa90dece.webp" alt="" width="1109" height="1267" draggable="false"></a><a class="st bl" href="#ep-03" data-ep="2" style="--w:172%;--x:0%;--d:50" aria-label="3편 보조출연자 47번"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c9b7f967-8c9b-4ec9-98eb-5a5b4e0f8ca4.webp" alt="" width="1701" height="1536" draggable="false"></a></div></section>
+<section id="now-showing" aria-label="볼 수 있는 이야기"><ol class="tks"><li><article class="tk y" style="--fs:23vw;--fl:min(10vw,156px);--fw:62%;--fr:1%;--frl:3%"><span class="tk__bg"></span><div class="tk__a"><span class="tk__n">1편</span><h3>분실물<br>센터</h3><span class="tk__f"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/046909d2-d31b-4d3e-93e0-866522ff4c13.webp" alt="" width="929" height="1249" loading=lazy draggable="false"></span><div class="tk__t tk__t1"><p class="tk__d">막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p><p class="tk__m">2분 53초</p><div class="tk__go"><a class="kb" href="#ep-01" data-ep="0" aria-label="분실물 센터 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>1편 재생</a></div></div></div><div class="tk__b"><div class="tk__t2"><p class="tk__d">막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.</p><p class="tk__m">2분 53초</p><div class="tk__go"><a class="kb" href="#ep-01" data-ep="0" aria-label="분실물 센터 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>1편 재생</a></div></div><ul class="who" aria-label="나오는 사람들"><li><span class="fp"><i style="--x:0%"></i></span><b>하람</b><p>여덟 살. 잃어버린 엄마 목소리를 찾으러 왔다</p></li><li><span class="fp"><i style="--x:20%"></i></span><b>미숙</b><p>분실물 센터의 밤을 혼자 지키는 직원</p></li></ul></div></article></li><li><article class="tk gr" style="--fs:20vw;--fl:min(9.2vw,146px);--fw:72%;--fr:-1%;--frl:0%"><span class="tk__bg"></span><div class="tk__a"><span class="tk__n">2편</span><h3>야간<br>자율학습</h3><span class="tk__f"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/ffd0524f-6d69-4212-80a6-7f6aaa90dece.webp" alt="" width="1109" height="1267" loading=lazy draggable="false"></span><div class="tk__t tk__t1"><p class="tk__d">야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.</p><p class="tk__m">2분 43초</p><div class="tk__go"><a class="kb" href="#ep-02" data-ep="1" aria-label="야간 자율학습 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>2편 재생</a></div></div></div><div class="tk__b"><div class="tk__t2"><p class="tk__d">야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.</p><p class="tk__m">2분 43초</p><div class="tk__go"><a class="kb" href="#ep-02" data-ep="1" aria-label="야간 자율학습 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>2편 재생</a></div></div><ul class="who" aria-label="나오는 사람들"><li><span class="fp"><i style="--x:40%"></i></span><b>지우</b><p>혼자 남아 문제를 풀다 분필과 마주친 학생</p></li><li><span class="fp"><i style="--x:60%"></i></span><b>박 선생</b><p>손전등을 든 당직 선생님. 칠판의 글씨를 알아본다</p></li></ul></div></article></li><li><article class="tk bl" style="--fs:17.4vw;--fl:min(8.2vw,130px);--fw:82%;--fr:0%;--frl:-1%"><span class="tk__bg"></span><div class="tk__a"><span class="tk__n">3편</span><h3>보조출연자<br>47번</h3><span class="tk__f"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c9b7f967-8c9b-4ec9-98eb-5a5b4e0f8ca4.webp" alt="" width="1701" height="1536" loading=lazy draggable="false"></span><div class="tk__t tk__t1"><p class="tk__d">40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.</p><p class="tk__m">2분 50초</p><div class="tk__go"><a class="kb" href="#ep-03" data-ep="2" aria-label="보조출연자 47번 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>3편 재생</a></div></div></div><div class="tk__b"><div class="tk__t2"><p class="tk__d">40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.</p><p class="tk__m">2분 50초</p><div class="tk__go"><a class="kb" href="#ep-03" data-ep="2" aria-label="보조출연자 47번 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>3편 재생</a></div></div><ul class="who" aria-label="나오는 사람들"><li><span class="fp"><i style="--x:80%"></i></span><b>순철</b><p>40년째 죽는 역만 해 온 보조출연자 47번</p></li><li><span class="fp"><i style="--x:100%"></i></span><b>저승사자</b><p>대기 줄에 말없이 선 남자. 번호표가 없다</p></li></ul></div></article></li></ol></section>
+<section class="sn" id="guide" aria-labelledby="sn"><h2 id="sn" class="jua">곧 열리는 이야기</h2><ol><li><span class="sn__p"><img src="../assets/ep02.jpg" alt="" width="480" height="854" loading="lazy"></span><b>4편 3초 전</b><p>새벽 편의점 CCTV 화면이 3초 먼저 가던 밤, 한 남자가 문밖을 오래 서성인다.</p></li><li><span class="sn__p"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/fd1b3a6d-8c55-489d-bb7f-5981134468d4.jpg" alt="" width="480" height="854" loading="lazy"></span><b>5편 할머니의 리모컨</b><p>자꾸 나를 잊는 할머니, 서랍 속 낡은 리모컨을 누르면 방금 전으로 딱 세 번 돌아간다.</p></li><li><span class="sn__p"><img src="../assets/ep06.jpg" alt="" width="480" height="854" loading="lazy"></span><b>6편 소리 수집가</b><p>밤새 영화 효과음을 만드는 그녀의 헤드폰에, 아직 일어나지 않은 소리가 들려온다.</p></li><li><span class="sn__p"><img src="../assets/ep09b.jpg" alt="" width="480" height="854" loading="lazy"></span><b>7편 마지막 손님</b><p>문 닫는 날의 사진관, 낡은 카메라는 가끔 그 사람의 제일 좋았던 날을 찍는다.</p></li><li><span class="sn__p"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/d3adbb92-17b8-4328-ae35-037adaf1f846.jpg" alt="" width="480" height="854" loading="lazy"></span><b>8편 붕어빵</b><p>눈 오는 골목, 할머니가 꿈틀대는 붕어빵 하나는 먹지 말고 개천에 놓아주라고 한다.</p></li><li><span class="sn__p"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/ab9c87e7-5241-4b2e-8a19-eaac3b311f63.jpg" alt="" width="480" height="854" loading="lazy"></span><b>9편 불꽃놀이</b><p>비로 불꽃 축제가 취소된 밤, 내일 이사 가는 친구에게 젖은 막대 폭죽 하나라도 붙여 주려는 아이를 강 건너 누군가 보고 있다.</p></li><li><span class="sn__p"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3c84e25-609f-43f4-a212-903762ec5c08.jpg" alt="" width="480" height="854" loading="lazy"></span><b>10편 대리 기사</b><p>새벽 두 시 일곱 번째 콜, 뒷좌석 손님이 우리 애 것과 똑같은 신발을 만지작거린다.</p></li><li><span class="sn__p"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/44506513-e405-434e-9dd8-98e8c7f8ffd5.jpg" alt="" width="480" height="854" loading="lazy"></span><b>11편 남의 우산</b><p>비 한 방울 없는 여름밤, 편의점에서 들고 나온 우산을 펴자 그 안에만 눈이 내린다.</p></li><li><span class="sn__p"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/992d45ed-5ee9-48ee-8939-e5cb1ccca773.jpg" alt="" width="480" height="854" loading="lazy"></span><b>12편 301호</b><p>다 헐린 동네에 문 하나만 덩그러니 남았는데, 짜장면 배달 주소가 바로 그 301호다.</p></li><li><span class="sn__p"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_30wG2dBssyKtGSejTM1Figbd5Cl/a3e4ffe1-d6b3-4bad-8944-4989056f9d5d.jpg" alt="" width="480" height="854" loading="lazy"></span><b>13편 청취자 한 명</b><p>30년 심야 라디오의 마지막 날, 아무도 안 듣는 줄 알았던 방송에 사연 하나가 온다.</p></li></ol></section>
+</main>
+<footer class="footer"><b>Amazing Studio</b><nav><a href="../">홈</a><a href="../blank/">BLANK</a><a href="../studio/">스튜디오 소개</a></nav><p>영상은 전부 AI로 만들었습니다. 만든 사람 H.KIM</p><button type="button" data-visit style="display:inline-block;padding:10px 0;font-size:12px;text-decoration:underline;text-underline-offset:3px;opacity:.75">쿠키 설정</button></footer>
 <div class="player is-ui" id="player" role="dialog" aria-modal="true" aria-labelledby="player-title" tabindex="-1" hidden>
   <video class="player__video" playsinline preload="auto"></video>
   <div class="player__tap" aria-hidden="true"></div>
@@ -574,105 +155,27 @@ html.is-locked,html.is-locked body{overflow:hidden}
   </button>
 </div>
 
-<script type="application/json" id="episode-data">[
-{"no": 1, "title": "야간 자율학습", "logline": "야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.", "wonder": "혼자 문제 푸는 분필", "tone": "웃다가 코끝이 찡해져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/6172cedb-6cb9-4682-ab48-ce4e9dd2a227.mp4", "poster": "../assets/ep08.jpg"},
-{"no": 2, "title": "보조출연자 47번", "logline": "40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.", "wonder": "처음 받은 대사 한 줄", "tone": "꼭 하고 싶던 말이 떠올라요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/a14a6d8c-660b-4d3f-b66f-578912de79c1.mp4", "poster": "../assets/ep10.jpg"},
-{"no": 3, "title": "분실물 센터", "logline": "막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.", "wonder": "목소리도 찾아 주는 곳", "tone": "미뤄 둔 전화를 걸고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/e2a976f5-c367-4f8e-9135-0c246105a11d.mp4", "poster": "../assets/ep01.jpg"}
-]</script>
+<script type="application/json" id="episode-data">[{"no": 1, "title": "분실물 센터", "logline": "막차 전 지하철 분실물 센터에 꼬마가 찾아와, 엄마 목소리를 잃어버렸다고 한다.", "wonder": "목소리도 찾아 주는 곳", "tone": "미뤄 둔 전화를 걸고 싶어져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/e2a976f5-c367-4f8e-9135-0c246105a11d.mp4", "poster": "../assets/ep01.jpg"}, {"no": 2, "title": "야간 자율학습", "logline": "야자 하다 졸던 밤, 빈 교실 칠판에서 분필이 혼자 수학 문제를 풀다 자꾸 틀린다.", "wonder": "혼자 문제 푸는 분필", "tone": "웃다가 코끝이 찡해져요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/6172cedb-6cb9-4682-ab48-ce4e9dd2a227.mp4", "poster": "../assets/ep08.jpg"}, {"no": 3, "title": "보조출연자 47번", "logline": "40년 동안 죽는 역만 해 온 47번 할아버지 곁에, 오늘은 진짜 저승사자가 서 있다.", "wonder": "처음 받은 대사 한 줄", "tone": "꼭 하고 싶던 말이 떠올라요", "src": "https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/a14a6d8c-660b-4d3f-b66f-578912de79c1.mp4", "poster": "../assets/ep10.jpg"}]</script>
 <script>
 (function () {
   var doc = document;
-  var hero = doc.querySelector('.hero');
-  var stage = doc.querySelector('.hero__stage');
-  var film = doc.querySelector('.hero__film');
-  var copy = doc.querySelector('.hero__copy');
-  var dim = doc.querySelector('.hero__dim');
-  var cue = doc.querySelector('.hero__cue');
-  var ctx = film.getContext('2d');
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var heroPaused = false;
-
-  // The opening film is 32 stills, 8 to a sheet: a tall set for phones, a wide set for wide screens.
-  var COUNT = 32, PER = 8;
-  var SETS = {
-    tall: { src: '../assets/hp_', cols: 4, fw: 540, fh: 960, zoom: 1.12, fy: 1 },
-    wide: { src: '../assets/hl_', cols: 2, fw: 960, fh: 540, zoom: 1, fy: 0.5 }
-  };
-  var key = '', set = null, sheets = [], cur = 0, drawn = -9, cw = 0, ch = 0, raf = 0, t0 = 0;
-
-  function load(name) {
-    key = name; set = SETS[name]; sheets = [];
-    for (var i = 0; i < COUNT / PER; i++) {
-      (function (n) {
-        var im = new Image();
-        im.onload = function () { im.ok = 1; drawn = -9; kick(); };
-        im.src = set.src + (n + 1) + '.jpg';
-        sheets[n] = im;
-      })(i);
+  // 손으로 넘긴 만큼만 움직인다: 표에서 나온 사람들, 겹쳐지는 표, 색을 찾는 얼굴.
+  (function () {
+    var top = doc.querySelector('.top'), TK = [].slice.call(doc.querySelectorAll('.tks>li')), WH = [].slice.call(doc.querySelectorAll('.who li')), SN = [].slice.call(doc.querySelectorAll('.sn li')), q = 0;
+    function cl(v) { return Math.max(0, Math.min(1, v)); }
+    function run() {
+      q = 0; var vh = innerHeight;
+      if (!reduce) {
+        top.style.setProperty('--q', cl(pageYOffset / vh).toFixed(4));
+        TK.forEach(function (t, i) { var n = TK[i + 1]; if (n) { var a = t.getBoundingClientRect(), b = n.getBoundingClientRect(); t.firstElementChild.style.setProperty('--k', cl(1 - (b.top - a.top) / a.height).toFixed(3)); } });
+      }
+      WH.forEach(function (w, i) { var a = w.getBoundingClientRect(); w.classList.toggle('on', a.top < vh * (i % 2 ? 0.56 : 0.68) && a.bottom > 0); });
+      SN.forEach(function (w) { var a = w.getBoundingClientRect(); w.classList.toggle('on', a.top < vh * 0.5 && a.bottom > vh * 0.2); });
     }
-  }
-
-  function fit() {
-    var w = stage.clientWidth, h = stage.clientHeight;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cw = Math.round(w * dpr); ch = Math.round(h * dpr);
-    if (film.width !== cw) film.width = cw;
-    if (film.height !== ch) film.height = ch;
-    var name = w / h < 1 ? 'tall' : 'wide';
-    if (name !== key) load(name);
-    drawn = -9; kick();
-  }
-
-  function blit(i, alpha) {
-    var im = sheets[(i / PER) | 0];
-    if (!im || !im.ok) return false;
-    var k = i % PER;
-    var sx = (k % set.cols) * set.fw, sy = ((k / set.cols) | 0) * set.fh;
-    var s = Math.max(cw / set.fw, ch / set.fh) * set.zoom;
-    var dw = set.fw * s, dh = set.fh * s;
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(im, sx + 1, sy + 1, set.fw - 2, set.fh - 2, (cw - dw) / 2, (ch - dh) * set.fy, dw, dh);
-    return true;
-  }
-
-  function draw(f) {
-    var i = Math.max(0, Math.min(COUNT - 1, Math.floor(f))), t = f - i;
-    if (!blit(i, 1)) { ctx.globalAlpha = 1; return; }
-    if (t > 0.02 && i < COUNT - 1) blit(i + 1, t);
-    ctx.globalAlpha = 1;
-    drawn = f;
-  }
-
-  function progress() {
-    var span = hero.offsetHeight - stage.offsetHeight;
-    if (span <= 0) return 0;
-    return Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / span));
-  }
-
-  function tick(now) {
-    raf = 0;
-    if (heroPaused) return;
-    if (!t0) t0 = now;
-    var p = progress();
-    var idle = (!reduce && p < 0.01) ? (1 - Math.cos((now - t0) / 1500)) * 0.5 : 0;
-    var goal = p * (COUNT - 1) + idle;
-    cur += (goal - cur) * (reduce ? 1 : 0.16);
-    if (Math.abs(goal - cur) < 0.003) cur = goal;
-    if (Math.abs(cur - drawn) > 0.004) draw(cur);
-    var fade = Math.max(0, Math.min(1, (p - 0.5) / 0.3));
-    copy.style.opacity = String(1 - fade);
-    copy.style.transform = 'translateY(' + (-24 * fade) + 'px)';
-    copy.style.visibility = fade >= 1 ? 'hidden' : 'visible';
-    dim.style.opacity = String(Math.max(0, Math.min(1, (p - 0.86) / 0.14)));
-    cue.style.opacity = String(Math.max(0, 1 - p * 14));
-    if (cur !== goal || idle > 0 || (!reduce && p < 0.01)) kick();
-  }
-
-  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
-
-  window.addEventListener('scroll', kick, { passive: true });
-  window.addEventListener('resize', fit);
-  fit();
+    window.addEventListener('scroll', function () { if (!q) q = requestAnimationFrame(run); }, { passive: true });
+    window.addEventListener('resize', run); run();
+  })();
 
   // Episode player: full screen, with an exit button and a next-episode countdown in the last 5 seconds.
   var EPISODES = [];
@@ -760,9 +263,9 @@ html.is-locked,html.is-locked body{overflow:hidden}
   function showEpisode(i, autoplay) {
     var ep = EPISODES[i], nx = EPISODES[after(i)];
     current = i;
-    playerNum.textContent = pad(ep.no);
+    playerNum.textContent = ep.no + '편';
     playerTitle.textContent = ep.title;
-    nextTitle.textContent = pad(nx.no) + ' ' + nx.title;
+    nextTitle.textContent = nx.no + '편 ' + nx.title;
     nextImg.setAttribute('src', nx.poster);
     hideNext();
     setUI(true);
@@ -783,7 +286,6 @@ html.is-locked,html.is-locked body{overflow:hidden}
       player.hidden = false;
       doc.documentElement.classList.add('is-locked');
       outside.forEach(function (el) { if (el) el.setAttribute('inert', ''); });
-      heroPaused = true;
       showEpisode(i, autoplay);
       if (full) enterFull();
       try { player.focus({ preventScroll: true }); } catch (e) {}
@@ -805,8 +307,6 @@ html.is-locked,html.is-locked body{overflow:hidden}
     current = -1;
     doc.documentElement.classList.remove('is-locked');
     outside.forEach(function (el) { if (el) el.removeAttribute('inert'); });
-    heroPaused = false;
-    kick();
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
     lastFocus = null;
   }
@@ -946,19 +446,6 @@ html.is-locked,html.is-locked body{overflow:hidden}
     if (!target) return;
     event.preventDefault();
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  });
-
-  // Poster row: buttons and arrow keys move the native scroller.
-  var rail = doc.querySelector('.rail');
-  function slide(direction) {
-    rail.scrollBy({ left: direction * rail.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
-  }
-  Array.prototype.forEach.call(doc.querySelectorAll('[data-slide]'), function (button) {
-    button.addEventListener('click', function () { slide(Number(button.getAttribute('data-slide'))); });
-  });
-  rail.addEventListener('keydown', function (event) {
-    if (event.key === 'ArrowRight') { slide(1); event.preventDefault(); }
-    if (event.key === 'ArrowLeft') { slide(-1); event.preventDefault(); }
   });
 
   // A shared episode address opens that episode, ready to play.
