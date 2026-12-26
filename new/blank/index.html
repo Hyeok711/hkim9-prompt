@@ -141,6 +141,15 @@ html.lock,html.lock body{overflow:hidden}
 .top a.to-a:hover{opacity:1}
 @media(min-width:900px){.top a.to-a{font-size:24px}}
 </style>
+<style id="night" media="not all">
+:root{--bg:#000;--ink:#f4f1ea;--dim:#97948d;--line:#f4f1ea;color-scheme:dark}
+.song__t input{background:linear-gradient(var(--ink),var(--ink)) 0 50%/var(--p,0%) 5px no-repeat,linear-gradient(#fff3,#fff3) 0 50%/100% 5px no-repeat}
+.to-a__t{background:#cda869;color:#0a0a0a}
+</style>
+<script>(function(){var R=document.documentElement,N=document.getElementById('night'),q=(location.search.match(/[?&](day|night|auto)\b/)||[])[1],T;
+try{if(q==='auto')sessionStorage.removeItem('amz.t');else if(q)sessionStorage.setItem('amz.t',q);q=sessionStorage.getItem('amz.t')||''}catch(e){}
+function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
+set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
 <script src="../../motion.js?v=3"></script>
 </head>
 <body>
