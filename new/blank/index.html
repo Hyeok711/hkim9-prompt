@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLANK · 어메이징 스튜디오</title>
+<meta name="description" content="배달 간 파티에서 내가 만든 노래가 나온다. 만든 사람 칸에는 다른 이름이 적혀 있다. 숏드라마 〈BLANK〉.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="video.tv_show">
+<meta property="og:site_name" content="Amazing Studio">
+<meta property="og:title" content="BLANK">
+<meta property="og:description" content="배달 간 파티에서 내가 만든 노래가 나온다. 만든 사람 칸에는 다른 이름이 적혀 있다.">
+<meta property="og:url" content="https://hyeok711.github.io/hkim9-prompt/blank/">
+<meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/6d40ca18-4a48-4ccf-8d13-aabaad0f286f.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* One idea: the title is a wall. White page, black type set edge to edge, the club burning behind it. No accent colour. */
+:root{--bg:#ffffff;--ink:#0a0a0a;--dim:#62676b;--line:#0a0a0a;--g:clamp(16px,4.2vw,64px);--paper:#ffffff;--amber:#ffb14a;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top{position:absolute;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--g) 0;font-size:15px;font-weight:700;color:#fff}
+.top a{display:inline-flex;align-items:center;min-height:44px;gap:6px}
+.top svg{width:18px;height:18px}
+
+.run{position:relative;height:200vh;height:200svh}
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000;color:#fff}
+.hero__v,.hero .sheet{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero h1{position:absolute;inset:calc(58px + env(safe-area-inset-top)) var(--g) calc(98px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between}
+.hero h1 svg{display:block;width:100%;height:30%;overflow:visible}
+.hero__go{position:absolute;left:var(--g);right:var(--g);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;font-weight:600}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px 0 22px;background:#fff;color:#0a0a0a;font-weight:800;font-size:17px}
+.go svg{width:16px;height:16px}
+.sheet{position:absolute;inset:0;background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/878f8b7c-e80b-4c4d-9e11-47005fd3f3ea.jpg);background-size:500% 200%;background-position:var(--x) var(--y)}
+
+.say{padding:clamp(64px,11vw,160px) var(--g) clamp(40px,6vw,88px);font-weight:800;font-size:clamp(31px,6.4vw,92px);line-height:1.18;letter-spacing:-.045em;text-wrap:balance}
+.roll{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;padding:0 var(--g) clamp(64px,10vw,140px);font-size:clamp(17px,2vw,24px)}
+.roll dt{color:var(--dim)}.roll dd{font-weight:700}
+.blank{display:inline-block;width:5.4em;height:1.05em;vertical-align:-.16em;border-bottom:3px solid var(--ink);position:relative}
+.roll .blank::after{content:"";position:absolute;left:1px;bottom:4px;width:3px;height:.95em;background:var(--ink);animation:caret 1.1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+
+.h{font-weight:900;font-size:clamp(34px,6vw,84px);letter-spacing:-.05em;line-height:1;padding:0 var(--g);margin-bottom:clamp(20px,2.6vw,36px)}
+.eps{display:flex;gap:10px;padding:0 var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);scrollbar-width:none}
+.eps::-webkit-scrollbar{display:none}
+.ep{flex:0 0 min(78vw,340px);scroll-snap-align:start}
+.ep__pic{position:relative;display:block;width:100%;aspect-ratio:9/16;overflow:hidden;background:#141413}
+.ep__pic .sheet{transition:transform .9s var(--ease)}
+.ep__pic svg{position:absolute;right:0;bottom:0;width:64px;height:64px;padding:21px;background:var(--bg);color:var(--ink);transition:background .2s,color .2s}
+.ep__n{display:block;margin-top:14px;font-weight:900;font-size:27px;line-height:1.1;letter-spacing:-.045em}
+.ep__meta{display:flex;gap:10px;margin-top:4px;font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums}
+.ep__meta b{color:var(--ink);font-weight:700}
+.ep p{margin-top:8px;font-size:15px;line-height:1.55;max-width:30em}
+
+.ep--soon .sheet{filter:grayscale(1) brightness(.42)}.ep__pic em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 13px;border:2px solid #fff;color:#fff;font-style:normal;font-weight:800;font-size:13px;letter-spacing:.02em;white-space:nowrap}.ep--soon .ep__n,.ep--soon p{color:var(--dim)}
+@media (hover:hover){a.ep__pic:hover .sheet{transform:scale(1.04)}a.ep__pic:hover svg{background:var(--ink);color:var(--bg)}}
+@media (min-width:1180px){.eps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 14px;overflow:visible}.ep{min-width:0}.ep__n{font-size:24px}}
+
+.songs{padding:clamp(80px,12vw,170px) var(--g) 0}
+.songs .h,.cast .h{padding:0}
+.song{border-top:3px solid var(--ink)}
+.song__b{display:grid;grid-template-columns:3em minmax(0,1fr) auto 26px;gap:4px 14px;align-items:baseline;width:100%;padding:14px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.song__b:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.song b small{font-size:.42em;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.sic{width:24px;height:24px;align-self:center;fill:var(--ink)}.sic .p2,.song.on .sic .p1{display:none}.song.on .sic .p2{display:block}
+.song__x{padding:2px 0 30px}
+.song__t{display:flex;align-items:center;gap:14px}
+.song__t time{font-size:14px;font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
+.song__t input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:28px;margin:0;background:linear-gradient(var(--ink),var(--ink)) 0 50%/var(--p,0%) 5px no-repeat,linear-gradient(#0002,#0002) 0 50%/100% 5px no-repeat;cursor:pointer}
+.song__t input::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--ink)}
+.song__t input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:var(--ink)}
+.song__l{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 28px;margin-top:16px}
+.song__l p{font-size:16px;line-height:1.75;font-weight:500;color:var(--ink);word-break:keep-all}
+.song:last-child{border-bottom:3px solid var(--ink)}
+.song i{font-style:normal;font-size:15px;font-weight:600}
+.song b{font-weight:900;font-size:clamp(25px,4.4vw,58px);letter-spacing:-.05em;line-height:1.1}
+.song span{font-size:14px;color:var(--dim);text-align:right}
+.song span em{font-style:normal;color:var(--ink);font-weight:700}
+.cr span{display:inline-block;white-space:nowrap}.cr span+span{margin-left:14px}
+/* phone: title on its own line, credits under it */
+@media (max-width:699px){.song__b{grid-template-columns:3em minmax(0,1fr) 26px;padding:14px 0 15px}.song__b .cr{grid-area:2/2/3/4;text-align:left}.song__b .sic{grid-area:1/3}}
+
+.cast{padding:clamp(80px,12vw,170px) var(--g)}
+.cast ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}
+.face{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1a1a18}
+.face i{position:absolute;inset:0;background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/4cf9627c-2867-4056-bdb2-f50b2ceadf44.jpg);background-size:500% 200%;background-position:var(--x) var(--y);filter:grayscale(1) contrast(1.12);transform:scale(var(--s,1));transition:filter .5s}
+.face .own{background-size:cover;background-position:50% 0}
+.cast li.on .face i{filter:none}
+@media (hover:hover){li:hover .face i{filter:none}}
+.cast h3{margin-top:12px;font-weight:900;font-size:22px;letter-spacing:-.04em}
+.cast li p{font-size:14px;color:var(--dim);line-height:1.5}
+@media (min-width:900px){.cast ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 14px}}
+
+.foot{padding:32px var(--g) max(48px,env(safe-area-inset-bottom));border-top:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;font-size:14px;color:var(--dim)}
+.foot a{color:var(--ink);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.foot p{align-self:center}
+
+html.lock,html.lock body{overflow:hidden}
+.pl{--line:rgba(236,232,223,.22);--bg:#0a0a09;color:#f3f5f6;position:fixed;inset:0;z-index:60;background:#000;overscroll-behavior:contain}
+.pl[hidden]{display:none}.pl:focus{outline:none}
+.pl video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.pl__tap{position:absolute;inset:0}
+.pl__bar{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;gap:14px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 36px max(12px,env(safe-area-inset-left));background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent)}
+.pl button svg{width:20px;height:20px;display:block}
+.pl__x{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 10px;border:1px solid var(--line);border-radius:2px;background:rgba(10,10,9,.72);font-weight:700;font-size:15px}
+.pl__t{flex:1;min-width:0;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl__t span{color:var(--amber);margin-right:8px}
+.pl__mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:clamp(28px,9vw,64px)}
+.pl__mid button{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.45);font-size:13px;font-weight:700}
+.pl__mid .pp{width:78px;height:78px;background:var(--paper);color:var(--bg)}.pl .pp svg{width:30px;height:30px}
+.pp .b{display:none}.pl.on .pp .b{display:block}.pl.on .pp .a{display:none}
+.pl__low{position:absolute;inset:auto 0 0 0;display:flex;align-items:center;gap:12px;padding:52px max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(to top,rgba(0,0,0,.82),transparent);font-size:13px;font-variant-numeric:tabular-nums}
+.pl input{--p:0%;flex:1;min-width:0;height:32px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.pl input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--amber) var(--p),rgba(236,232,223,.3) var(--p))}
+.pl input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;background:var(--paper)}
+.pl input::-moz-range-track{height:3px;background:rgba(236,232,223,.3)}.pl input::-moz-range-progress{height:3px;background:var(--amber)}.pl input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--paper)}
+.pl__bar,.pl__mid,.pl__low{transition:opacity .3s}
+.pl:not(.ui) .pl__bar,.pl:not(.ui) .pl__mid,.pl:not(.ui) .pl__low{opacity:0;pointer-events:none}
+.pl__next{position:absolute;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;padding:10px 20px 10px 10px;background:var(--paper);color:var(--bg);text-align:left;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.pl__next.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+.pl__next i{position:relative;width:48px;aspect-ratio:9/16;overflow:hidden}
+.pl__next small{display:block;font-size:13px;opacity:.65}.pl__next b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.pl__err{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;background:#000}
+.pl.bad .pl__err{display:grid}.pl.bad .pl__mid{display:none}
+.pl__spin{position:absolute;left:50%;top:50%;display:none;width:44px;height:44px;margin:-22px;border:3px solid rgba(236,232,223,.22);border-top-color:var(--paper);border-radius:50%;animation:spin 1s linear infinite;pointer-events:none}
+.pl.wait:not(.ui):not(.bad) .pl__spin{display:block}@keyframes spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.run{height:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:"AmazingLogo";src:url(../../assets/amazing-logo.woff2) format("woff2");font-display:block}
+.top a.to-a{gap:.22em;font-family:"AmazingLogo","Black Han Sans",sans-serif;font-weight:400;font-size:21px;line-height:1;color:#fff;opacity:.95}
+.to-a__t{display:grid;place-items:center;width:1.12em;border-radius:.16em;background:#ffcf33;color:#0a0a0a;line-height:1;padding-bottom:.03em;-webkit-mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat;mask:radial-gradient(circle at left center,transparent .1em,#000 calc(.1em + .5px)) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent .1em,#000 calc(.1em + .5px)) right/51% 100% no-repeat}
+.to-a__t{font-size:.9em;width:1.32em;height:1.32em;border-radius:.2em}
+.top a.to-a:hover{opacity:1}
+@media(min-width:900px){.top a.to-a{font-size:24px}}
+</style>
+<script src="../../motion.js?v=3"></script>
+</head>
+<body>
+<main>
+<div class="run"><section class="hero" aria-labelledby="t">
+  <header class="top"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>Amazing Studio</a><a class="to-a" href="../amazing/" aria-label="다른 시리즈 어메이징 숏 보기"><span class="to-a__w" aria-hidden="true">어메이징</span><span class="to-a__t" aria-hidden="true">숏</span></a></header>
+  <span class="hero__v" data-pack="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/9b7fa532-38b2-4e61-88cd-d5a877d8c923.zip" aria-hidden="true"></span>
+  <h1 id="t" aria-label="BLANK"><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z" fill="currentColor"/></svg><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z" fill="currentColor"/></svg></h1>
+  <div class="hero__go"><a class="go" href="#ep-1" data-ep="0"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z" fill="currentColor"/></svg>1화 보기</a><span>6화까지 공개</span></div>
+</section></div>
+<p class="say">배달 간 파티에서 내가 만든 노래가 나온다. 차트 1위. 그런데 내 이름이 없다.</p>
+<dl class="roll"><dt>작사</dt><dd>백도준</dd><dt>작곡</dt><dd>백도준</dd><dt>진짜 만든 사람</dt><dd><span class="blank" role="img" aria-label="빈칸"></span></dd></dl>
+
+<section aria-labelledby="eh">
+  <h2 class="h" id="eh">에피소드</h2>
+  <ol class="eps" id="eps" tabindex="0" aria-label="회차 목록"></ol>
+</section>
+
+<section class="songs" aria-labelledby="sh">
+  <h2 class="h" id="sh">노래</h2>
+  <ol>
+    <li class="song"><button type="button" class="song__b" data-a="d3ca4c89-f2fb-4fa5-8f8a-ff845bdd12de" aria-expanded="false" aria-controls="ly1"><i>1화</i><b>네 번째 비트 <small>파티 버전</small></b><span class="cr"><span>작사 작곡 <em>백도준</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="ly1" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l" lang=en><p>Erase me, erase me, erase me<br>What you just heard was me<br>Erase me, erase me, erase me<br>What you could never fill is me</p><p>Rang the bell and my own song came and opened up the door<br>Dinner’s getting cold out here, they’re begging you for more<br>Sold it for two hundred bucks, it’s shining on your neck<br>Funny how they never print a name upon the check</p><p>Go, take it all<br>The title, the applause<br>Just leave me one small thing<br>Leave the fourth one here with me</p><p>Erase me, erase me, erase me<br>What you just heard was me<br>Erase me, erase me, erase me<br>What you could never fill is me</p><p>You keep dancing round the gap and never ask me why<br>Someone’s got a hand on it, she’s feeling it go by<br>Everybody screams your name and no one hears the space<br>Kill the lights and you will find me standing in my place</p><p>Erase me, erase me, erase me<br>What you just heard was me<br>Erase me, erase me, erase me<br>What you could never fill is me<br>Erase me, erase me, erase me<br>What you just heard was me</p></div></div></li>
+    <li class="song"><button type="button" class="song__b" data-a="d2907deb-47dc-4dc7-9547-e71e822ca4f5" aria-expanded="false" aria-controls="lym"><i>1화</i><b>만석</b><span class="cr"><span>작사 작곡 <em>만석</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="lym" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l"><p>여기 자리 있어?</p><p>비었네 비었네 비었네 만석<br>임자 없길래 착석<br>비었네 비었네 비었네 만석<br>문 닫혀, 끼면 다쳐</p><p>을지로 한복판에 이 노는 땅을 왜 냅뒀어<br>빈자리 그 꼴 못 봐, 보자마자 가방 던져 놔<br>숨 같은 건 안 골라, 들숨 날숨 외상 달아 놔<br>할 말이 하도 밀려서 번호표가 벌써 동이 났대<br>여기서 한 번 쉬래, 아니 그런 건 누가 정했대<br>빈칸에 들어갈 알맞은 말은? 만석</p><p>비었네 비었네 비었네 만석<br>노는 자리를 왜 놀려<br>비었네 비었네 비었네 만석<br>문 닫혀, 끼면 다쳐</p><p>오늘 붙을 애는 화장실, 사십 분째 안 나왔어<br>걔 자리도 비었길래 그냥 내가 같이 맡아 놨어<br>천장이 이렇게 낮으니까 반만 뛰어, 그러다 다쳐<br>반만 뛰라고 했더니 아니 천장을 왜 만져<br>이거 만든 사람 누구야, 한 칸을 빼먹었어<br>앞만 봐, 뒤엔 뭐 없어, 의자 하나 없는데 만석</p><p>비었네 비었네 비었네 만석<br>임자 없길래 착석<br>비었네 비었네 비었네 만석<br>문 닫혀, 이미 닫혔어</p><p>다음 분?</p></div></div></li>
+    <li class="song"><button type="button" class="song__b" data-a="c66c3c63-b391-4c45-9593-f89d63b71fcc" aria-expanded="false" aria-controls="ly0"><i>1화</i><b>네 번째 비트</b><span class="cr"><span>작사 작곡 <em>BLANK</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="ly0" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l"><p>지워 봐 지워 봐 지워 봐<br>없는데 뭘 지워<br>지워 봐 지워 봐 지워 봐<br>지울수록 티 나</p><p>배달이요, 다 등 돌렸네 비대면<br>거기 자리 있어요<br>맨 뒷줄, 뒤돌면 맨 앞줄<br>네 번째는 예약석, 좀 늦는대</p><p>마이크는 빌린 거, 비트는…<br>한 칸 덜 지웠더라, 마저</p><p>지워 봐 지워 봐 지워 봐<br>없는데 뭘 지워<br>지워 봐 지워 봐 지워 봐<br>지울수록 티 나</p><p>작사, 작곡, 편곡<br>난 이름만 안 썼고 넌 이름만 썼고<br>배달비는 왔는데 이름값은 아직<br>문밖에 한 명, 그걸로 만석</p><p>지워 봐 지워 봐 지워 봐<br>없는데 뭘 지워<br>지워 봐 지워 봐 지워 봐<br>지울수록 티 나<br>지워 봐 지워 봐 지워 봐<br>없는데 뭘 지워<br>지워 봐 지워 봐 지워 봐<br>이름만 빼고 다 나야</p><p>노래는 팔았고 랩은 서비스<br>떡볶이 식겠다</p></div></div></li>
+    <li class="song"><button type="button" class="song__b" data-a="73240376-3a92-4a8a-ac9d-e421cd7e9419" aria-expanded="false" aria-controls="ly2"><i>2화</i><b>월세 냈어</b><span class="cr"><span>작사 작곡 <em>BLANK</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="ly2" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l"><p>집주인 발소리는 다 외워<br>문 두드리면 보통은 민원<br>오늘은 웬일로 신청곡<br>볼륨은 그럼 이 정도?</p><p>월세 냈어, 방 안 빼<br>월세 냈어, 베이스도 안 빼<br>월세 냈어, 티 좀 낼게<br>월세 냈어, 다다음 달에 봬요</p><p>다들 앨범 낼 때 월세 냈어<br>내 위에 아무도 없어, 옥탑이라<br>까치발은 어제까지<br>어디서 났냐고, 이 두꺼운 거<br>그 시끄러운 거, 그걸로 낸 거<br>집주인이랑 세 달 만에 대면<br>둘 다 웃는데 둘 다 불편<br>옥상 전세 냈냐고 묻길래</p><p>월세 냈어, 이제 두드려도 돼<br>월세 냈어, 방 안 빼<br>월세 냈어, 베이스도 안 빼<br>월세 냈어, 티 좀 낼게</p><p>해는 내가 다 써, 공짜니까<br>시끄럽다더니 이젠 좋다니까<br>영수증 하나만, 액자 하게<br>내일 낼 건 내일 낼게</p><p>월세 냈어, 방 안 빼<br>월세 냈어, 베이스도 안 빼<br>월세 냈어, 티 좀 낼게<br>월세 냈어, 다다음 달에 봬요</p></div></div></li>
+    <li class="song"><button type="button" class="song__b" data-a="bd70fdeb-aa73-4c62-8e72-5b7d0b0a4b0a" aria-expanded="false" aria-controls="ly3"><i>3화</i><b>펜은 좋더라</b><span class="cr"><span>작사 작곡 <em>BLANK</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="ly3" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l"><p>야 펜은 좋더라</p><p>소파 좋지, 내가 골랐어<br>그러는 형은 왜 서 있어<br>일어나는 데 일억<br>제일 세게 잡더라, 소파<br>이름을 못 쓴대, 오타?<br>커피는 마셨으니 비긴 걸로<br>오늘은 퇴근이래<br>이름이랑 돈 중에 골라</p><p>야 펜은 좋더라<br>뚜껑 열렸다 닫혔어<br>야 펜은 좋더라<br>쓸 데가 없더라</p><p>뭐 두고 온 거 같은데, 아 일억<br>다 막혔네, 나만 빼고<br>탈 게 없네, 헬멧 하나 들고<br>서울에서 제일 안전해<br>집까지 계단만 백 칸<br>한 칸에 백만 원씩 밟네<br>펜은 가져가래서 두고 왔어<br>내가 쓰면 잘 나올 텐데</p><p>야 펜은 좋더라<br>뚜껑 열렸다 닫혔어<br>야 펜은 좋더라<br>쓸 데가 없더라</p><p>눈은 오는데 콜은 안 와<br>펜값은 못 물어봤네<br>공이 여덟 개던데<br>내 이름까지 아홉 개</p><p>야 펜은 좋더라<br>뚜껑 열렸다 닫혔어<br>야 펜은 좋더라<br>이름 쓸 데가 없더라</p></div></div></li>
+    <li class="song"><button type="button" class="song__b" data-a="42d81d74-4ef9-49f1-9841-58282c1fd966" aria-expanded="false" aria-controls="ly4"><i>4화</i><b>먹고 가</b><span class="cr"><span>작사 작곡 <em>BLANK</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="ly4" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l"><p>새벽 네 시 대낮 같아<br>장화들이 지나가<br>얼음 위에 고등어가<br>나보다 잘 잤나 봐<br>의자 하나 당겨 놓고<br>누군지는 안 물어봐<br>손수레 비켜 줬더니<br>국물부터 나와</p><p>앉아 앉아 먹고 가<br>앉아 앉아 먹고 가<br>할 말 있음 먹고 해<br>울 거면 먹고 울어<br>앉아 앉아 먹고 가<br>앉아 앉아 먹고 가<br>싸울 거면 먹고 싸워<br>국물은 공짜야</p><p>칼은 벌써 다음 파<br>젖은 돈은 앞치마<br>셔터 반만 올라가도<br>허리 숙여 들어와<br>욕 한 번에 고기 한 점<br>세 번이면 곱빼기야</p><p>앉아 앉아 먹고 가<br>앉아 앉아 먹고 가<br>할 말 있음 먹고 해<br>울 거면 먹고 울어<br>앉아 앉아 먹고 가<br>앉아 앉아 먹고 가<br>싸울 거면 먹고 싸워<br>국물은 공짜야</p></div></div></li>
+    <li class="song"><button type="button" class="song__b" data-a="28cd53c8-d747-4bdc-9973-3dc2e971358b" aria-expanded="false" aria-controls="ly5"><i>5화</i><b>아래층</b><span class="cr"><span>작사 작곡 <em>BLANK</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="ly5" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l"><p>맨 밑이 따뜻해<br>기계 옆이라<br>위에는 다 인쇄, 나만 손글씨<br>순위표에 내 칸만<br>동그라미 쳤네<br>뒤집으면 제가 맨 위인데요<br>이름 쓰다 묻은 잉크<br>지워질 리가</p><p>아래층 아직 돌아가<br>컵에 물 떨리죠<br>아래층 아직 돌아가<br>더 내려갈 데가 없어서<br>아래층 아직 돌아가<br>불 켜신 거 다 봤어요<br>아래층 아직 돌아가<br>올라갈게요, 그럼</p><p>줄자도 0부터 재<br>일은 그다음<br>보일러는 원래 지하<br>더우면 말해<br>이면지래<br>반은 새 건데<br>0위는 나 하나라<br>줄을 안 서</p><p>아래층 아직 돌아가<br>컵에 물 떨리죠<br>아래층 아직 돌아가<br>더 내려갈 데가 없어서<br>아래층 아직 돌아가<br>불 켜신 거 다 봤어요<br>아래층 아직 돌아가<br>올라갈게요, 그럼</p></div></div></li>
+    <li class="song"><button type="button" class="song__b" data-a="c79581cb-d793-4d74-b296-9d90ca23b0b8" aria-expanded="false" aria-controls="lyl"><i>6화</i><b>금방 가요</b><span class="cr"><span>작사 작곡 <em>루카카</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="lyl" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l"><p>98은 종점 근처<br>저는 자리 골라서 앉아 가요<br>지난주엔 97위<br>이번 주엔 98위<br>잠시만요 잠시만요 저 내릴게요<br>내려온 거 아니고요<br>내리실 분 계시길래<br>잠깐 비켜 드린 거예요</p><p>금방 가요, 금방 가요<br>불 끄지 마세요<br>거의 다 왔는데, 진짜로<br>문 좀 잡아 주시면<br>금방 가요, 금방 가요<br>불 끄지 마세요<br>내린 김에 뛰는 중<br>금방 가요</p><p>뒤에는 딱 두 분 계시는데<br>저희 셋이서 단톡방 있어요<br>1위 분도 어제 초대했는데<br>아직까지 1이 안 사라져요<br>97에 앉으신 분<br>자리 아직 따뜻하죠<br>90초만 빌려주시면<br>꼭 갚으러 올게요</p><p>금방 가요, 금방 가요<br>불 끄지 마세요<br>거의 다 왔는데, 진짜로<br>문 좀 잡아 주시면<br>금방 가요, 금방 가요<br>불 끄지 마세요<br>내린 김에 뛰는 중<br>금방 와요</p><p>감사합니다</p></div></div></li>
+    <li class="song"><button type="button" class="song__b" data-a="e57b23e0-918b-44f5-916e-a49f98ff2c37" aria-expanded="false" aria-controls="ly6"><i>6화</i><b>정전</b><span class="cr"><span>작사 작곡 <em>BLANK</em></span></span><svg class="sic" viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M6 3.5v17l14-8.5z"/><path class="p2" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button><div class="song__x" id="ly6" hidden><div class="song__t"><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><time>0:00</time></div><div class="song__l"><p>벽을 더듬어 스위치를 찾아<br>딸깍 눌러도 그냥 깜깜해<br>냉장고 소리가 멈추니까<br>옆집 사람 웃는 게 들려</p><p>시계 초침이 이렇게 컸나<br>윗집에서 의자 끄는 소리<br>가만히 있으니까 알겠어<br>조용한 적은 없었어</p><p>꺼진 줄 알았지<br>계속 켜 놨어<br>들리면 뛰어<br>들리면 뛰어</p></div></div></li>
+  </ol>
+</section>
+
+<section class="cast" aria-labelledby="ch">
+  <h2 class="h" id="ch">나오는 사람들</h2>
+  <ul>
+    <li><div class="face"><i style="--x:0%;--y:0%"></i></div><h3>차한겸</h3><p>낮에는 배달, 밤에는 남의 이름으로 곡을 쓴다</p></li>
+    <li><div class="face"><i style="--x:25%;--y:0%"></i></div><h3>차이음</h3><p>한겸의 동생. 소리 대신 진동으로 듣고 춤춘다</p></li>
+    <li><div class="face"><i style="--x:50%;--y:0%"></i></div><h3>류제인</h3><p>을지로 클럽 DJ. 한때 1위였다</p></li>
+    <li><div class="face"><i style="--x:100%;--y:0%"></i></div><h3>박동구</h3><p>신발 파는 친구. 어느 날부터 매니저</p></li>
+    <li><div class="face"><i style="--x:75%;--y:0%"></i></div><h3>백도준</h3><p>스타 프로듀서. 삼 년째 신곡을 못 쓴다</p></li>
+    <li><div class="face"><i style="--x:25%;--y:100%"></i></div><h3>문재경</h3><p>레이블 템포의 실장. 일억짜리 계약서를 들고 온다</p></li>
+    <li><div class="face"><i style="--x:0%;--y:100%"></i></div><h3>이말순</h3><p>새벽 시장 순댓국집 주인. 욕이 찰지다</p></li>
+    <li><div class="face"><i style="--x:50%;--y:100%"></i></div><h3>윤세한</h3><p>레이블 템포의 대표. 돈이 되는 이름만 남긴다</p></li>
+    <li><div class="face"><i style="--x:75%;--y:100%"></i></div><h3>옥순자</h3><p>LP바 주인. 한때 이름 없이 히트곡을 썼다</p></li>
+    <li><div class="face"><i class="own" style="background-image:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/bb381cc9-40af-41c7-a25f-26cc970f8569.jpg)"></i></div><h3>만석</h3><p>을지로 배틀 래퍼. 빈자리는 제 이름으로 채운다</p></li>
+    <li><div class="face"><i style="--x:100%;--y:100%"></i></div><h3>루카카</h3><p>언더 100의 98위. 순위전에서 만난 첫 상대</p></li>
+  </ul>
+</section>
+</main>
+<footer class="foot"><a href="../">Amazing Studio 처음으로</a><p>영상과 음악은 전부 AI로 만들었습니다. 만든 사람 H.Kim</p><button type="button" data-visit style="display:inline-block;padding:10px 0;font-size:12px;text-decoration:underline;text-underline-offset:3px;opacity:.75">쿠키 설정</button></footer>
+
+<div class="pl ui" id="pl" role="dialog" aria-modal="true" aria-labelledby="plt" tabindex="-1" hidden>
+  <video playsinline preload="auto"></video>
+  <div class="pl__tap" aria-hidden="true"></div><div class="pl__spin" aria-hidden="true"></div>
+  <div class="pl__mid"><button type="button" data-k="-10" aria-label="10초 뒤로">-10</button><button type="button" class="pp" data-k="play" aria-label="재생"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><button type="button" data-k="10" aria-label="10초 앞으로">+10</button></div>
+  <div class="pl__low"><span class="c">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><span class="d">0:00</span></div>
+  <div class="pl__err" role="alert"><p>영상을 불러오지 못했어요.</p><button type="button" class="go" data-k="retry" style="margin:0">다시 시도</button></div>
+  <div class="pl__bar"><button type="button" class="pl__x" data-k="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>나가기</button><p class="pl__t" id="plt"></p></div>
+  <button type="button" class="pl__next" data-k="next"><i><span class="sheet"></span></i><span><small></small><b></b></span></button>
+</div>
+
+<script type="application/json" id="data">[
+{"no":1,"title":"네 번째 비트","len":"3분 26초","song":"네 번째 비트","log":"배달 간 음원 파티에서 삼십만 원에 넘긴 내 노래가 1위 곡으로 나온다.","id":"9db2b909-4895-42a4-8555-999bf7fbc592","x":"0%","y":"0%"},
+{"no":2,"title":"계약금 일억","len":"3분 17초","song":"월세 냈어","log":"밀린 월세를 낸 아침, 일억짜리 계약서를 든 사람이 옥상으로 찾아온다.","id":"1a5204af-555d-40c5-a35e-d76fb6adf20d","x":"25%","y":"0%"},
+{"no":3,"title":"이름 사용 금지","len":"2분 21초","song":"펜은 좋더라","log":"계약서 제8조, 을은 자신의 이름을 사용할 수 없다. 한겸은 펜을 내려놓고 걸어서 집에 간다.","id":"f06a93e3-2c51-48d5-ac37-efbdcc8627a2","x":"50%","y":"0%"},
+{"no":4,"title":"먹고 가","len":"1분 49초","song":"먹고 가","log":"새벽 시장에서 녹음한 순댓국집 할머니의 욕이 하루 만에 백만 번 재생된다.","id":"79933abc-137a-4e1a-816e-a54feff33cb9","x":"75%","y":"0%"},
+{"no":5,"title":"0위","len":"1분 46초","song":"아래층","log":"금요일마다 열리는 순위전에 이름을 올렸다. 100위 아래, 0위.","id":"d0f58bdc-217c-4043-a304-ee410ce3b134","x":"100%","y":"0%"},
+{"no":6,"title":"정전","len":"2분 7초","song":"정전","log":"관객이 막 뛰려는 순간, 공연장 불이 전부 꺼진다.","id":"17b35965-5c76-42c7-bad4-af26c5e7d155","x":"0%","y":"100%"}
+]</script>
+<script type="application/json" id="soon">[
+{"no":7,"title":"작자 미상","log":"LP바에서 꺼낸 낡은 판 한 장. 만든 사람 칸에 이름 대신 ‘작자 미상’이 적혀 있다.","x":"25%","y":"100%"},
+{"no":8,"title":"복사본","log":"백도준의 신곡 발표 생중계. 한겸이 아무에게도 들려준 적 없는 곡이 나온다.","x":"50%","y":"100%"},
+{"no":9,"title":"사칭 배달부","log":"한겸이 도준의 차를 막아선다. 그날 검색어 1위에 ‘사칭 배달부’가 오른다.","x":"75%","y":"100%"},
+{"no":10,"title":"왜 비었게","log":"생방송 토론. 한겸이 도준에게 묻는다. 네 번째 비트는 왜 비었습니까.","x":"100%","y":"100%"}
+]</script>
+<script>
+(function(){
+  var D=document,EP=JSON.parse(D.getElementById('data').textContent),CDN='https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/';
+  var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z" fill="currentColor"/></svg>';
+  D.getElementById('eps').innerHTML=EP.map(function(e,i){return '<li class="ep"><a class="ep__pic" href="#ep-'+e.no+'" data-ep="'+i+'" aria-label="'+e.no+'화 '+e.title+' 재생"><span class="sheet" style="--x:'+e.x+';--y:'+e.y+'"></span>'+PLAY+'</a><b class="ep__n">'+e.title+'</b><div class="ep__meta"><b>'+e.no+'화</b><span>'+e.len+'</span></div><p>'+e.log+'</p></li>';}).join('')+JSON.parse(D.getElementById('soon').textContent).map(function(e){return '<li class="ep ep--soon"><span class="ep__pic" role="img" aria-label="'+e.no+'화 '+e.title+' 공개 예정"><span class="sheet" style="--x:'+e.x+';--y:'+e.y+'"></span><em>COMING SOON</em></span><b class="ep__n">'+e.title+'</b><div class="ep__meta"><b>'+e.no+'화</b><span>공개 예정</span></div><p>'+e.log+'</p></li>';}).join('');
+
+  var pl=D.getElementById('pl'),v=pl.querySelector('video'),q=function(s){return pl.querySelector(s)},seek=q('input'),nx=q('.pl__next');
+  var cur=-1,pushed=false,last=null,went=false,timer=0,scrub=false,outs=[D.querySelector('.top'),D.querySelector('main'),D.querySelector('.foot')];
+  var app=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches));
+  var ios=!(pl.requestFullscreen||pl.webkitRequestFullscreen)&&!!v.webkitEnterFullscreen&&!app,iosOn=false;
+  function clock(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+  function hash(){var m=/^#ep-(\d+)$/.exec(location.hash);if(!m)return -1;for(var i=0;i<EP.length;i++)if(EP[i].no===+m[1])return i;return -1}
+  function fsEl(){return D.fullscreenElement||D.webkitFullscreenElement||null}
+  function full(){if(fsEl()||pl.hidden)return;if(ios){if(!iosOn)try{v.webkitEnterFullscreen()}catch(e){}return}var f=pl.requestFullscreen||pl.webkitRequestFullscreen;if(!f)return;went=true;try{var r=f.call(pl);if(r&&r.catch)r.catch(function(){went=false})}catch(e){went=false}}
+  function unfull(){went=false;if(fsEl()){var f=D.exitFullscreen||D.webkitExitFullscreen;try{var r=f.call(D);if(r&&r.catch)r.catch(function(){})}catch(e){}}}
+  v.addEventListener('webkitbeginfullscreen',function(){iosOn=true});v.addEventListener('webkitendfullscreen',function(){iosOn=false});
+  ['fullscreenchange','webkitfullscreenchange'].forEach(function(n){D.addEventListener(n,function(){if(!fsEl()&&went&&!pl.hidden){went=false;close()}})});
+  function ui(on){pl.classList.toggle('ui',on);clearTimeout(timer);if(on&&!v.paused)timer=setTimeout(function(){if(!v.paused&&!scrub)ui(false)},3000)}
+  function go(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
+  function show(i,auto){var e=EP[i],n=EP[i+1];cur=i;q('.pl__t').innerHTML='<span>'+e.no+'화</span>'+e.title;nx.classList.remove('on');
+    if(n){nx.querySelector('.sheet').style.cssText='--x:'+n.x+';--y:'+n.y;nx.querySelector('b').textContent=n.title}
+    pl.classList.remove('bad');ui(true);v.pause();v.src=CDN+e.id+'.mp4';if(auto)go()}
+  function open(i,mode,auto,fs){if(i<0||i>=EP.length)return;var first=pl.hidden;
+    if(first){last=D.activeElement;pl.hidden=false;D.documentElement.classList.add('lock');outs.forEach(function(o){o.setAttribute('inert','')})}
+    show(i,auto);if(first){if(fs)full();try{pl.focus({preventScroll:true})}catch(e){}}
+    try{if(mode==='push'){history.pushState({},'','#ep-'+EP[i].no);pushed=true}else if(mode==='replace')history.replaceState({},'','#ep-'+EP[i].no)}catch(e){}}
+  function hide(){if(pl.hidden)return;unfull();v.pause();v.removeAttribute('src');try{v.load()}catch(e){}pl.hidden=true;cur=-1;D.documentElement.classList.remove('lock');outs.forEach(function(o){o.removeAttribute('inert')});if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
+  function close(){if(pl.hidden)return;var b=pushed;pushed=false;hide();try{if(b)history.back();else history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  function paint(){var d=v.duration,ok=d&&isFinite(d);q('.c').textContent=clock(v.currentTime);q('.d').textContent=ok?clock(d):'0:00';if(!scrub)seek.value=ok?Math.round(v.currentTime/d*1000):0;seek.style.setProperty('--p',seek.value/10+'%')}
+  function toggle(){if(v.paused){full();go()}else v.pause()}
+  function skip(s){if(v.duration){v.currentTime=Math.max(0,Math.min(v.duration-.1,v.currentTime+s));paint()}}
+  v.addEventListener('timeupdate',function(){paint();var l=v.duration-v.currentTime;if(EP[cur+1]&&l>0&&l<=5){nx.querySelector('small').textContent=Math.ceil(l)+'초 뒤 다음 화';nx.classList.add('on')}else nx.classList.remove('on')});
+  v.addEventListener('durationchange',paint);
+  v.addEventListener('ended',function(){if(pl.hidden)return;if(EP[cur+1])open(cur+1,'replace',true);else close()});
+  v.addEventListener('play',function(){pl.classList.add('on');q('.pp').setAttribute('aria-label','일시정지');if(!fsEl())full();ui(pl.classList.contains('ui'))});
+  v.addEventListener('pause',function(){pl.classList.remove('on');q('.pp').setAttribute('aria-label','재생');ui(true)});
+  v.addEventListener('waiting',function(){pl.classList.add('wait')});v.addEventListener('playing',function(){pl.classList.remove('wait','bad');if(ios&&!iosOn)full()});
+  v.addEventListener('error',function(){if(v.getAttribute('src')){pl.classList.add('bad');ui(true)}});
+  q('.pl__tap').addEventListener('pointerup',function(e){if(e.pointerType==='mouse'){toggle();ui(true)}else ui(!pl.classList.contains('ui'))});
+  pl.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')ui(true)});
+  seek.addEventListener('input',function(){scrub=true;if(v.duration)v.currentTime=seek.value/1000*v.duration;paint();ui(true)});seek.addEventListener('change',function(){scrub=false;ui(true)});
+  pl.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.getAttribute('data-k');if(k==='close')close();else if(k==='play')toggle();else if(k==='next')open(cur+1,'replace',true);else if(k==='retry')show(cur,true);else skip(+k);if(k!=='close')ui(true)});
+  addEventListener('keydown',function(e){if(pl.hidden)return;if(e.key==='Escape'){e.preventDefault();close();return}ui(true);
+    if(e.key==='Tab'){var f=[].filter.call(pl.querySelectorAll('button,input'),function(x){return x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'}),a=f[0],z=f[f.length-1];if(e.shiftKey&&(D.activeElement===a||D.activeElement===pl)){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}return}
+    if(e.target===seek)return;if(e.key===' '&&!e.target.closest('button')){e.preventDefault();toggle()}else if(e.key==='ArrowRight'){e.preventDefault();skip(10)}else if(e.key==='ArrowLeft'){e.preventDefault();skip(-10)}},true);
+  D.addEventListener('click',function(e){var a=e.target.closest('[data-ep]');if(!a)return;e.preventDefault();open(+a.getAttribute('data-ep'),'push',true,true)});
+  addEventListener('popstate',function(){var i=hash();if(i>=0){if(pl.hidden||i!==cur)open(i,'none',false)}else if(!pl.hidden){pushed=false;hide()}});
+  
+  var h=hash();if(h>=0)open(h,'none',false);
+})();
+</script>
+<script>
+(function(){
+  var D=document,A=new Audio(),R=[].slice.call(D.querySelectorAll('.song__b[data-a]')),cur=null,drag=false;A.preload='none';
+  var CDN='https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/';
+  function li(b){return b.parentNode} function bar(){return cur&&li(cur).querySelector('input')}
+  function play(){var r=A.play();if(r&&r.catch)r.catch(function(){})}
+  function shut(b){li(b).classList.remove('on');b.setAttribute('aria-expanded','false');li(b).querySelector('.song__x').hidden=true}
+  function start(b){if(cur&&cur!==b)shut(cur);cur=b;b.setAttribute('aria-expanded','true');li(b).querySelector('.song__x').hidden=false;A.src=CDN+b.getAttribute('data-a')+'.mp3';paint();play()}
+  function paint(){var s=bar();if(!s)return;var d=A.duration,k=d&&isFinite(d)?A.currentTime/d:0,t=Math.floor(A.currentTime||0);if(!drag)s.value=Math.round(k*1000);s.style.setProperty('--p',s.value/10+'%');li(cur).querySelector('time').textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+  R.forEach(function(b){b.addEventListener('click',function(){if(cur!==b)start(b);else if(A.paused)play();else A.pause()});
+    var s=li(b).querySelector('input');s.addEventListener('input',function(){drag=true;s.style.setProperty('--p',s.value/10+'%')});s.addEventListener('change',function(){drag=false;if(A.duration)A.currentTime=s.value/1000*A.duration})});
+  A.addEventListener('play',function(){if(cur)li(cur).classList.add('on')});A.addEventListener('pause',function(){if(cur)li(cur).classList.remove('on')});
+  A.addEventListener('timeupdate',paint);A.addEventListener('ended',function(){var n=R[R.indexOf(cur)+1];if(n)start(n);else{A.currentTime=0;paint()}});
+  var v=D.querySelector('#pl video');if(v)v.addEventListener('play',function(){A.pause()});
+  var pl=D.getElementById('pl');if(pl&&window.MutationObserver)new MutationObserver(function(){if(!pl.hidden)A.pause()}).observe(pl,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script>
+/* cast: scrolling through the grid lights one person at a time, in reading order */
+(function(){
+  var g=document.querySelector('.cast ul'),L=[].slice.call(g.children),cur=-1,tick=false;
+  function run(){tick=false;var y=pageYOffset,h=innerHeight,r=g.getBoundingClientRect(),t=r.top+y,max=document.documentElement.scrollHeight-h,
+    a=t-h*.62,b=Math.min(t+r.height-h*.45,max-8),p=(y-a)/(b-a),i=p<0?-1:p>1&&b<max-9?-1:Math.min(L.length-1,Math.floor(p*L.length));
+    if(i===cur)return;if(L[cur])L[cur].classList.remove('on');if(L[i])L[i].classList.add('on');cur=i}
+  function ask(){if(!tick){tick=true;requestAnimationFrame(run)}}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);run();
+})();
+</script>
+</body>
+</html>
