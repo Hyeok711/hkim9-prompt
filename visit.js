@@ -1,6 +1,7 @@
 /* 방문 기록. 언제 들어와 얼마나 머물고 어떤 영상을 어디까지 봤는지 보낸다. 이름과 IP 주소는 남기지 않는다.
    허용한 사람: 브라우저에 무작위 번호를 저장해 다시 와도 같은 사람으로 센다.
-   거절했거나 아직 안 고른 사람: 익명. 번호를 저장하지 않고 페이지를 여는 동안만 쓴다. 이 사실은 허용 창에 적혀 있다.
+   아직 동의하지 않은 사람: 익명. 번호를 저장하지 않고 페이지를 여는 동안만 쓴다.
+   맨 아래 "쿠키 설정"에서 "수집 안 함"을 고른 사람: 아무것도 보내지 않는다.
    내 기기 빼기: 사이트 주소 끝에 #me 를 붙여 한 번 연다. 한 번 더 열면 풀린다. */
 (function () {
   var D = document, W = window, L = location, TO = 'https://amazing-visit.higgsfield.app/api/hit';
@@ -13,7 +14,7 @@
     var a = new Uint8Array(12), i; try { crypto.getRandomValues(a); } catch (e) { for (i = 0; i < 12; i++) a[i] = Math.random() * 256; }
     return [].map.call(a, function (b) { return (b + 256).toString(16).slice(1); }).join('');
   }
-  /* yes: '1' 허용, '0' 거절, '' 아직 안 고름 */
+  /* yes: '1' 동의, '0' 수집 안 함, '' 아직 안 고름 */
   var yes = get('amz.ok'), moved = D.referrer.indexOf(L.origin + '/hkim9-prompt/') === 0, id = '', mine = get('amz.me'), view = rnd(), ref = D.referrer.split('/')[2] || '', tag = '';
   if (!yes && /^amz\.0?$/.test(W.name)) yes = '0';
   function number() {
@@ -45,7 +46,7 @@
 
   /* 화면에 보일 때만 센다. 보는 동안 15초마다 한 번 */
   function show() {
-    if (on || mine || D.visibilityState === 'hidden') return;
+    if (on || mine || yes === '0' || D.visibilityState === 'hidden') return;
     if (!id) { if (yes === '1') number(); else id = rnd(); }
     if (t0) send('on'); else { send('in'); place(); }
     on = true; timer = setInterval(send, 15000, 'on');
@@ -90,7 +91,7 @@
   function pick(v) {
     if (!put('amz.ok', v) && v === '0') W.name = 'amz.0';
     if (v === '0') {
-      if (yes === '1') { hide(); id = rnd(); view = rnd(); t0 = stay = 0; P = null; moved = true; } /* 허용했다가 거절: 저장한 번호를 지우고 이제부터 익명 */
+      hide(); id = ''; view = rnd(); t0 = stay = 0; P = null; moved = true; /* 저장한 번호를 지우고 더 보내지 않는다 */
       put('amz.v', ''); if (W.name !== 'amz.0') W.name = W.name.replace(/^amz\..*/, '');
     } else if (yes !== '1') { if (/^amz\./.test(W.name)) W.name = ''; if (id && !get('amz.v') && !put('amz.v', id)) W.name = 'amz.' + id; } /* 지금 보던 방문을 그대로 잇는다 */
     yes = v; shut(); if (on) send('on'); else show();
@@ -99,10 +100,10 @@
     if (box) return;
     var css = D.createElement('style');
     css.textContent = '.vask{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;max-width:420px;margin:0 auto;padding:18px;border-radius:12px;background:#16181d;color:#fff;border:1px solid rgba(255,255,255,.18);font:400 14px/1.55 Pretendard Variable,Pretendard,-apple-system,Apple SD Gothic Neo,Noto Sans KR,sans-serif;letter-spacing:-.01em;word-break:keep-all;text-align:left}.vask b{display:block;font-size:16px;font-weight:700}.vask p{margin:6px 0 0;color:#cfd2d8}.vask a{color:#fff;text-decoration:underline;text-underline-offset:3px}.vask div{display:flex;gap:8px;margin-top:14px}.vask button{flex:1;min-height:46px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer}.vask button+button{background:#fff;color:#000;border-color:#fff}.vask button:focus-visible,.vask a:focus-visible{outline:2px solid #ffd27a;outline-offset:2px}@media(min-width:900px){.vask{left:auto;right:24px;bottom:24px;width:400px}}@media print{.vask{display:none}}';
-    box = D.createElement('section'); box.className = 'vask'; box.setAttribute('aria-label', '쿠키 허용');
-    box.innerHTML = '<b>이 사이트는 쿠키를 사용합니다</b><p>더 나은 서비스 제공과 방문 통계 분석을 위해 쿠키를 사용합니다. 거부하셔도 방문 통계는 익명으로 집계됩니다. <a href="https://amazing-visit.higgsfield.app/" target="_blank" rel="noopener">자세히 보기</a></p><div><button type="button">거부</button><button type="button">허용</button></div>';
+    box = D.createElement('section'); box.className = 'vask'; box.setAttribute('aria-label', '쿠키 및 이용 정보 수집 동의');
+    box.innerHTML = '<b>쿠키 및 이용 정보 수집 동의</b><p>이 사이트는 서비스 개선, 방문 통계 분석 및 마케팅을 위해 쿠키를 사용하고 이용 정보를 수집합니다. <a href="https://amazing-visit.higgsfield.app/" target="_blank" rel="noopener">자세히 보기</a></p><div><button type="button">' + (again ? '수집 안 함' : '닫기') + '</button><button type="button">동의</button></div>';
     box.appendChild(css); var B = box.querySelectorAll('button');
-    B[0].onclick = function () { pick('0'); }; B[1].onclick = function () { pick('1'); };
+    B[0].onclick = again ? function () { pick('0'); } : shut; B[1].onclick = function () { pick('1'); };
     D.body.appendChild(box); if (again) B[0].focus();
   }
   /* 맨 아래 "방문 기록 설정"에서 언제든 다시 고른다 */
