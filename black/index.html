@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>if(/^#(ep-\d+|now-showing|guide)$/.test(location.hash))location.replace('amazing/'+location.hash)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Serif+KR:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/short.css?v=5">
+<link rel="stylesheet" href="../assets/short.css?v=6">
 <style>
 /* 흰 종이. 앞은 전부 BLANK(길게 늘인 검은 글자, 흑백), 다 끝난 뒤에 어메이징 숏(명조와 장면, assets/short.css).
    장식은 두지 않는다. 가만히 있으면 멈춰 있고, 넘기거나 손대면 움직인다. */
@@ -52,7 +52,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .b1.w{background:#fff;color:#0a0a0a}.b2.w{background:none;color:#fff;box-shadow:inset 0 0 0 1px #fff}
 
 /* 첫 화면: BLANK 글자가 창문이고, 넘기면 그 안으로 들어간다 */
-.zoom{position:relative;height:270svh}
+.zoom{position:relative;height:235svh}
 .zoom__s{position:sticky;top:0;height:100vh;height:100svh;min-height:540px;overflow:hidden;background:#0a0a0a}
 .zoom__v{position:absolute;inset:0;background:#0a0a0a url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/df29a20c-3245-4599-ae3b-356c8266c501.jpg) 78% 50%/cover}
 .zoom__s canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -92,6 +92,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .cv::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .25s}
 .eq{position:absolute;z-index:1;left:50%;top:50%;display:none;align-items:flex-end;gap:4px;height:26px;transform:translate(-50%,-50%)}.eq i{width:3px;height:100%;background:#fff;transform-origin:50% 100%;animation:eq .84s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:-.5s}.eq i:nth-child(3){animation-delay:-.25s}.eq i:nth-child(4){transform:scaleY(.12);animation:none}
 @keyframes eq{0%{transform:scaleY(.25)}50%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+.so .cv{filter:grayscale(1) contrast(1.06);transition:filter .6s}.so.on .cv{filter:none}
 .so.on .cv::after{opacity:.55}.so.on .eq{display:flex}.so.off .eq i{animation-play-state:paused}
 .pb{position:absolute;z-index:1;left:50%;top:50%;width:44px;height:44px;margin:-22px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#000;font-size:17px;opacity:0;transition:opacity .25s}
 .ca{flex:0 0 calc((100vw - 58px)/3.3)}
@@ -101,7 +102,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 /* 다음 작품: BLANK가 완전히 끝나고, 빈 화면 하나를 넘긴 뒤 시작한다 */
 .am{margin-top:clamp(110px,13vw,230px);scroll-margin-top:var(--nav)}
 .am__h{display:grid;place-content:center;justify-items:center;min-height:78svh;padding:60px var(--g);border-top:1px solid var(--ink);text-align:center}
-.am__h .lg{font-size:min(15.4vw,168px)}
+.am__h .lg{font-size:min(13vw,118px)}
 .am__h p{margin-top:clamp(26px,3vw,48px);font-size:clamp(21px,2.1vw,36px);line-height:1.6}
 .am__h .kt{margin-top:18px}
 .am .kp{margin:0 0 clamp(56px,6vw,96px);border-top:1px solid var(--ln)}
@@ -145,7 +146,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 
 @media (hover:hover) and (pointer:fine){
   .so:hover .pb,.so>button:focus-visible .pb{opacity:1}.so.on .pb{opacity:0}.nav__m a:hover{color:var(--gold)}
-  .ca:hover i,#eps .pc:hover .po>i{filter:none}.b1:hover{background:var(--ink2)}.b2:hover{background:var(--ink);color:var(--bg)}.b1.w:hover{background:#dcdcdc}.b2.w:hover{background:var(--bg);color:var(--ink)}.row__h a:hover{color:var(--ink)}.sh__l button:hover b{color:var(--gold)}
+  .so:hover .cv,.ca:hover i,#eps .pc:hover .po>i{filter:none}.b1:hover{background:var(--ink2)}.b2:hover{background:var(--ink);color:var(--bg)}.b1.w:hover{background:#dcdcdc}.b2.w:hover{background:var(--bg);color:var(--ink)}.row__h a:hover{color:var(--ink)}.sh__l button:hover b{color:var(--gold)}
 }
 @media (min-width:860px){
   :root{--nav:84px}
@@ -157,8 +158,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .row__h{margin-bottom:28px}.rl{gap:18px}
   .pc{flex:1 1 0;min-width:170px}.pc b{font-size:19px}.pc small{font-size:15px}
   .kb1{grid-template-columns:40px auto auto auto 1fr;gap:24px;padding-block:14px}.kb1 .po{width:40px}.kb1 p{font-size:18px;padding-right:30px}
-  .rl:has(.so){padding-right:22vw}.so{flex:1 1 0;min-width:96px}.so b{font-size:15px}
-  #cast .rl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:44px 18px;overflow:visible}.ca b{font-size:17px;margin-top:12px}.ca p{font-size:14px}
+  .so{flex:1 1 0;min-width:96px}.so b{font-size:15px}
+  #cast .rl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 20px;padding-right:22vw;overflow:visible}.ca b{font-size:17px;margin-top:12px}.ca p{font-size:14px}
   .am__h{min-height:calc(100svh - var(--nav))}
   .sh{align-items:center;justify-items:center}
   .sh__p{display:grid;grid-template-columns:minmax(300px,400px) 1fr;width:min(1080px,92vw);height:min(720px,88vh);overflow:hidden}
@@ -208,11 +209,11 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 /* ---------- 블랙: 극장. 화면이 먼저 있고 글자가 그 위에 선다. 장면은 테두리 없이 어둠에 녹고, 넘기면 불이 켜진다 ---------- */
 :root{--bg:#000;--ink:#f4f1ea;--ink2:#cfcac0;--dim:#97948d;--gold:#cda869;--ln:#f4f1ea26;color-scheme:dark}
 html,body{background:#000;color-scheme:dark}
-.nav{background:linear-gradient(#000 30%,#0000);height:calc(var(--nav) + 26px + env(safe-area-inset-top));padding-bottom:26px;pointer-events:none}.nav a{pointer-events:auto}
+.nav{background:#000}
 .lg i{background:#cda869;color:#0a0a0a}
 .zoom__v{filter:brightness(1.12)}
-.zoom__s::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(0deg,#000,#0000);pointer-events:none}.zoom__i,.zoom__c{z-index:2}
-#eps .po>i{filter:none}
+.zoom__s canvas{z-index:1}.zoom__d{z-index:1}.zoom__s::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(0deg,#000,#0000);pointer-events:none}.zoom__i,.zoom__c{z-index:2}
+#eps .po>i,.so .cv{filter:none}
 .ca i{filter:grayscale(1) contrast(1.05) brightness(.78)}
 .fp i{filter:grayscale(1) contrast(1.08) brightness(.9)}
 .mini{background:#1b1a18}
@@ -221,9 +222,11 @@ html,body{background:#000;color-scheme:dark}
 .sc{height:150vw;background:#000;-webkit-mask:linear-gradient(#0000,#000 9%,#000 58%,#0000 99%);mask:linear-gradient(#0000,#000 9%,#000 58%,#0000 99%)}
 .sc h3{transform:translate3d(0,calc(var(--p,0)*-5cqh),0);top:52px}
 .eps2 .inf{position:relative;z-index:3;margin-top:-30vw;padding-top:0}
-.am__h{border-top:0}
+.am__h{border-top:0;place-content:end start;justify-items:start;text-align:left;padding-bottom:9vh}
 .sn__p{background:#161514}
 @media (min-width:860px){
+  #eps .rl{padding-right:var(--g)}#eps .pc{flex:0 0 23vw}#eps .pc b{font-size:23px}
+  .eps2 .who{margin-top:calc(min(60vw,100svh)*.17)}
   .sc{height:min(60vw,100svh)}
   .eps2 .inf{margin-top:calc(min(60vw,100svh)*-.2)}
   .sc h3{top:auto;bottom:calc(var(--tb1,30) * 1cqh)}
