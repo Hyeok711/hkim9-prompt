@@ -78,11 +78,11 @@
   function me() {
     if (L.hash !== '#me') return; var to = mine ? '' : '1', ok = put('amz.me', to), b = D.createElement('p');
     try { history.replaceState(history.state, '', L.pathname + L.search); } catch (e) {}
-    if (ok) { if (to) { hide(); shut(); } mine = to; if (!id && yes === '1') number(); if (id) { post({ e: 'me', on: to ? 1 : 0 }); } }
+    if (ok) { if (to) hide(); mine = to; if (!id && yes === '1') number(); if (id) { post({ e: 'me', on: to ? 1 : 0 }); } }
     b.setAttribute('role', 'status');
     b.textContent = !ok ? '저장이 막힌 브라우저라 표시하지 못했어요.' : to ? '내 기기로 표시했어요. 방문 숫자에서 빠져요.' : '내 기기 표시를 풀었어요. 다시 숫자에 들어가요.';
-    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:99;max-width:440px;margin:0 auto;padding:14px 18px;border-radius:6px;background:#fff;color:#000;font-weight:600;font-size:16px;line-height:1.5;text-align:center';
-    D.body.appendChild(b); setTimeout(function () { b.remove(); }, 7000); show(); if (!mine && !yes) ask();
+    b.style.cssText = 'position:fixed;left:16px;right:16px;top:calc(72px + env(safe-area-inset-top));z-index:99;max-width:440px;margin:0 auto;padding:14px 18px;border-radius:6px;background:#fff;color:#000;font-weight:600;font-size:16px;line-height:1.5;text-align:center';
+    D.body.appendChild(b); setTimeout(function () { b.remove(); }, 7000); show();
   }
 
   /* 허용 창. 화면을 막지 않고 아래에 뜬다. 허용과 거절은 같은 크기. 영상 화면(z-index 60)보다 아래에 있다 */
@@ -109,5 +109,5 @@
   /* 맨 아래 "방문 기록 설정"에서 언제든 다시 고른다 */
   D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-visit]'); if (a) { e.preventDefault(); ask(true); } });
 
-  W.addEventListener('hashchange', me); me(); show(); if (!yes && !mine) ask();
+  W.addEventListener('hashchange', me); me(); show(); if (!yes) ask(); /* 내 기기로 표시한 곳에도 창은 보인다. 기록만 안 한다 */
 })();
