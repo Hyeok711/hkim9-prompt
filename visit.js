@@ -25,6 +25,7 @@
   if (!yes && /^amz\.[0-9a-f]{24}$/.test(W.name)) yes = '1';
   /* 익명은 사이트 안에서 옮겨 다니거나 새로고침한 것을 새 방문으로 세지 않게 표시만 한다 */
   try { if (/^(reload|back_forward)$/.test(performance.getEntriesByType('navigation')[0].type)) moved = true; } catch (e) {}
+  try { if (sessionStorage.getItem('amz.back')) { sessionStorage.removeItem('amz.back'); moved = false; } } catch (e) {}
   try { tag = decodeURIComponent((/[?&]from=([^&]*)/.exec(L.search) || ['', ''])[1].replace(/\+/g, ' ')); } catch (e) {}
 
   var on = false, seen = [], stay = 0, t0 = 0, timer = 0, C, P;
@@ -53,7 +54,16 @@
     on = true; timer = setInterval(send, 15000, 'on');
   }
   function hide() { if (on) { clearInterval(timer); send('out'); on = false; } }
-  D.addEventListener('visibilitychange', function () { if (D.visibilityState === 'hidden') hide(); else show(); });
+  /* 1분 넘게 닫아 두었다가 다시 켜면 새로 불러온다. 영상이나 노래가 나오는 중이면 그대로 둔다.
+     30분이 지났으면 새 방문이므로, 새로고침이어도 새 방문으로 세도록 표시해 둔다 */
+  var away = 0;
+  function playing() { return [W.amzSong].concat([].slice.call(D.querySelectorAll('video,audio'))).some(function (m) { return m && !m.paused && !m.muted; }); }
+  D.addEventListener('visibilitychange', function () {
+    if (D.visibilityState === 'hidden') { away = Date.now(); hide(); return; }
+    var gone = away ? Date.now() - away : 0; away = 0;
+    if (gone > 6e4 && !playing()) { if (gone > 18e5) try { sessionStorage.setItem('amz.back', '1'); } catch (e) {} L.reload(); return; }
+    show();
+  });
   W.addEventListener('pagehide', hide); W.addEventListener('pageshow', show);
 
   /* 영상과 노래: 2초 넘게 이어서 재생한 곳까지만 본(들은) 것으로 친다. 노래는 이름 앞에 ♪ 를 붙여 보낸다 */

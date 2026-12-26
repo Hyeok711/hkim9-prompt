@@ -1,5 +1,5 @@
 /* 입장 비밀번호. 두 번째 방문까지는 그냥 열리고 세 번째부터 묻는다. 한 번 맞히면 그 브라우저는 다시 묻지 않는다.
-   주소 끝에 #me 를 붙여 열면 방문 횟수와 상관없이 바로 물어, 내 기기를 미리 등록할 수 있다.
+   주소 끝에 #login 을 붙여 열면 방문 횟수와 상관없이 바로 물어, 내 기기를 미리 등록할 수 있다.
    새 방문: 탭을 새로 열었거나 30분 넘게 지나 다시 온 것. 새로고침과 페이지 이동은 세지 않는다.
    화면 앞만 가리는 문이다(저장소가 공개라 작정하면 지나갈 수 있다). 비밀번호는 지문(SHA-256)으로만 적는다.
    <head> 에서 바로 실행해야 화면이 비치지 않는다. */
@@ -11,7 +11,7 @@
     if (!sessionStorage.getItem('amz.in') || now - (+localStorage.getItem('amz.at') || 0) > 18e5) localStorage.setItem('amz.n', ++n);
     localStorage.setItem('amz.at', now); sessionStorage.setItem('amz.in', '1');
   } catch (e) { return; } /* 저장이 막힌 브라우저는 셀 수 없으니 그냥 연다 */
-  if ((n < 3 && location.hash !== '#me') || !(window.crypto && crypto.subtle)) return;
+  if ((n < 3 && location.hash !== '#login') || !(window.crypto && crypto.subtle)) return;
 
   var css = D.createElement('style');
   css.textContent = 'html.gate,html.gate body{overflow:hidden;background:#000!important}html.gate body>:not(#gate){display:none!important}' +
