@@ -6,7 +6,7 @@
 <title>스튜디오 소개, 어메이징 스튜디오</title>
 <meta name="claude:search" content="Amazing Studio(A DGH Label) 소개 페이지. 만드는 방향과 연락처(53desk@gmail.com).">
 <meta name="description" content="Amazing Studio. AI로 찍는 세로 숏드라마 스튜디오. 재미있는 이야기, 같이 만들어 봐요.">
-<meta name="theme-color" content="#060607">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amazing Studio">
 <meta property="og:title" content="어메이징 스튜디오 소개">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 스튜디오 소개. 작품은 홈페이지에 있고 여기는 우리 이야기와 연락처만 있다. 이웃한 구간끼리는 색이 겹치지 않는다. */
-:root{--black:#060607;--ink:#0a0a0a;--cream:#f4efe2;--paper:#fff;--night:#0a0f38;--lamp:#ffb330;--g:clamp(18px,3.6vw,60px);--bar:54px;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--black:#ffffff;--ink:#0a0a0a;--cream:#f4efe2;--paper:#fff;--night:#0a0f38;--lamp:#ffffff;--g:clamp(18px,3.6vw,60px);--bar:54px;--ease:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--black);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;overflow-x:clip}
@@ -39,63 +39,74 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar i{flex:none;padding:3px 9px 4px;background:var(--fg);color:var(--bg);font-style:normal;font-weight:800;font-size:14px;line-height:1.35;letter-spacing:-.02em}
 .bar h3{font-weight:800;font-size:18px;letter-spacing:-.03em;white-space:nowrap}
 .bar a{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;white-space:nowrap}
-.h{font-weight:900;font-size:clamp(42px,11.8vw,116px);line-height:1.1;letter-spacing:-.06em}
+.h{font-weight:700;font-size:clamp(42px,11.8vw,116px);line-height:1.1;letter-spacing:-.06em}
 .t{max-width:24em;margin-top:18px;font-size:clamp(17px,1.5vw,21px)}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--fg);color:var(--bg);border:2px solid var(--fg);font-weight:800;font-size:17px}
 .btn--o{background:none;color:var(--fg)}
-.part{font-weight:900;letter-spacing:-.08em;line-height:.9;margin-left:-.05em}
+.part{font-weight:700;letter-spacing:-.08em;line-height:.9;margin-left:-.05em}
 
 /* 첫 화면: 세로 화면 하나가 이름 사이에 떠 있다가 넘기면 화면 전체가 된다 */
 .run{position:relative;height:245vh;height:245svh;background:var(--black)}
-.open{--fg:var(--cream);--bg:var(--ink);position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--cream)}
+.open{background:#fff;--fg:var(--cream);--bg:var(--ink);position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--cream)}
 .menu{position:absolute;z-index:5;top:calc(6px + env(safe-area-inset-top));right:calc(var(--g) - 9px);display:flex}
-.menu a{display:inline-flex;align-items:center;min-height:50px;padding:0 9px;font-weight:700;font-size:16px;text-shadow:0 1px 10px #000a}
-.home{position:absolute;z-index:5;top:calc(6px + env(safe-area-inset-top));left:calc(var(--g) - 6px);display:inline-flex;align-items:center;gap:4px;min-height:50px;font-weight:700;font-size:16px;text-shadow:0 1px 10px #000a}.home svg{width:20px;height:20px}
+.menu,.home{color:#fff;mix-blend-mode:difference}.menu a{display:inline-flex;align-items:center;min-height:50px;padding:0 9px;font-weight:700;font-size:16px}
+.home{position:absolute;z-index:5;top:calc(6px + env(safe-area-inset-top));left:calc(var(--g) - 6px);display:inline-flex;align-items:center;gap:4px;min-height:50px;font-weight:700;font-size:16px}.home svg{width:20px;height:20px}
 .film0{position:absolute;inset:0;clip-path:inset(24% 22% 30% round 16px)}
 .film0__in{position:absolute;left:50%;top:50%;width:max(100vw,56.25svh);aspect-ratio:9/16;transform:translate(-50%,-50%);background:#100b06}
 .film0::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(to top,#050403 6%,rgba(5,4,3,0));opacity:var(--k,0)}
 .name{position:absolute;inset:0;z-index:3;font-weight:800;font-size:24.6vw;line-height:.9;letter-spacing:-.065em;mix-blend-mode:difference}
 .name span{position:absolute;left:var(--g);top:13svh;margin-left:-.05em}.name span+span{left:auto;right:var(--g);top:auto;bottom:21svh;margin:0 .03em 0 0}
-.lab{position:absolute;z-index:3;right:var(--g);bottom:calc(21svh - 22px);display:flex;justify-content:space-between;width:63vw;font-weight:600;font-size:15px;line-height:1;color:#f08a3c}.lab i{font-style:normal}
-.tiny{position:absolute;z-index:3;left:var(--g);bottom:calc(22px + env(safe-area-inset-bottom));font-size:14px;color:#c9c3b4}
+.lab{position:absolute;z-index:3;right:var(--g);bottom:calc(21svh - 22px);display:flex;justify-content:space-between;width:63vw;font-weight:600;font-size:15px;line-height:1;color:#93713b}.lab i{font-style:normal}
+.tiny{position:absolute;z-index:3;left:var(--g);bottom:calc(22px + env(safe-area-inset-bottom));font-size:14px;color:#63666b}
 .say{position:absolute;z-index:4;left:var(--g);right:var(--g);bottom:calc(34px + env(safe-area-inset-bottom));opacity:0;visibility:hidden}.say.on{visibility:visible}
 
 /* 우리 이야기: 그림 없이 글자만. 전구 셋은 켜져 있고 네 번째는 비어 있다 */
-.us{--bg:var(--black);--fg:var(--cream)}
-.us__top{position:relative;overflow:hidden;padding:46svh var(--g) clamp(44px,5vw,80px)}
-.lamp{position:absolute;left:50%;top:0;width:max(100%,58svh);aspect-ratio:9/16;transform:translate(-50%,-32%)}
+.us{--bg:#fff;--fg:var(--ink)}
+.us__top{position:relative;overflow:hidden;padding:clamp(90px,16vw,200px) var(--g) clamp(44px,5vw,80px)}
+.lamp{display:none;position:absolute;left:50%;top:0;width:max(100%,58svh);aspect-ratio:9/16;transform:translate(-50%,-32%)}
 .lamp i{position:absolute;inset:0;background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c22bbd4f-cb13-4311-bc0a-0bfc0bd82b60.jpg) 0% 0%/200% 200%}
 .us .part{position:relative;font-size:clamp(100px,30.5vw,330px)}
 .us__in{padding:clamp(8px,2vw,30px) var(--g) clamp(72px,9vw,150px)}
-.us .t{max-width:25em;color:#d8d2c4}
+.us .t{max-width:25em;color:#43464b}
 .rule{margin-top:clamp(48px,6vw,96px)}
 .rule li{display:grid;gap:10px;padding:22px 0 36px;border-top:3px solid var(--fg)}
-.rule h4{margin:0;font-weight:900;font-size:clamp(31px,8.4vw,66px);line-height:1.14;letter-spacing:-.055em}
-.rule p{max-width:27em;font-size:clamp(17px,1.45vw,20px);line-height:1.7;color:#d8d2c4}
+.rule h4{margin:0;font-weight:700;font-size:clamp(31px,8.4vw,66px);line-height:1.14;letter-spacing:-.055em}
+.rule p{max-width:27em;font-size:clamp(17px,1.45vw,20px);line-height:1.7;color:#43464b}
 
 /* 연락: 네 번째 불이 켜진다 */
 .call{--bg:var(--lamp);--fg:var(--ink);transition:background .16s linear .25s,color .16s linear .25s}.call .bar,.call .btn,.call .bar i{transition:inherit}
-.call.off{--bg:#0d0b08;--fg:#6b6455}
+.call.off{--bg:#fff;--fg:#b4b7bb}
 .call__in{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - var(--bar));padding:clamp(44px,6vw,96px) var(--g) calc(26px + env(safe-area-inset-bottom))}
 .call .h{font-size:clamp(50px,15.4vw,200px);line-height:1}
-.mail{display:block;margin-top:clamp(38px,5vw,80px);font-weight:900;font-size:min(9.7vw,158px);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
+.mail{display:block;margin-top:clamp(38px,5vw,80px);font-weight:700;font-size:min(9.7vw,158px);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
 .foot{margin-top:clamp(56px,7vw,100px);padding-top:16px;border-top:2px solid currentColor;font-size:14px}
 
 @media (hover:hover){.mail:hover{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:.12em}}
 @media (min-width:860px){
-  :root{--bar:62px}.bar{gap:16px}.bar h3{font-size:21px}.bar i{font-size:16px;padding:4px 12px 5px}.menu a{padding:0 14px;font-size:17px}
+  :root{--bar:62px}.bar{gap:16px}.bar h3{font-size:21px}.bar i{font-size:16px;padding:4px 12px 5px}.menu,.home{color:#fff;mix-blend-mode:difference}.menu a{padding:0 14px;font-size:17px}
   .film0{clip-path:inset(16% 39% 16% round 16px)}
   .name{font-size:min(17.4vw,38svh)}.name span{top:17svh}.name span+span{bottom:18svh}
   .lab{width:min(46vw,100svh);bottom:calc(18svh - 30px);font-size:21px}.tiny{font-size:16px;bottom:34px}
   .say{bottom:clamp(40px,6vh,72px)}.say .h{font-size:clamp(60px,7vw,128px)}
-  .us__top{padding-top:40svh}.lamp{left:auto;right:0;width:min(66vw,1150px);transform:translateY(-36%);-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+  .lamp{left:auto;right:0;width:min(66vw,1150px);transform:translateY(-36%);-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
   .us .part{font-size:min(20.5vw,340px);white-space:nowrap}.us .part br{display:none}
   .rule li{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding:30px 0 56px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="../holiday.js?v=7"></script>
+<style id="night" media="not all">
+:root{--black:#060607;--lamp:#cda869}
+.open{background:#060607}.lab{color:#cda869}.menu,.home{mix-blend-mode:normal}.tiny{color:#c9c3b4}
+.us{--bg:var(--black);--fg:var(--cream)}.us .t,.rule p{color:#d8d2c4}
+.lamp{display:block}.us__top{padding-top:46svh}
+.call.off{--bg:#0d0b08;--fg:#6b6455}
+@media (min-width:860px){.us__top{padding-top:40svh}.lamp{left:auto;right:0;width:min(66%,1150px);transform:translateY(-36%);-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}}
+</style>
+<script>(function(){var R=document.documentElement,N=document.getElementById('night'),q=(location.search.match(/[?&](day|night|auto)\b/)||[])[1],T;
+try{sessionStorage.removeItem('amz.t')}catch(e){}
+function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
+set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
 <script defer src="../visit.js?v=4"></script>
 <script src="../motion.js?v=3"></script>
 </head>
