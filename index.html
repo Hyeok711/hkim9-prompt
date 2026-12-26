@@ -516,5 +516,6 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
 <script>/* 커밍순: 누른 그림과 큰 자리의 그림을 서로 바꾼다 */
 [].forEach.call(document.querySelectorAll('.cs'),function(c){var l=c.querySelector('.cs__l');c.addEventListener('click',function(e){var b=e.target.closest('li button');if(!b)return;var h=l.innerHTML;l.innerHTML=b.innerHTML;b.innerHTML=h;l.classList.remove('sw1');void l.offsetWidth;l.classList.add('sw1');var r=l.getBoundingClientRect();if(r.top<60||r.top>innerHeight*.5)l.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})})});</script>
 <script src="title.js?v=2"></script>
+<script src="now.js?v=1"></script>
 </body>
 </html>
