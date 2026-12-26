@@ -21,8 +21,8 @@
 .tk__a::after{content:"";position:absolute;z-index:4;left:26px;right:26px;bottom:-2px;border-bottom:4px dotted #fff}
 .tk__n{position:relative;z-index:3;display:inline-block;padding:3px 13px 4px;border-radius:99px;background:#0a0a0a;color:#fff;font-weight:800;font-size:16px;letter-spacing:-.03em}
 .tk h3{position:relative;z-index:1;margin-top:10px;font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-weight:400;font-size:var(--fs,21vw);line-height:.98;letter-spacing:-.02em}
-.tk__f{position:absolute;z-index:2;right:var(--fr,0);bottom:0;width:var(--fw,70%);transform:translate3d(calc(var(--mx,0)*9px),4px,0) scale(calc(1 - var(--k,0)*.12));transform-origin:50% 100%}
-.tk__f img{display:block;width:100%;height:auto;clip-path:inset(0 0 4px 0)}
+.tk__f{position:absolute;z-index:2;right:var(--fr,0);bottom:0;width:var(--fw,70%);transform:translate3d(calc(var(--mx,0)*9px),9px,0) scale(calc(1 - var(--k,0)*.12));transform-origin:50% 100%}
+.tk__f img{display:block;width:100%;height:auto;clip-path:inset(0 0 9px 0)}
 .tk__b{position:relative;padding:26px 22px 28px}
 .tk__d{font-weight:600;font-size:17px;line-height:1.55;text-wrap:pretty}
 .tk__m{margin-top:4px;font-size:15px;opacity:.72}
