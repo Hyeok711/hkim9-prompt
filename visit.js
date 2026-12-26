@@ -56,25 +56,29 @@
   D.addEventListener('visibilitychange', function () { if (D.visibilityState === 'hidden') hide(); else show(); });
   W.addEventListener('pagehide', hide); W.addEventListener('pageshow', show);
 
-  /* 영상: 플레이어 이름표에서 "BLANK 1화"나 "야간 자율학습"을 읽고, 2초 넘게 이어서 본 곳까지만 본 것으로 친다 */
-  var V = D.querySelector('#pl video,.player__video'), last = 0, run = 0;
+  /* 영상과 노래: 2초 넘게 이어서 재생한 곳까지만 본(들은) 것으로 친다. 노래는 이름 앞에 ♪ 를 붙여 보낸다 */
   function title() {
     var t = D.getElementById('plt') || D.getElementById('player-title'), s = t && t.querySelector('span'); s = s ? s.textContent : '';
     return /화$/.test(s) ? 'BLANK ' + s.replace('BLANK ', '') : t ? t.textContent.slice(s.length) : '';
   }
-  function tell(now) { if (on && P && (now || P.q > P.s)) send('on'); }
-  if (V) {
-    V.addEventListener('playing', function () {
-      var n = title(); last = V.currentTime; run = 0; if (!n || P && P.n === n) return;
-      tell(); P = { n: n, q: 0, l: V.duration || 0, s: 0 }; tell(1);
+  /* 화면을 꺼 두고 노래를 듣는 중에도, 멈추거나 다음 곡으로 넘어가면 알린다 */
+  function tell(now) { if (P && (on || t0 && !mine && yes !== '0') && (now || P.q > P.s)) send('on'); }
+  function watch(M, name) {
+    if (!M) return; var last = 0, run = 0;
+    M.addEventListener('playing', function () {
+      var n = name(); last = M.currentTime; run = 0; if (!n) return;
+      if (P && P.n === n) { P.m = M; return; }
+      tell(); P = { n: n, m: M, q: 0, l: M.duration || 0, s: 0 }; tell(1);
     });
-    V.addEventListener('timeupdate', function () {
-      var t = V.currentTime, g = t - last; last = t; if (!P) return;
-      if (g > 0 && g < 2) { run += g; if (run > 2 && t > P.q) { P.q = t; P.l = V.duration || P.l; } } else if (g) run = 0;
+    M.addEventListener('timeupdate', function () {
+      var t = M.currentTime, g = t - last; last = t; if (!P || P.m !== M || name() !== P.n) return;
+      if (g > 0 && g < 2) { run += g; if (run > 2 && t > P.q) { P.q = t; P.l = M.duration || P.l; } } else if (g) run = 0;
     });
-    V.addEventListener('pause', function () { tell(); });
-    V.addEventListener('ended', function () { if (P) { P.q = P.l; tell(); } });
+    M.addEventListener('pause', function () { tell(); });
+    M.addEventListener('ended', function () { if (P && P.m === M) { P.q = P.l; tell(); } });
   }
+  watch(D.querySelector('#pl video,.player__video'), title);
+  var song = W.amzSong; watch(song, function () { return song.dataset.title ? '♪ ' + song.dataset.title : ''; });
 
   /* 홈의 상세 창: 어떤 작품을 열어 봤는지("BLANK 4화", "야간 자율학습"). 주소로 바로 들어온 것도 센다 */
   var sh = D.getElementById('sh');

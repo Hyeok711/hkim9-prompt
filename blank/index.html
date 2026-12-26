@@ -149,7 +149,7 @@ html.lock,html.lock body{overflow:hidden}
 try{sessionStorage.removeItem('amz.t')}catch(e){}
 function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
-<script defer src="../visit.js?v=6"></script>
+<script defer src="../visit.js?v=7"></script>
 <script src="../motion.js?v=3"></script>
 </head>
 <body>
@@ -279,12 +279,12 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
 </script>
 <script>
 (function(){
-  var D=document,A=new Audio(),R=[].slice.call(D.querySelectorAll('.song__b[data-a]')),cur=null,drag=false;A.preload='none';
+  var D=document,A=new Audio(),R=[].slice.call(D.querySelectorAll('.song__b[data-a]')),cur=null,drag=false;A.preload='none';window.amzSong=A;
   var CDN='https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/';
   function li(b){return b.parentNode} function bar(){return cur&&li(cur).querySelector('input')}
   function play(){var r=A.play();if(r&&r.catch)r.catch(function(){})}
   function shut(b){li(b).classList.remove('on');b.setAttribute('aria-expanded','false');li(b).querySelector('.song__x').hidden=true}
-  function start(b){if(cur&&cur!==b)shut(cur);cur=b;b.setAttribute('aria-expanded','true');li(b).querySelector('.song__x').hidden=false;A.src=CDN+b.getAttribute('data-a')+'.mp3';paint();play()}
+  function start(b){if(cur&&cur!==b)shut(cur);cur=b;b.setAttribute('aria-expanded','true');li(b).querySelector('.song__x').hidden=false;A.dataset.title=(b.querySelector('b,strong,h3,.song__t')||b).textContent.trim();A.src=CDN+b.getAttribute('data-a')+'.mp3';paint();play()}
   function paint(){var s=bar();if(!s)return;var d=A.duration,k=d&&isFinite(d)?A.currentTime/d:0,t=Math.floor(A.currentTime||0);if(!drag)s.value=Math.round(k*1000);s.style.setProperty('--p',s.value/10+'%');li(cur).querySelector('time').textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
   R.forEach(function(b){b.addEventListener('click',function(){if(cur!==b)start(b);else if(A.paused)play();else A.pause()});
     var s=li(b).querySelector('input');s.addEventListener('input',function(){drag=true;s.style.setProperty('--p',s.value/10+'%')});s.addEventListener('change',function(){drag=false;if(A.duration)A.currentTime=s.value/1000*A.duration})});

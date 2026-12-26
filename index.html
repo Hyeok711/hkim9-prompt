@@ -236,7 +236,7 @@ html,body{background:#000;color-scheme:dark}
 try{sessionStorage.removeItem('amz.t')}catch(e){}
 function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
-<script defer src="visit.js?v=6"></script>
+<script defer src="visit.js?v=7"></script>
 <script src="motion.js?v=3"></script>
 </head>
 <body class="ott">
@@ -417,9 +417,9 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
 
 
   /* ---------- 노래 ---------- */
-  var A=new Audio(),mi=$('#mini'),SO=$$('.so'),sg=-1,ms=$('input',mi),md=false;A.preload='none';
+  var A=new Audio(),mi=$('#mini'),SO=$$('.so'),sg=-1,ms=$('input',mi),md=false;A.preload='none';window.amzSong=A;
   function song(i){if(i===null){A.pause();return}if(i===sg){if(A.paused)A.play().catch(function(){});else A.pause();return}
-    if(SO[sg])SO[sg].classList.remove('on','off');sg=i;var s=X.songs[i];SO[i].classList.add('on');$('.cv',mi).style.cssText=SO[i].querySelector('.cv').style.cssText;$('b',mi).textContent=s.t;$('small',mi).textContent=s.c;mi.hidden=false;A.src=CDN+s.a+'.mp3';A.play().catch(function(){})}
+    if(SO[sg])SO[sg].classList.remove('on','off');sg=i;var s=X.songs[i];SO[i].classList.add('on');$('.cv',mi).style.cssText=SO[i].querySelector('.cv').style.cssText;$('b',mi).textContent=s.t;$('small',mi).textContent=s.c;mi.hidden=false;A.dataset.title=s.t;A.src=CDN+s.a+'.mp3';A.play().catch(function(){})}
   function mark(){var on=!A.paused;mi.classList.toggle('on',on);$('.mb',mi).setAttribute('aria-label',on?'일시정지':'재생');if(SO[sg])SO[sg].classList.toggle('off',!on)}
   A.addEventListener('play',mark);A.addEventListener('pause',mark);A.addEventListener('timeupdate',function(){if(!md&&A.duration){ms.value=Math.round(A.currentTime/A.duration*1000);ms.style.setProperty('--p',ms.value/10+'%')}});
   A.addEventListener('ended',function(){if(sg<X.songs.length-1)song(sg+1)});
