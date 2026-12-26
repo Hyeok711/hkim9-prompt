@@ -58,16 +58,16 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 /* 첫 화면: 문 두 개 */
 .hero{display:grid;grid-template-rows:1fr 1fr;height:calc(100svh - 58px - env(safe-area-inset-bottom));min-height:660px;padding-top:calc(var(--nav) + env(safe-area-inset-top))}
 .dr{position:relative;min-width:0;min-height:0;overflow:clip}
-.dr__t{position:absolute;z-index:0;inset:6px var(--g) auto;height:70%}
-.dr__t svg{display:block;width:100%;height:100%;fill:#0a0a0a;transform-origin:50% 0;transform:scaleY(calc(1 + var(--q,0)*.5))}
+.dr__t{position:absolute;z-index:0;inset:6px var(--g) auto;height:62%}
+.dr__t svg{display:block;width:100%;height:100%;fill:#0a0a0a;transform-origin:50% 0;transform:scaleY(calc(1 + var(--q,0)*.14))}
 .dr__f{position:absolute;z-index:1;right:-3%;bottom:0;width:58%;transform:translate3d(calc(var(--mx,0)*-10px),calc(var(--q,0)*46px),0)}
 .dr__f img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.12) brightness(1.22);transition:filter .6s}
-.dr__c{position:absolute;z-index:2;left:var(--g);bottom:14px;display:grid;justify-items:start;gap:10px}
+.dr__c{position:absolute;z-index:2;left:var(--g);bottom:14px;display:grid;justify-items:start;gap:8px}
 .dr__c p,.dr__h p{font-weight:700;font-size:17px;line-height:1.35;letter-spacing:-.04em}
 .dr--s{border-top:7px dotted #0a0a0a}
 .dr__h{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:12px var(--g) 0}
 .dr__h .lg{grid-column:1/3;font-size:18.6vw}
-.dr .sts{position:absolute;left:var(--g);right:var(--g);bottom:0;height:34%;--no:9px}
+.dr .sts{position:absolute;left:var(--g);right:var(--g);bottom:0;height:38%;--no:9px}
 .dr__h .kb{min-height:48px;padding:0 20px;font-size:16px}
 
 /* 가로 줄 */
@@ -175,7 +175,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
   .dr--s{border-top:0;border-left:8px dotted #0a0a0a}
   .dr__h{padding:0 var(--g) 0 calc(var(--g)*.7);gap:14px 20px}.dr__h .lg{font-size:min(9.1vw,19svh)}
   .dr__h .kb{min-height:56px;padding:0 28px;font-size:18px}
-  .dr .sts{left:calc(var(--g)*.7);height:41%;--no:13px}
+  .dr .sts{left:calc(var(--g)*.7);height:51%;--no:13px}
   .b1,.b2{min-height:56px;padding:0 30px;font-size:18px}
   .row__h{margin-bottom:18px}.rl{gap:14px;padding-block:8px}
   .pc{flex:1 1 0;min-width:170px}.pc b,.so b{font-size:20px}.no{left:14px;bottom:14px}
@@ -242,7 +242,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 <section class="hero" aria-label="대표 작품">
   <div class="dr dr--b"><a class="dr__t" href="#blank" data-to="blank" aria-label="BLANK 보러 가기"><svg class="" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1000L0 0L129 0Q141 0 151 31Q161 62 167 118Q173 173 173 246Q173 318 170 365Q166 411 160 438Q154 465 146 478L146 484Q155 496 162 524Q169 552 173 603Q177 654 177 734Q177 814 171 874Q164 933 154 967Q143 1000 130 1000ZM54 767L109 767Q115 767 118 744Q122 721 122 674Q122 653 120 634Q119 616 115 606Q112 596 109 596L54 596ZM54 390L105 390Q109 390 112 379Q115 368 117 347Q118 327 118 297Q118 265 115 242Q111 219 105 219L54 219ZM204 1000L204 0L257 0L257 725L354 725L354 1000ZM362 1000L434 0L493 0L566 1000L508 1000L499 868L426 868L417 1000ZM442 619L483 619L473 451Q472 439 471 419Q470 400 468 375Q467 350 466 326Q465 301 464 281L462 281Q461 305 459 337Q457 369 456 400Q454 430 453 451ZM586 1000L586 0L632 0L706 417Q707 424 710 439Q712 453 715 469Q717 485 719 499L722 499Q722 478 722 444Q722 410 722 378L722 0L772 0L772 1000L726 1000L656 606Q651 581 646 551Q641 520 638 501L636 501Q636 522 636 559Q636 596 636 634L636 1000ZM806 1000L806 0L860 0L860 442L932 0L998 0L932 408L1000 1000L935 1000L893 624L860 804L860 1000Z"/></svg></a><span class="dr__f"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/ba530fd0-33b4-4cf2-8bca-b300af1f0dfc.webp" alt="" width="1019" height="1371" draggable="false"></span>
     <div class="dr__c"><p>빼앗긴 내 노래를<br>되찾는다.</p><button type="button" class="b1" data-play="b1" aria-label="BLANK 1화 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>1화 재생</button></div></div>
-  <div class="dr dr--s"><div class="dr__h"><a class="lg" href="#short" data-to="short" aria-label="어메이징 숏 보러 가기">어메이징<i>숏</i></a><p>한 편에 한 이야기,<br>작은 기적 하나씩.</p><button type="button" class="kb" data-play="s3" aria-label="어메이징 숏 1편 분실물 센터 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>1편 재생</button></div><div class="sts"><button class="st y" data-open="s3" type="button" style="--w:112%;--x:4%;--d:26" aria-label="1편 분실물 센터"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/046909d2-d31b-4d3e-93e0-866522ff4c13.webp" alt="" width="929" height="1249" draggable="false"></button><button class="st gr" data-open="s1" type="button" style="--w:138%;--x:0%;--d:92" aria-label="2편 야간 자율학습"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/ffd0524f-6d69-4212-80a6-7f6aaa90dece.webp" alt="" width="1109" height="1267" draggable="false"></button><button class="st bl" data-open="s2" type="button" style="--w:172%;--x:0%;--d:50" aria-label="3편 보조출연자 47번"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c9b7f967-8c9b-4ec9-98eb-5a5b4e0f8ca4.webp" alt="" width="1701" height="1536" draggable="false"></button></div></div>
+  <div class="dr dr--s"><div class="dr__h"><a class="lg" href="#short" data-to="short" aria-label="어메이징 숏 보러 가기">어메이징<i>숏</i></a><p>한 편에 한 이야기,<br>작은 기적 하나씩.</p><button type="button" class="kb" data-play="s3" aria-label="어메이징 숏 1편 분실물 센터 재생"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>1편 재생</button></div><div class="sts"><button class="st y" data-open="s3" type="button" style="--w:128%;--x:0%;--d:64" aria-label="1편 분실물 센터"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/046909d2-d31b-4d3e-93e0-866522ff4c13.webp" alt="" width="929" height="1249" draggable="false"></button><button class="st gr" data-open="s1" type="button" style="--w:150%;--x:1%;--d:10" aria-label="2편 야간 자율학습"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/ffd0524f-6d69-4212-80a6-7f6aaa90dece.webp" alt="" width="1109" height="1267" draggable="false"></button><button class="st bl" data-open="s2" type="button" style="--w:178%;--x:-4%;--d:38" aria-label="3편 보조출연자 47번"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/c9b7f967-8c9b-4ec9-98eb-5a5b4e0f8ca4.webp" alt="" width="1701" height="1536" draggable="false"></button></div></div>
 </section>
 <section class="row" id="keep" aria-labelledby="h0" hidden><div class="row__h"><h2 id="h0">이어서 보기</h2></div><ul class="rl"></ul></section>
 <section class="zoom run" id="blank" aria-label="BLANK"><div class="zoom__s"><div class="zoom__v"><span class="zoom__p" data-pack="https://d2ol7oe51mr4n9.cloudfront.net/user_3Ck6eb2OLsFOtygHOtokqN9oFzw/9b7fa532-38b2-4e61-88cd-d5a877d8c923.zip"></span></div><span class="zoom__d"></span><canvas aria-hidden="true"></canvas>
