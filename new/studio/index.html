@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 스튜디오 소개. 작품은 홈페이지에 있고 여기는 우리 이야기와 연락처만 있다. 이웃한 구간끼리는 색이 겹치지 않는다. */
-:root{--black:#ffffff;--ink:#0a0a0a;--cream:#f4efe2;--paper:#fff;--night:#0a0f38;--lamp:#ffcf33;--g:clamp(18px,3.6vw,60px);--bar:54px;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--black:#ffffff;--ink:#0a0a0a;--cream:#f4efe2;--paper:#fff;--night:#0a0f38;--lamp:#ffffff;--g:clamp(18px,3.6vw,60px);--bar:54px;--ease:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--black);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;overflow-x:clip}
@@ -39,12 +39,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar i{flex:none;padding:3px 9px 4px;background:var(--fg);color:var(--bg);font-style:normal;font-weight:800;font-size:14px;line-height:1.35;letter-spacing:-.02em}
 .bar h3{font-weight:800;font-size:18px;letter-spacing:-.03em;white-space:nowrap}
 .bar a{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;white-space:nowrap}
-.h{font-weight:900;font-size:clamp(42px,11.8vw,116px);line-height:1.1;letter-spacing:-.06em}
+.h{font-weight:700;font-size:clamp(42px,11.8vw,116px);line-height:1.1;letter-spacing:-.06em}
 .t{max-width:24em;margin-top:18px;font-size:clamp(17px,1.5vw,21px)}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--fg);color:var(--bg);border:2px solid var(--fg);font-weight:800;font-size:17px}
 .btn--o{background:none;color:var(--fg)}
-.part{font-weight:900;letter-spacing:-.08em;line-height:.9;margin-left:-.05em}
+.part{font-weight:700;letter-spacing:-.08em;line-height:.9;margin-left:-.05em}
 
 /* 첫 화면: 세로 화면 하나가 이름 사이에 떠 있다가 넘기면 화면 전체가 된다 */
 .run{position:relative;height:245vh;height:245svh;background:var(--black)}
@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .film0::after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(to top,#050403 6%,rgba(5,4,3,0));opacity:var(--k,0)}
 .name{position:absolute;inset:0;z-index:3;font-weight:800;font-size:24.6vw;line-height:.9;letter-spacing:-.065em;mix-blend-mode:difference}
 .name span{position:absolute;left:var(--g);top:13svh;margin-left:-.05em}.name span+span{left:auto;right:var(--g);top:auto;bottom:21svh;margin:0 .03em 0 0}
-.lab{position:absolute;z-index:3;right:var(--g);bottom:calc(21svh - 22px);display:flex;justify-content:space-between;width:63vw;font-weight:600;font-size:15px;line-height:1;color:#f08a3c}.lab i{font-style:normal}
+.lab{position:absolute;z-index:3;right:var(--g);bottom:calc(21svh - 22px);display:flex;justify-content:space-between;width:63vw;font-weight:600;font-size:15px;line-height:1;color:#93713b}.lab i{font-style:normal}
 .tiny{position:absolute;z-index:3;left:var(--g);bottom:calc(22px + env(safe-area-inset-bottom));font-size:14px;color:#63666b}
 .say{position:absolute;z-index:4;left:var(--g);right:var(--g);bottom:calc(34px + env(safe-area-inset-bottom));opacity:0;visibility:hidden}.say.on{visibility:visible}
 
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .us .t{max-width:25em;color:#43464b}
 .rule{margin-top:clamp(48px,6vw,96px)}
 .rule li{display:grid;gap:10px;padding:22px 0 36px;border-top:3px solid var(--fg)}
-.rule h4{margin:0;font-weight:900;font-size:clamp(31px,8.4vw,66px);line-height:1.14;letter-spacing:-.055em}
+.rule h4{margin:0;font-weight:700;font-size:clamp(31px,8.4vw,66px);line-height:1.14;letter-spacing:-.055em}
 .rule p{max-width:27em;font-size:clamp(17px,1.45vw,20px);line-height:1.7;color:#43464b}
 
 /* 연락: 네 번째 불이 켜진다 */
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .call.off{--bg:#fff;--fg:#b4b7bb}
 .call__in{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - var(--bar));padding:clamp(44px,6vw,96px) var(--g) calc(26px + env(safe-area-inset-bottom))}
 .call .h{font-size:clamp(50px,15.4vw,200px);line-height:1}
-.mail{display:block;margin-top:clamp(38px,5vw,80px);font-weight:900;font-size:min(9.7vw,158px);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
+.mail{display:block;margin-top:clamp(38px,5vw,80px);font-weight:700;font-size:min(9.7vw,158px);line-height:1.15;letter-spacing:-.045em;white-space:nowrap}
 .foot{margin-top:clamp(56px,7vw,100px);padding-top:16px;border-top:2px solid currentColor;font-size:14px}
 
 @media (hover:hover){.mail:hover{text-decoration:underline;text-decoration-thickness:5px;text-underline-offset:.12em}}
