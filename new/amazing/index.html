@@ -137,7 +137,7 @@ html,body{background:#000;color-scheme:dark}
 }
 </style>
 <script>(function(){var R=document.documentElement,N=document.getElementById('night'),q=(location.search.match(/[?&](day|night|auto)\b/)||[])[1],T;
-try{if(q==='auto')sessionStorage.removeItem('amz.t');else if(q)sessionStorage.setItem('amz.t',q);q=sessionStorage.getItem('amz.t')||''}catch(e){}
+try{sessionStorage.removeItem('amz.t')}catch(e){}
 function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<6))?'black':'white';if(k===T)return;T=k;R.dataset.theme=k;N.media=k==='black'?'all':'not all';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='black'?'#000000':'#ffffff';try{dispatchEvent(new Event('themechange'))}catch(e){}}
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
 </head>
