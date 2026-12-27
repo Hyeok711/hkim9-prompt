@@ -32,7 +32,7 @@
   }
   if (V) {
     V.addEventListener('playing', function () {
-      own = V; var t = D.getElementById('plt') || D.getElementById('player-title'), s = t && t.querySelector('span'), n = t ? t.textContent.slice(s ? s.textContent.length : 0).trim() : '', k = s ? s.textContent : D.getElementById('player-title') ? '어메이징 숏' : '';
+      own = V; var t = D.getElementById('plt') || D.getElementById('player-title'), s = t && t.querySelector('span'), n = t ? t.textContent.slice(s ? s.textContent.length : 0).trim() : '', k = s ? s.textContent.replace(/^(\d+편)$/, '어메이징 숏 $1') : D.getElementById('player-title') ? '어메이징 숏' : '';
       set(n || 'Amazing Studio', k ? k + ' · Directed by H' : 'Directed by H', 'Amazing Studio', ROOT + 'icon-512.png'); hands(V); M.playbackState = 'playing'; pos(V);
       on('previoustrack', null); on('nexttrack', null);
     });
