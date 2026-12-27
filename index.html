@@ -358,7 +358,7 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
   /* 흰 판: 글자가 창문. 검은 판: 흰 글자가 화면 위에 서 있다가 L과 A 사이로 지나간다 */
   function hole(p){var BK=R.dataset.theme==='black',m=ZW<860,g=m?20:Math.max(20,Math.min(84,ZW*.044)),nv=m?66:92,w=ZW-g*2,hh=ZH-nv-(m?104:124),fx=BK?.335:.23,fy=BK?.34:.5,S=BK?Math.max(ZW/(.06*w),ZH/(.3*hh))*.95:1.25*ZW/(.053*w),e=p*p*(3-2*p),s=Math.exp(e*Math.log(S)),x0=g+fx*w,y0=nv+fy*hh,x=x0+(ZW/2-x0)*e,y=y0+(ZH/2-y0)*e;
     zx.setTransform(zx.D,0,0,zx.D,0,0);zx.globalCompositeOperation='source-over';zx.clearRect(0,0,ZW,ZH);if(p>=1)return;
-    if(BK)zx.fillStyle='#f4f1ea';else{zx.fillStyle='#fff';zx.fillRect(0,0,ZW,ZH);zx.globalCompositeOperation='destination-out'}
+    if(BK)zx.fillStyle='#f4f1ea';else{zx.fillStyle='#f2f2f2';zx.fillRect(0,0,ZW,ZH);zx.globalCompositeOperation='destination-out'}
     zx.translate(x,y);zx.scale(w*s/1000,hh*s/1000);zx.translate(-fx*1000,-fy*1000);zx.fill(zp)}
   function see(el,o){el.style.opacity=o;el.style.visibility=o>.02?'visible':'hidden'}
   function move(){qz=0;var vh=innerHeight,r=zm.getBoundingClientRect();
