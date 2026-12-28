@@ -133,5 +133,15 @@
   /* 맨 아래 "방문 기록 설정"에서 언제든 다시 고른다 */
   D.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-visit]'); if (a) { e.preventDefault(); ask(true); } });
 
-  W.addEventListener('hashchange', me); me(); show(); if (!yes) ask(); /* 내 기기로 표시한 곳에도 창은 보인다. 기록만 안 한다 */
+  /* 몇 번째 방문인지 센다. 새 방문: 탭을 새로 열었거나 30분 넘게 지나 다시 온 것(gate.js 와 같은 기준) */
+  function count() {
+    var n = +get('amz.c') || Math.max((+get('amz.n') || 0) - 1, 0), now = Date.now(), here = '';
+    try { here = sessionStorage.getItem('amz.cs'); sessionStorage.setItem('amz.cs', '1'); } catch (e) {}
+    if (!here || now - (+get('amz.ct') || 0) > 18e5) put('amz.c', String(++n));
+    put('amz.ct', String(now));
+    return n;
+  }
+
+  /* 허용 창은 다섯 번째 방문부터 띄운다. 내 기기로 표시한 곳에도 창은 보인다. 기록만 안 한다 */
+  W.addEventListener('hashchange', me); me(); show(); if (count() >= 5 && !yes) ask();
 })();
