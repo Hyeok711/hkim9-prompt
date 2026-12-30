@@ -37,7 +37,22 @@ input{border:1px solid #6b6b6b;background:#000;color:#fff}button{border:0;backgr
       return crypto.subtle.decrypt({ name: 'AES-GCM', iv: all.slice(0, 12) }, k, all.slice(12));
     }).then(function (b) { return new TextDecoder().decode(b); });
   }
-  function show(html) { setTimeout(function () { D.open(); D.write(html); D.close(); }, 0); }
+  /* 열쇠는 이번 접속 동안만 둔다. 1분 넘게 떠나 있다가 돌아오면 새로 불러와 다시 묻는다(영상이나 노래가 나오는 중은 제외).
+     내 기기(#me 로 표시한 곳)만 기억해 두고 다시 묻지 않는다 */
+  function mine() { try { return localStorage.getItem('amz.me') === '1'; } catch (e) { return false; } }
+  function playing() { return [window.amzSong].concat([].slice.call(document.querySelectorAll('video,audio'))).some(function (m) { return m && !m.paused && !m.muted; }); }
+  function stale() { return Date.now() - (+sessionStorage.getItem('amz.kt') || 0) > 60000; }
+  function forget() { try { sessionStorage.removeItem('amz.k2'); sessionStorage.removeItem('amz.kt'); if (!mine()) localStorage.removeItem('amz.k2'); } catch (e) {} }
+  var timer = 0;
+  function tick() {
+    try {
+      var k = sessionStorage.getItem('amz.k2'); if (!k) return;
+      if (mine()) localStorage.setItem('amz.k2', k);
+      else if (stale() && !playing()) { clearInterval(timer); forget(); location.reload(); return; }
+      if (document.visibilityState === 'visible' || playing()) sessionStorage.setItem('amz.kt', Date.now());
+    } catch (e) {}
+  }
+  function show(html) { setTimeout(function () { D.open(); D.write(html); D.close(); timer = setInterval(tick, 1000); }, 0); }
   function ask() { f.style.display = 'grid'; }
   function miss() {
     var n; try { n = (+localStorage.getItem('amz.bad') || 0) + 1; localStorage.setItem('amz.bad', n); } catch (e) { return; }
@@ -51,14 +66,14 @@ input{border:1px solid #6b6b6b;background:#000;color:#fff}button{border:0;backgr
     crypto.subtle.importKey('raw', pw, 'PBKDF2', false, ['deriveBits']).then(function (k) {
       return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('__SALT__'), iterations: __ROUNDS__ }, k, 256);
     }).then(function (b) { raw = new Uint8Array(b); return open_(raw); }).then(function (html) {
-      try { localStorage.setItem('amz.k2', btoa(String.fromCharCode.apply(null, raw))); localStorage.removeItem('amz.bad'); } catch (er) {}
+      try { var s = btoa(String.fromCharCode.apply(null, raw)); sessionStorage.setItem('amz.k2', s); sessionStorage.setItem('amz.kt', Date.now()); if (mine()) localStorage.setItem('amz.k2', s); localStorage.removeItem('amz.bad'); } catch (er) {}
       show(html);
     }).catch(function () { miss(); say.textContent = '비밀번호가 맞지 않아요'; i.value = ''; });
   };
   function start() {
-    var k = ''; try { k = localStorage.getItem('amz.k2') || ''; } catch (e) {}
+    var k = ''; try { if (!mine() && stale()) forget(); k = (mine() && localStorage.getItem('amz.k2')) || sessionStorage.getItem('amz.k2') || ''; if (k) { sessionStorage.setItem('amz.k2', k); sessionStorage.setItem('amz.kt', Date.now()); } } catch (e) {}
     if (!window.crypto || !crypto.subtle) { say.textContent = '이 브라우저에서는 열 수 없어요'; return ask(); }
-    if (k) open_(bytes(k)).then(show).catch(ask); else ask();
+    if (k) open_(bytes(k)).then(show).catch(function () { forget(); ask(); }); else ask();
   }
   if (D.readyState === 'complete') start(); else addEventListener('load', start);
 })();
