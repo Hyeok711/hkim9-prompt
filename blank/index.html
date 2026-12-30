@@ -134,10 +134,6 @@ html.lock,html.lock body{overflow:hidden}
 .pl.bad .pl__err{display:grid}.pl.bad .pl__mid{display:none}
 .pl__spin{position:absolute;left:50%;top:50%;display:none;width:44px;height:44px;margin:-22px;border:3px solid rgba(236,232,223,.22);border-top-color:var(--paper);border-radius:50%;animation:spin 1s linear infinite;pointer-events:none}
 .pl.wait:not(.ui):not(.bad) .pl__spin{display:block}@keyframes spin{to{transform:rotate(1turn)}}
-.pl__sub{position:absolute;left:50%;bottom:max(17vh,calc(92px + env(safe-area-inset-bottom)));transform:translateX(-50%);width:max-content;max-width:min(88vw,34em);margin:0;padding:.3em .75em .36em;border-radius:5px;background:rgba(0,0,0,.6);color:#fff;font-weight:600;font-size:clamp(16px,2.25vh,23px);line-height:1.45;text-align:center;white-space:pre-line;word-break:keep-all;pointer-events:none}
-.pl__sub:empty{display:none}.pl__next.on+.pl__sub{bottom:max(17vh,calc(212px + env(safe-area-inset-bottom)))}
-.pl__cc{flex:none;height:32px;padding:0 11px;border:1px solid rgba(236,232,223,.4);border-radius:6px;font-weight:700;font-size:13px;line-height:1}.pl__cc[aria-pressed=true]{background:#fff;border-color:#fff;color:#0a0a09}.pl__cc[hidden]{display:none}
-.pl video::cue{background:rgba(0,0,0,.6);color:#fff}
 @media (prefers-reduced-motion:reduce){.run{height:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @font-face{font-family:"AmazingLogo";src:url(../assets/amazing-logo.woff2) format("woff2");font-display:block}
 .top a.to-a{gap:.22em;font-family:"AmazingLogo","Black Han Sans",sans-serif;font-weight:400;font-size:21px;line-height:1;color:#fff;opacity:.95}
@@ -193,8 +189,8 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
 <section class="cast" aria-labelledby="ch">
   <h2 class="h" id="ch">나오는 사람들</h2>
   <ul>
-    <li><div class="face"><i style="--x:0%;--y:0%"></i></div><h3>한겸</h3><p>낮에는 배달, 밤에는 남의 이름으로 곡을 쓴다</p></li>
-    <li><div class="face"><i style="--x:25%;--y:0%"></i></div><h3>이음</h3><p>한겸의 동생. 소리 대신 진동으로 듣고 춤춘다</p></li>
+    <li><div class="face"><i style="--x:0%;--y:0%"></i></div><h3>차한겸</h3><p>낮에는 배달, 밤에는 남의 이름으로 곡을 쓴다</p></li>
+    <li><div class="face"><i style="--x:25%;--y:0%"></i></div><h3>차이음</h3><p>한겸의 동생. 소리 대신 진동으로 듣고 춤춘다</p></li>
     <li><div class="face"><i style="--x:50%;--y:0%"></i></div><h3>류제인</h3><p>을지로 클럽 DJ. 한때 1위였다</p></li>
     <li><div class="face"><i style="--x:100%;--y:0%"></i></div><h3>박동구</h3><p>신발 파는 친구. 어느 날부터 매니저</p></li>
     <li><div class="face"><i style="--x:75%;--y:0%"></i></div><h3>백도준</h3><p>스타 프로듀서. 삼 년째 신곡을 못 쓴다</p></li>
@@ -213,20 +209,19 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
   <video playsinline preload="auto"></video>
   <div class="pl__tap" aria-hidden="true"></div><div class="pl__spin" aria-hidden="true"></div>
   <div class="pl__mid"><button type="button" data-k="-10" aria-label="10초 뒤로">-10</button><button type="button" class="pp" data-k="play" aria-label="재생"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button><button type="button" data-k="10" aria-label="10초 앞으로">+10</button></div>
-  <div class="pl__low"><span class="c">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><span class="d">0:00</span><button type="button" class="pl__cc" data-k="cc" aria-pressed="false" hidden>자막</button></div>
+  <div class="pl__low"><span class="c">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="재생 위치"><span class="d">0:00</span></div>
   <div class="pl__err" role="alert"><p>영상을 불러오지 못했어요.</p><button type="button" class="go" data-k="retry" style="margin:0">다시 시도</button></div>
   <div class="pl__bar"><button type="button" class="pl__x" data-k="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>나가기</button><p class="pl__t" id="plt"></p><span style="position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 50px);font-weight:500;font-size:12px;letter-spacing:.04em;color:#fff;opacity:.72;pointer-events:none">Directed by H</span></div>
   <button type="button" class="pl__next" data-k="next"><i><span class="sheet"></span></i><span><small></small><b></b></span></button>
-  <p class="pl__sub" lang="ko" aria-hidden="true"></p>
 </div>
 
 <script type="application/json" id="data">[
-{"no":1,"title":"네 번째 비트","len":"5분 26초","song":"네 번째 비트","log":"배달 간 음원 파티에서 삼십만 원에 넘긴 내 노래가 1위 곡으로 나온다.","id":"4345c9b2-4271-46ea-9608-f48ab72c72b2","x":"0%","y":"0%"},
-{"no":2,"title":"계약금 일억","len":"3분 19초","song":"월세 냈어","log":"밀린 월세를 낸 아침, 일억짜리 계약서를 든 사람이 옥상으로 찾아온다.","id":"2716067f-ddbb-4538-b984-5335bea21729","x":"25%","y":"0%"},
-{"no":3,"title":"이름 사용 금지","len":"2분 24초","song":"펜은 좋더라","log":"계약서 제8조, 을은 자신의 이름을 사용할 수 없다. 한겸은 펜을 내려놓고 걸어서 집에 간다.","id":"63bd8d8a-e774-4ef3-979c-5b38539d6cfe","x":"50%","y":"0%"},
-{"no":4,"title":"먹고 가","len":"1분 54초","song":"먹고 가","log":"새벽 시장에서 녹음한 순댓국집 할머니의 욕이 하루 만에 백만 번 재생된다.","id":"18aff327-ee14-44d1-b465-2dcfc6436830","x":"75%","y":"0%"},
-{"no":5,"title":"0위","len":"1분 49초","song":"아래층","log":"금요일마다 열리는 순위전에 이름을 올렸다. 100위 아래, 0위.","id":"5c6feb41-0d2c-4ee2-8b9d-99ac3528099b","x":"100%","y":"0%"},
-{"no":6,"title":"정전","len":"4분 3초","song":"정전","log":"관객이 막 뛰려는 순간, 공연장 불이 전부 꺼진다.","id":"f8a0be99-390d-418c-9df6-ae4e5df94cb5","x":"0%","y":"100%"}
+{"no":1,"title":"네 번째 비트","len":"5분 26초","song":"네 번째 비트","log":"배달 간 음원 파티에서 삼십만 원에 넘긴 내 노래가 1위 곡으로 나온다.","id":"cb613d1d-fb38-4f10-8f4d-a787b558bf18","x":"0%","y":"0%"},
+{"no":2,"title":"계약금 일억","len":"3분 17초","song":"월세 냈어","log":"밀린 월세를 낸 아침, 일억짜리 계약서를 든 사람이 옥상으로 찾아온다.","id":"12ff026e-a1f2-4c30-b0b5-b419f202f2b6","x":"25%","y":"0%"},
+{"no":3,"title":"이름 사용 금지","len":"2분 21초","song":"펜은 좋더라","log":"계약서 제8조, 을은 자신의 이름을 사용할 수 없다. 한겸은 펜을 내려놓고 걸어서 집에 간다.","id":"8d32e3a1-a8fb-4f7e-8283-4dfa0f5554c8","x":"50%","y":"0%"},
+{"no":4,"title":"먹고 가","len":"1분 50초","song":"먹고 가","log":"새벽 시장에서 녹음한 순댓국집 할머니의 욕이 하루 만에 백만 번 재생된다.","id":"71c2fa6a-64da-4176-8c30-ae8d04b931cb","x":"75%","y":"0%"},
+{"no":5,"title":"0위","len":"1분 46초","song":"아래층","log":"금요일마다 열리는 순위전에 이름을 올렸다. 100위 아래, 0위.","id":"dad28d61-bbfe-4f99-9794-ebd38f2923d1","x":"100%","y":"0%"},
+{"no":6,"title":"정전","len":"4분","song":"정전","log":"관객이 막 뛰려는 순간, 공연장 불이 전부 꺼진다.","id":"10898578-aadf-45b5-9d57-ee36876fb341","x":"0%","y":"100%"}
 ]</script>
 <script type="application/json" id="og">[
 {"no":1,"len":"2분 35초","id":"e1283131-32ec-4ce2-8b6b-991f576c2d8d"},
@@ -264,23 +259,15 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
   v.addEventListener('webkitbeginfullscreen',function(){iosOn=true});v.addEventListener('webkitendfullscreen',function(){iosOn=false});
   ['fullscreenchange','webkitfullscreenchange'].forEach(function(n){D.addEventListener(n,function(){if(!fsEl()&&went&&!pl.hidden){went=false;close()}})});
   function ui(on){pl.classList.toggle('ui',on);clearTimeout(timer);if(on&&!v.paused)timer=setTimeout(function(){if(!v.paused&&!scrub)ui(false)},3000)}
-  /* 자막: 본편 1~6화. 처음에는 꺼 둔다. 고른 것은 이 기기에만 기억한다 */
-  var cc=false,tk=null,su=q('.pl__sub'),cb=q('.pl__cc');try{cc=localStorage.getItem('amz.cc')==='1'}catch(e){}
-  function cue(){var c=tk&&tk.track.activeCues,s=[];if(c)for(var j=0;j<c.length;j++)s.push(c[j].text);su.textContent=cc&&!iosOn?s.join('\n'):''}
-  function ccm(){if(tk)try{tk.track.mode=cc?(iosOn?'showing':'hidden'):'disabled'}catch(e){}cb.setAttribute('aria-pressed',cc?'true':'false');cb.setAttribute('aria-label',cc?'자막 끄기':'자막 켜기');cue()}
-  function subs(f){if(tk){try{tk.track.mode='disabled'}catch(e){}tk.parentNode.removeChild(tk);tk=null}su.textContent='';cb.hidden=!f;if(!f)return;tk=D.createElement('track');tk.kind='subtitles';tk.srclang='ko';tk.label='한국어';tk.src=f;v.appendChild(tk);tk.track.addEventListener('cuechange',cue);ccm()}
-  function ccs(on){cc=on;try{if(cc)localStorage.setItem('amz.cc','1');else localStorage.removeItem('amz.cc')}catch(e){}ccm()}
-  v.addEventListener('webkitbeginfullscreen',ccm);v.addEventListener('webkitendfullscreen',ccm);
-  if(v.textTracks&&v.textTracks.addEventListener)v.textTracks.addEventListener('change',function(){if(iosOn&&tk){var on=tk.track.mode==='showing';if(on!==cc)ccs(on)}});
   function go(){var r=v.play();if(r&&r.catch)r.catch(function(){})}
   function show(i,auto){var e=EP[i],n=nxt(i);cur=i;q('.pl__t').innerHTML='<span>'+(e.o?'오리지널 ':'')+e.no+'화</span>'+e.title;nx.classList.remove('on');
     if(n){nx.querySelector('.sheet').style.cssText='--x:'+n.x+';--y:'+n.y;nx.querySelector('b').textContent=n.title}
-    pl.classList.remove('bad');ui(true);v.pause();v.src=CDN+e.id+'.mp4';subs(!e.o&&e.no<7?'../subs/ep'+e.no+'.vtt?v=1':'');if(auto)go()}
+    pl.classList.remove('bad');ui(true);v.pause();v.src=CDN+e.id+'.mp4';if(auto)go()}
   function open(i,mode,auto,fs){if(i<0||i>=EP.length)return;var first=pl.hidden;
     if(first){last=D.activeElement;pl.hidden=false;D.documentElement.classList.add('lock');outs.forEach(function(o){o.setAttribute('inert','')})}
     show(i,auto);if(first){if(fs)full();try{pl.focus({preventScroll:true})}catch(e){}}
     try{if(mode==='push'){history.pushState({},'',(EP[i].o?'#og-':'#ep-')+EP[i].no);pushed=true}else if(mode==='replace')history.replaceState({},'',(EP[i].o?'#og-':'#ep-')+EP[i].no)}catch(e){}}
-  function hide(){if(pl.hidden)return;unfull();subs('');v.pause();v.removeAttribute('src');try{v.load()}catch(e){}pl.hidden=true;cur=-1;D.documentElement.classList.remove('lock');outs.forEach(function(o){o.removeAttribute('inert')});if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
+  function hide(){if(pl.hidden)return;unfull();v.pause();v.removeAttribute('src');try{v.load()}catch(e){}pl.hidden=true;cur=-1;D.documentElement.classList.remove('lock');outs.forEach(function(o){o.removeAttribute('inert')});if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
   function close(){if(pl.hidden)return;var b=pushed;pushed=false;hide();try{if(b)history.back();else history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   function paint(){var d=v.duration,ok=d&&isFinite(d);q('.c').textContent=clock(v.currentTime);q('.d').textContent=ok?clock(d):'0:00';if(!scrub)seek.value=ok?Math.round(v.currentTime/d*1000):0;seek.style.setProperty('--p',seek.value/10+'%')}
   function toggle(){if(v.paused){full();go()}else v.pause()}
@@ -295,7 +282,7 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
   q('.pl__tap').addEventListener('pointerup',function(e){if(e.pointerType==='mouse'){toggle();ui(true)}else ui(!pl.classList.contains('ui'))});
   pl.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')ui(true)});
   seek.addEventListener('input',function(){scrub=true;if(v.duration)v.currentTime=seek.value/1000*v.duration;paint();ui(true)});seek.addEventListener('change',function(){scrub=false;ui(true)});
-  pl.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.getAttribute('data-k');if(k==='close')close();else if(k==='play')toggle();else if(k==='next'){if(nxt(cur))open(cur+1,'replace',true)}else if(k==='retry')show(cur,true);else if(k==='cc')ccs(!cc);else skip(+k);if(k!=='close')ui(true)});
+  pl.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.getAttribute('data-k');if(k==='close')close();else if(k==='play')toggle();else if(k==='next'){if(nxt(cur))open(cur+1,'replace',true)}else if(k==='retry')show(cur,true);else skip(+k);if(k!=='close')ui(true)});
   addEventListener('keydown',function(e){if(pl.hidden)return;if(e.key==='Escape'){e.preventDefault();close();return}ui(true);
     if(e.key==='Tab'){var f=[].filter.call(pl.querySelectorAll('button,input'),function(x){return x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'}),a=f[0],z=f[f.length-1];if(e.shiftKey&&(D.activeElement===a||D.activeElement===pl)){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}return}
     if(e.target===seek)return;if(e.key===' '&&!e.target.closest('button')){e.preventDefault();toggle()}else if(e.key==='ArrowRight'){e.preventDefault();skip(10)}else if(e.key==='ArrowLeft'){e.preventDefault();skip(-10)}},true);
