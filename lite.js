@@ -1,4 +1,4 @@
-/* 휴대폰 화질. 휴대폰에서는 720p 가벼운 판을 틀어 데이터를 아낀다. "화질" 단추로 고화질(1080p)을 고를 수 있고, 고른 값은 기억한다. PC는 늘 원본.
+/* 휴대폰 화질. 기본은 원본(고화질). "화질" 단추로 절약(720p)을 고를 수 있고, 고른 값은 기억한다. PC는 늘 원본.
    영상을 새 판으로 바꾸면: 720p 판을 만들어 아래 표에 "원본 번호: 가벼운 번호"를 더한다. 표에 없으면 원본이 그대로 나온다. */
 (function () {
   var MAP = {
@@ -11,8 +11,7 @@
   };
   var D = document, phone = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches), q = '';
   try { q = localStorage.getItem('amz.q') || ''; } catch (e) {}
-  var net = navigator.connection; /* 안드로이드 크롬만 Wi-Fi/LTE를 알려준다. 아이폰은 알 수 없어 절약이 기본 */
-  function hi() { return q === 'hi' || (q !== 'lo' && !!net && !net.saveData && /^(wifi|ethernet)$/.test(net.type || '')); }
+  function hi() { return q !== 'lo'; } /* 기본은 고화질(절약 꺼짐). 단추로 절약을 고른 사람만 720p */
   window.amzQ = function (id) { return phone && !hi() && MAP[id] || id; };
   if (!phone) return;
 
@@ -47,7 +46,6 @@
       }
     }
     paint();
-    if (net && net.addEventListener) net.addEventListener('change', paint);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();
