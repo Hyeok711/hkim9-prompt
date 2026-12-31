@@ -269,6 +269,7 @@ function set(){var h=new Date().getHours(),k=q==='night'||(q!=='day'&&(h>=18||h<
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});setInterval(set,60000)})()</script>
 <script defer src="visit.js?v=11"></script>
 <script src="motion.js?v=3"></script>
+<script src="lite.js?v=1"></script>
 </head>
 <body class="ott">
 <header class="nav"><a class="brand" href="./" data-to="top" aria-label="Amazing Studio, A DGH Label. 홈">Amazing Studio<span class="lab" aria-hidden="true"><i>A</i><i>&nbsp;</i><i>D</i><i>G</i><i>H</i><i>&nbsp;</i><i>L</i><i>A</i><i>B</i><i>E</i><i>L</i></span></a>
@@ -434,7 +435,7 @@ set();document.addEventListener('visibilitychange',function(){if(!document.hidde
   function show(id,auto,full1){var e=I[id],first=pl.hidden,n;song(null);sr.stop();unpeek();now=id;n=next();
     if(first){lastF=D.activeElement;pl.hidden=false;shut(true);sh.inert=true}
     q('.pl__t').innerHTML='<span>'+(e.s==='org'?'오리지널 '+e.n+'화':e.n?'BLANK '+e.n+'화':e.m+'편')+'</span>'+e.t;nx.classList.remove('on');if(n){$('.po',nx).style.cssText=pos(I[n].p);$('b',nx).textContent=I[n].t}
-    pl.classList.remove('bad');ui(true);v.pause();v.src=CDN+e.v+'.mp4';if(auto)go();if(full1)fs();if(first)try{pl.focus({preventScroll:true})}catch(x){}}
+    pl.classList.remove('bad');ui(true);v.pause();v.src=CDN+amzQ(e.v)+'.mp4';if(auto)go();if(full1)fs();if(first)try{pl.focus({preventScroll:true})}catch(x){}}
   function hide(){if(pl.hidden)return;unfs();v.pause();v.removeAttribute('src');try{v.load()}catch(e){}pl.hidden=true;now='';sh.inert=false;if(sh.hidden)shut(false);else pick(sid);if(lastF&&lastF.focus)try{lastF.focus({preventScroll:true})}catch(e){}}
   function openPlay(id){if(pl.hidden)put('p',id);else put('p',id,true);show(id,true,true)}
   function bar(){var d=v.duration,ok=d&&isFinite(d);q('.c').textContent=clock(v.currentTime);q('.d').textContent=ok?clock(d):'0:00';if(!scrub)seek.value=ok?Math.round(v.currentTime/d*1000):0;seek.style.setProperty('--p',seek.value/10+'%')}
