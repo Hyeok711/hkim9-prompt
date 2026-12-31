@@ -6,6 +6,7 @@
     '3e0b416c-6410-4468-b201-81e639fbb3af': '645ae8d4-b895-4aec-b1da-a8b36f946e17',
     'd055a3cd-2fae-4b25-b2ef-c1c353a44897': '5d7bbd79-ac95-47f9-adb3-d7888554d8c4',
     '323c47c0-a85f-4c9e-81ce-2dff2b6f57f7': '9fedeb33-99fe-4c9f-be3a-cc73b09c4d33',
+    '74614f6f-682f-43c5-94e6-d6f0185c98ce': 'dd309cf7-4b7e-424d-a51b-a2997ad6ef9d',
     'de83ac3b-8d3a-4451-87e4-8974ceef1043': '2af00be0-c5e9-4077-adf0-9ed6f628ca13',
     '8d2d0528-3d47-4ffb-b6fe-fbafb3dd1fe5': '58172fa1-3c7a-44b9-8995-14d4cae4019d',
     /* 아래 여섯 줄은 12-31 이전 판. 되돌릴 때 쓴다 */
