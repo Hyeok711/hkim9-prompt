@@ -11,12 +11,14 @@
   };
   var D = document, phone = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches), q = '';
   try { q = localStorage.getItem('amz.q') || ''; } catch (e) {}
-  window.amzQ = function (id) { return phone && q !== 'hi' && MAP[id] || id; };
+  var net = navigator.connection; /* 안드로이드 크롬만 Wi-Fi/LTE를 알려준다. 아이폰은 알 수 없어 절약이 기본 */
+  function hi() { return q === 'hi' || (q !== 'lo' && !!net && !net.saveData && /^(wifi|ethernet)$/.test(net.type || '')); }
+  window.amzQ = function (id) { return phone && !hi() && MAP[id] || id; };
   if (!phone) return;
 
   function init() {
     var pl = D.getElementById('pl'), v = pl && pl.querySelector('video'), foot = D.querySelector('.foot'), btns = [];
-    function name() { return q === 'hi' ? '화질: 고화질' : '화질: 절약'; }
+    function name() { return hi() ? '화질: 고화질' : '화질: 절약'; }
     function base() { /* 지금 플레이어에 걸린 영상의 원본 번호. 가벼운 판이 없는 영상이면 빈 값 */
       var m = /([0-9a-f-]{36})\.mp4/.exec(v && v.getAttribute('src') || ''), id = m ? m[1] : '';
       if (MAP[id]) return id;
@@ -26,7 +28,7 @@
     function paint() { btns.forEach(function (b) { b.textContent = name(); b.setAttribute('aria-label', name() + ', 누르면 바뀜'); }); }
     function flip(e) {
       e.stopPropagation(); e.preventDefault();
-      q = q === 'hi' ? 'lo' : 'hi'; try { localStorage.setItem('amz.q', q); } catch (er) {}
+      q = hi() ? 'lo' : 'hi'; try { localStorage.setItem('amz.q', q); } catch (er) {}
       paint();
       var id = base(); if (!id) return;
       var src = v.getAttribute('src'), to = src.replace(/[0-9a-f-]{36}(?=\.mp4)/, amzQ(id)), at = v.currentTime, was = v.paused;
@@ -45,6 +47,7 @@
       }
     }
     paint();
+    if (net && net.addEventListener) net.addEventListener('change', paint);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
 })();
